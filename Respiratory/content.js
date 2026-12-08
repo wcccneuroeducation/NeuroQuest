@@ -1,4 +1,5 @@
 import { turbinateContent } from './turbinate-content.js';
+import { airflowContent } from './airflow-content.js';
 
 export const chapters = [
   {
@@ -67,27 +68,26 @@ export const chapters = [
         practice: './assets/data/activities/nose.json?v=practice-corrections'
       },
       {
-        id: 'airflow', title: 'The science of airflow', minutes: 7,
+        id: 'airflow', title: 'The science of airflow', minutes: 10,
         objective: 'Predict how narrowing and changing flow affect the pressure needed to move air.',
+        guidance: airflowContent.note,
         topics: [
           ['What drives air movement?', 'Air flows down a pressure gradient. Flow rate is volume per unit time, while velocity is the speed of the gas. At a fixed volume flow through a single passage, a smaller cross-sectional area means higher average velocity. Resistance describes the pressure drop needed to achieve a given flow.'],
           ['Laminar, transitional and turbulent flow', 'In laminar flow, gas moves in orderly layers, with friction arising from gas viscosity. In turbulent flow, irregular fluctuations and eddies mix the gas, and inertia and gas density become more important. Transitional flow can show features of both. Branches, bends and changes in calibre can disturb the flow. Real airways can have different flow patterns at different points in the same breath.'],
-          ['What Poiseuille’s law can explain', 'For steady, fully developed laminar flow in a straight, rigid circular tube, resistance is proportional to viscosity and tube length and inversely proportional to the fourth power of radius. Halving radius gives sixteen times the resistance in this model. Maintaining the same flow then takes sixteen times the pressure drop. Branching, deformable airways and artificial tubes with disturbed flow can behave differently.']
+          ['Why airflow changes', 'The pressure difference, airway diameter and shape, flow rate and physical properties of the gas all influence airflow. These relationships help explain why narrowing can make breathing harder and why artificial airways can affect the pressures needed during mechanical ventilation. Start with laminar flow to see how gas moves through a simple tube.'],
+          ...airflowContent.laminar
         ],
         principle: 'At fixed flow, higher resistance requires a greater pressure drop. At fixed pressure drop, higher resistance reduces flow.',
+        science: airflowContent.science,
         deeper: ['Reynolds number', 'Reynolds number compares inertial and viscous effects. For a circular tube it is gas density × mean velocity × diameter ÷ dynamic viscosity. Higher values favour flow instability, though geometry and unsteady breathing affect when transition occurs. Use this relationship to reason about flow rather than memorising a threshold.'],
+        scienceExtension: ['What Poiseuille’s law can explain', 'For steady, fully developed laminar flow in a straight, rigid circular tube, resistance is proportional to viscosity and tube length and inversely proportional to the fourth power of radius. Halving radius gives sixteen times the resistance in this model. Maintaining the same flow then takes sixteen times the pressure drop. Branching, deformable airways and artificial tubes with disturbed flow can behave differently.'],
+        takeaway: airflowContent.takeaway,
+        features: [{ kind: 'bedside', title: 'At the Bedside', paragraphs: ['Why does this matter in clinical practice?', ...airflowContent.bedside] }],
         clinical: 'Bronchospasm constricts airway smooth muscle. Oedema makes the wall thicker, and secretions occupy space within the lumen. Each can reduce the effective radius. During mechanical ventilation, a smaller endotracheal tube or higher inspiratory flow can increase the pressure drop across the tube. Flow may be transitional or turbulent, so the fourth-power model cannot predict the pressure drop at the bedside.',
         summary: 'Narrowing changes velocity and resistance. The flow pattern determines how pressure and flow are related.',
         images: ['laminar-flow', 'turbulent-flow', 'airway-narrowing'],
         activities: ['Laminar versus turbulent airflow demonstration', 'Adjustable airway diameter and resistance'],
-        check: {
-          prompt: 'In an ideal tube with steady laminar flow, why does maintaining flow after narrowing require a larger pressure drop?',
-          options: [
-            ['The gas becomes more viscous as the radius falls.', 'The model holds gas viscosity constant. The change in resistance comes from the smaller radius.'],
-            ['Resistance rises steeply as radius falls.', 'The model scales resistance with the inverse fourth power of radius. A larger pressure drop is needed to maintain flow.'],
-            ['Flow remains constant at the same pressure regardless of radius.', 'At a fixed pressure drop the flow would fall as resistance rises.']
-          ], answer: 1
-        }
+        formative: airflowContent.formative
       },
       {
         id: 'larynx', title: 'Pharynx and larynx', minutes: 4,

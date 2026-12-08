@@ -1,0 +1,105 @@
+{
+  "id": "laminar-flow",
+  "type": "steady-circular-tube",
+  "aspectRatio": "16:9",
+  "title": "Laminar airflow in an ideal tube",
+  "tube": {
+    "left": 9,
+    "right": 91,
+    "centre": 52,
+    "radius": 25
+  },
+  "particles": {
+    "lanes": 11,
+    "countPerLane": 4,
+    "radius": 2.8,
+    "speed": 245,
+    "trail": 29
+  },
+  "colours": {
+    "background": "#000000",
+    "walls": "#36BFFF",
+    "inside": "#081B30",
+    "particles": "#79DDFF",
+    "highlight": "#C5F4FF",
+    "profile": "#FFE36E",
+    "text": "#A9C5D8"
+  },
+  "controls": {
+    "initialFlow": 50,
+    "trails": true,
+    "profile": false,
+    "labels": true
+  },
+  "labels": [
+    {
+      "text": "Direction of airflow",
+      "at": [
+        9,
+        15
+      ],
+      "target": [
+        36,
+        27
+      ],
+      "group": "walls"
+    },
+    {
+      "text": "Tube wall",
+      "at": [
+        69,
+        15
+      ],
+      "target": [
+        77,
+        27
+      ],
+      "group": "walls"
+    },
+    {
+      "text": "Maximum velocity",
+      "at": [
+        9,
+        85
+      ],
+      "target": [
+        35,
+        52
+      ],
+      "group": "walls"
+    },
+    {
+      "text": "Reduced velocity near wall",
+      "at": [
+        9,
+        94
+      ],
+      "target": [
+        14,
+        72
+      ],
+      "group": "walls"
+    },
+    {
+      "text": "Parabolic velocity profile",
+      "at": [
+        61,
+        85
+      ],
+      "target": [
+        64,
+        54
+      ],
+      "group": "profile"
+    }
+  ],
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "caption": "Interactive representation of ideal, steady, fully developed laminar airflow through a straight circular tube. Particle velocities follow a simplified parabolic velocity distribution. Animation speeds and particle quantities are illustrative and are not to scale.",
+  "explanations": [
+    "Relative airflow is an illustrative animation control. The model stays within ideal laminar flow at every slider setting.",
+    "The gold profile shows local velocity across the tube. Its vectors indicate velocity at each position. The cyan particles represent organised bulk airflow."
+  ]
+}

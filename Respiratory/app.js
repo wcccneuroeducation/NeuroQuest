@@ -1,8 +1,9 @@
-import { chapters } from './content.js?v=practice-corrections';
+import { chapters } from './content.js?v=laminar-flow';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
-import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
+import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
+import { renderPhysicsViewer } from './physics-viewer.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -68,6 +69,13 @@ function callout(title, text, className = 'callout') {
 
 function figure(spec) {
   const container = element('figure');
+  if (spec.physics) {
+    const mount = element('div', 'Loading laminar airflow illustration…', 'physics-loading');
+    const caption = element('figcaption', spec.caption);
+    container.append(mount, caption);
+    loadPhysicsFigure(spec, mount, caption);
+    return container;
+  }
   const placeholder = element('div', undefined, 'figure-placeholder');
   placeholder.style.setProperty('--ratio', spec.aspectRatio.replace(':', ' / '));
   placeholder.append(
@@ -95,7 +103,20 @@ function figure(spec) {
   return container;
 }
 
-function knowledgeCheck(check) {
+async function loadPhysicsFigure(spec, mount, caption) {
+  try {
+    const response = await fetch(spec.physics);
+    if (!response.ok) throw new Error('Physics illustration data unavailable');
+    const config = await response.json();
+    if (!mount.isConnected) return;
+    mount.replaceWith(renderPhysicsViewer({ ...config, alt: spec.alt }, element));
+    caption.textContent = config.caption ?? spec.caption;
+  } catch {
+    mount.textContent = 'The airflow illustration could not be loaded.';
+  }
+}
+
+function knowledgeCheck(check, title = 'Knowledge check') {
   const form = element('form', undefined, 'check');
   const choices = element('fieldset');
   choices.append(element('legend', check.prompt));
@@ -113,7 +134,7 @@ function knowledgeCheck(check) {
   submit.type = 'submit';
   const feedback = element('div');
   feedback.setAttribute('role', 'status');
-  form.append(element('h3', 'Knowledge check'), choices, submit, feedback);
+  form.append(element('h3', title), choices, submit, feedback);
   form.addEventListener('change', () => feedback.replaceChildren());
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -211,6 +232,9 @@ function renderLesson(lesson, illustrations, moveFocus) {
 
 function renderChapterContent(lesson, illustrations) {
   article.append(learningFeature(element, { kind: 'objective', title: 'Learning objective', paragraphs: [lesson.objective] }));
+  if (lesson.guidance) article.append(learningFeature(element, {
+    kind: 'guidance', title: 'A note before we begin', paragraphs: lesson.guidance
+  }));
 
   if (lesson.topics) {
     lesson.topics.forEach(([heading, description]) => {
@@ -232,11 +256,27 @@ function renderChapterContent(lesson, illustrations) {
       article.append(renderReflection(notes.reflection));
     }
   }
-  for (const feature of lesson.features ?? []) {
-    article.append(learningFeature(element, feature));
+  if (!lesson.takeaway) {
+    for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
   if (lesson.reflection) article.append(renderReflection(lesson.reflection));
-  if (lesson.deeper) {
+  if (lesson.science) {
+    const optional = element('details', undefined, 'learning-feature feature-why');
+    const toggle = element('summary', 'Explore the science');
+    toggle.append(element('span', 'Optional deeper understanding', 'optional-science-note'));
+    optional.append(toggle);
+    for (const [heading, paragraphs] of lesson.science) {
+      optional.append(element('h4', heading), ...paragraphs.map(text => element('p', text)));
+    }
+    for (const extension of [lesson.scienceExtension, lesson.deeper]) {
+      if (!extension) continue;
+      const [heading, text] = extension;
+      const detail = element('details');
+      detail.append(element('summary', heading), element('p', text));
+      optional.append(detail);
+    }
+    article.append(optional);
+  } else if (lesson.deeper) {
     const details = element('details', undefined, 'learning-feature feature-why');
     const summary = element('summary', 'Explore the science · ' + lesson.deeper[0]);
     const icon = element('span', '?', 'feature-icon');
@@ -244,6 +284,10 @@ function renderChapterContent(lesson, illustrations) {
     summary.prepend(icon);
     details.append(summary, element('p', lesson.deeper[1]));
     article.append(details);
+  }
+  if (lesson.takeaway) {
+    article.append(renderEssentialTakeaway(lesson.takeaway));
+    for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
   article.append(learningFeature(element, {
     kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
@@ -256,6 +300,11 @@ function renderChapterContent(lesson, illustrations) {
     loadPractice(lesson, practice);
   }
   if (lesson.check) article.append(knowledgeCheck(lesson.check));
+  if (lesson.formative) {
+    const reflection = element('details', undefined, 'learning-feature feature-think');
+    reflection.append(element('summary', 'Think It Through'), knowledgeCheck(lesson.formative, 'Try it'));
+    article.append(reflection);
+  }
   if (lesson.activities?.length) {
     const activity = element('section', undefined, 'planned');
     const list = element('ul');
@@ -268,6 +317,31 @@ function renderChapterContent(lesson, illustrations) {
   }
   if (lesson.transition && !lesson.practice) article.append(renderTransition(lesson.transition));
   if (lesson.topics) article.append(completionControl(lesson));
+}
+
+function renderEssentialTakeaway({ principle, analogy, examplesLead, examples, implications, illustration }) {
+  const box = element('aside', undefined, 'callout learning-feature feature-think essential-takeaway');
+  const heading = element('h3');
+  const icon = element('span', '💡', 'feature-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  heading.append(icon, document.createTextNode('Essential takeaway'));
+  box.append(heading, element('p', principle, 'takeaway-principle'));
+  if (analogy) box.append(element('p', analogy));
+  if (illustration) {
+    const image = element('img');
+    image.className = 'takeaway-illustration';
+    image.src = illustration.src;
+    image.alt = illustration.alt;
+    box.append(image);
+  }
+  if (examples?.length) {
+    if (examplesLead) box.append(element('p', examplesLead));
+    const list = element('ul');
+    list.append(...examples.map(text => element('li', text)));
+    box.append(list);
+  }
+  box.append(...implications.map(text => element('p', text)));
+  return box;
 }
 
 function renderTransition({ paragraphs, topics }) {
@@ -313,7 +387,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=turbinates');
+  const response = await fetch('./image-manifest.json?v=laminar-flow');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

@@ -49,6 +49,12 @@ The nasal cavity uses `assets/data/nasal-cavity.json` and `nasal-viewer.js`. Sel
 
 The turbinate illustration uses `assets/data/turbinates.json` and `turbinate-viewer.js`. Each route has an image-relative centreline, a velocity profile and a clipping polygon. Eddies use the clipping polygon of their host route. Presets set the relative speed, route density, lateral variation, eddy density and trail length. Review the upper fold identity, each narrow passage and both eddy pockets against the artwork before publication.
 
+## Add an Essential Takeaway
+
+Set a lesson's `takeaway` to a short `principle`, an optional everyday `analogy`, patient `examples` and practical `implications`. Add an optional static `illustration` with a source and alternative text. Keep the takeaway self-contained so learners can use it without opening Explore the Science.
+
+The laminar illustration is rendered from `assets/data/laminar-flow.json` by `physics-viewer.js`. The slider scales the speed of the same idealised velocity profile. It does not model transitions between flow regimes or measured flow rates.
+
 ## Add formative practice
 
 Set a lesson's `practice` path to a JSON file such as `assets/data/activities/nose.json`. Use stable activity and option IDs. The reusable components support sequencing, matching, scenario questions and a one-question-at-a-time knowledge check. A correct submission marks an activity complete. Resetting sequencing or matching clears that activity's completion, while scenario retries retain any completion already earned. The knowledge check saves submitted answers and the first and latest completed scores. Practice progress shares the lesson's browser storage and stays independent of the manual lesson completion button.

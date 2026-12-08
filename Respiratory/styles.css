@@ -334,12 +334,32 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .intro-features .learning-feature { margin: 0; }
 .learning-feature { border-inline-start: 4px solid var(--feature-accent); background: var(--feature-tint); }
 .feature-objective { --feature-accent: var(--objective); --feature-icon: var(--objective-icon); --feature-tint: var(--objective-tint); }
+.feature-guidance { --feature-accent: var(--objective); --feature-icon: var(--objective-icon); --feature-tint: var(--objective-tint); }
 .feature-principle { --feature-accent: var(--principle); --feature-tint: var(--principle-tint); }
 .feature-why { --feature-accent: var(--science); --feature-icon: var(--science-icon); --feature-tint: var(--science-tint); }
 .feature-bedside { --feature-accent: var(--clinical); --feature-icon: var(--clinical-icon); --feature-tint: var(--clinical-tint); }
 .feature-think { --feature-accent: var(--think); --feature-tint: var(--think-tint); }
 details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .learning-feature h4 { margin: 0; font-size: 1.05rem; }
+.optional-science-note { display: block; margin-inline-start: 1rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.essential-takeaway .takeaway-principle { font-size: 1.16rem; line-height: 1.45; font-weight: 750; }
+.essential-takeaway .takeaway-illustration { display: block; width: min(100%, 30rem); height: auto; margin: 1rem 0; border-radius: .55rem; }
+.essential-takeaway ul { margin-block-start: -.5rem; }
+.physics-viewer { display: grid; gap: .55rem; }
+.physics-viewer > svg { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.physics-viewer .physics-hidden { display: none; }
+.physics-wall { stroke-width: 4; filter: drop-shadow(0 0 5px #2689c5); }
+.physics-dot { filter: drop-shadow(0 0 3px #79ddff); }
+.physics-label { font: 650 17px "Segoe UI", system-ui, sans-serif; }
+.physics-slider { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; font-weight: 650; }
+.physics-slider input { flex: 1 1 10rem; min-width: 0; accent-color: var(--link); }
+.physics-viewer .action:disabled { opacity: .58; cursor: default; }
+.physics-viewer .anatomy-reduced-motion { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .physics-viewer .anatomy-reduced-motion { display: block; }
+  .physics-viewer .anatomy-motion-control { display: none; }
+}
+.physics-loading { padding: 1rem; border: 1px solid var(--line); border-radius: .55rem; }
 .reflection-question { display: block; margin: .35rem 0 0 1.9rem; }
 .lesson-reflection p:last-child { margin-bottom: 0; }
 .feature-icon {
