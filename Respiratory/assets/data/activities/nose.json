@@ -5,7 +5,7 @@
       "id": "follow-the-air",
       "type": "sequencing",
       "title": "Follow the Air",
-      "instructions": "Arrange the following structures in the order that inspired air passes through them.",
+      "instructions": "Arrange these four labelled landmarks in the order that inspired air passes through them.",
       "options": [
         {
           "id": "nostril",
@@ -14,10 +14,6 @@
         {
           "id": "vestibule",
           "label": "Nasal vestibule"
-        },
-        {
-          "id": "valve",
-          "label": "Nasal valve"
         },
         {
           "id": "cavity",
@@ -31,7 +27,6 @@
       "answer": [
         "nostril",
         "vestibule",
-        "valve",
         "cavity",
         "nasopharynx"
       ],
@@ -40,7 +35,7 @@
         "correct": "Your sequence is correct."
       },
       "explanations": [
-        "Inspired air enters through the nostril, passes through the nasal vestibule and nasal valve, travels through the nasal cavity and continues into the nasopharynx.",
+        "Inspired air enters through the nostril, passes through the nasal vestibule, travels through the nasal cavity and continues into the nasopharynx.",
         "The shape and lining of these structures influence the movement and conditioning of inspired air."
       ]
     },

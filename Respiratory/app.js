@@ -1,8 +1,8 @@
-import { chapters } from './content.js?v=learning-practice';
+import { chapters } from './content.js?v=practice-corrections';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
-import { renderLearningPractice } from './learning-activities.js';
+import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>

@@ -64,7 +64,7 @@ export const chapters = [
             "We will explore the relationship between airway dimensions, airflow and resistance in the next section."
           ]
         },
-        practice: './assets/data/activities/nose.json'
+        practice: './assets/data/activities/nose.json?v=practice-corrections'
       },
       {
         id: 'airflow', title: 'The science of airflow', minutes: 7,

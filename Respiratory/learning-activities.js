@@ -175,14 +175,20 @@ function matching(activity, setComplete) {
     row.append(field, mark);
     rows.append(row);
     select.addEventListener('change', () => {
-      if (select.value && [...assignments].some(([key, value]) => key !== id && value === select.value)) {
-        select.value = assignments.get(id) ?? '';
-        return;
+      const selected = select.value;
+      const previous = assignments.get(id);
+      const other = selected && activity.prompts.find(prompt => prompt.id !== id && assignments.get(prompt.id) === selected);
+      if (other) {
+        if (previous) assignments.set(other.id, previous);
+        else assignments.delete(other.id);
       }
-      if (select.value) assignments.set(id, select.value);
+      if (selected) assignments.set(id, selected);
       else assignments.delete(id);
       clearFeedback();
       refresh();
+      if (other) response.textContent = previous
+        ? 'Swapped the functions for ' + label + ' and ' + other.label + '.'
+        : 'Moved the function to ' + label + '. Choose a new function for ' + other.label + '.';
     });
     return { id, select, row, mark };
   });
@@ -232,18 +238,16 @@ function matching(activity, setComplete) {
   }
 
   function refresh() {
-    const used = new Set(assignments.values());
     for (const { id, select } of fields) {
-      const selected = assignments.get(id) ?? '';
-      for (const option of select.options) option.disabled = used.has(option.value) && option.value !== selected;
-      select.value = selected;
+      select.value = assignments.get(id) ?? '';
     }
     check.disabled = assignments.size !== fields.length;
   }
 
   const actions = element('div', undefined, 'actions');
   actions.append(check, reset);
-  root.append(rows, actions, response);
+  root.append(element('p', 'Choosing a function already in use swaps the two answers. If your row is blank, it moves the function to that row.', 'practice-meta'),
+    rows, actions, response);
   populate();
   return root;
 }
