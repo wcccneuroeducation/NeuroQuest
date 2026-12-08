@@ -1,5 +1,5 @@
 import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=intro-cellular';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=nasal-cavity';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
 
@@ -221,6 +221,19 @@ function renderChapterContent(lesson, illustrations) {
   for (const id of lesson.images ?? []) {
     if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
   }
+  for (const feature of lesson.features ?? []) {
+    article.append(learningFeature(element, feature));
+  }
+  if (lesson.reflection) {
+    const reflection = element('details', undefined, 'learning-feature feature-think lesson-reflection');
+    const label = element('summary');
+    const icon = element('span', '↳', 'feature-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    label.append(icon, document.createTextNode('Think It Through'));
+    label.append(element('strong', lesson.reflection.question, 'reflection-question'));
+    reflection.append(label, ...lesson.reflection.paragraphs.map(text => element('p', text)));
+    article.append(reflection);
+  }
   if (lesson.deeper) {
     const details = element('details', undefined, 'learning-feature feature-why');
     const summary = element('summary', 'Explore the science · ' + lesson.deeper[0]);
@@ -249,7 +262,7 @@ function renderChapterContent(lesson, illustrations) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=intro-cellular');
+  const response = await fetch('./image-manifest.json?v=nasal-cavity');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

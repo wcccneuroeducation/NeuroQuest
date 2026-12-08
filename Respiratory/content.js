@@ -9,12 +9,57 @@ export const chapters = [
         topics: [
           ['The first part of the airway', 'Air enters through the nostrils, passes through the nasal cavity and reaches the nasopharynx. The septum divides the cavity. The turbinates are curved projections from its lateral walls that increase the mucosal surface area and shape the channels through which air passes.'],
           ['Warming, humidifying and filtering', 'Blood vessels close to the mucosal surface supply heat, and water evaporates from the moist lining into the incoming air. Coarse hairs near the nostrils catch larger particles. Mucus traps other particles and cilia move mucus towards the pharynx, where it can be swallowed.'],
-          ['Geometry changes the flow', 'Air speeds up through narrow regions and changes direction around curves. Jets, recirculation and sometimes local turbulence redistribute air, depending on anatomy and inspiratory flow. This mixing can bring more incoming air into contact with warm, moist mucosa. Mouth breathing bypasses the nasal passages. The mouth and downstream airways still condition air, with less contribution from the nasal surfaces.']
+          ['Geometry changes the flow', 'Air speeds up through narrow regions and changes direction around curves. Jets, recirculation and sometimes local turbulence redistribute air, depending on anatomy and inspiratory flow. This mixing can bring more incoming air into contact with warm, moist mucosa. Mouth breathing bypasses the nasal passages. The mouth and downstream airways still condition air, with less contribution from the nasal surfaces.'],
+          ['More than an entrance', 'The turbinates create curved channels and increase the surface available for heat and moisture exchange. Together, nasal geometry, vascular supply and the moist lining warm, humidify and partially filter inspired air. The same geometry that supports air conditioning also contributes to airway resistance.']
         ],
         principle: 'Heat and water transfer depend on the available surface area and how the moving air contacts it.',
         clinical: 'An endotracheal tube bypasses the upper airway. Artificial humidification replaces moisture normally added upstream and helps limit the drying and thickening of airway secretions.',
         summary: 'The nasal cavity uses its shape, blood supply and mucosal lining to prepare air for the lower respiratory tract.',
         images: ['respiratory-tract', 'nasal-cavity', 'turbinates'],
+        "features": [
+          {
+            "kind": "why",
+            "title": "Understanding the Why",
+            "paragraphs": [
+              "Why isn't the nasal cavity simply a straight tube?",
+              "A straight tube would provide a relatively direct route for inspired air.",
+              "However, the curved internal structures of the nasal cavity increase the available mucosal surface area and influence the way air moves through it.",
+              "Changes in airflow direction, local velocity and mixing influence the interaction between inspired air and the mucosal surfaces.",
+              "This supports the warming, humidification and filtration of inspired air.",
+              "The shape of the nasal cavity therefore reflects its function.",
+              "We will explore the scientific principles governing airflow in the next section."
+            ]
+          },
+          {
+            "kind": "principle",
+            "title": "Key Principle",
+            "paragraphs": [
+              "Anatomical structure influences physiological function.",
+              "The geometry of an airway affects how air moves through it, whilst the characteristics of its lining influence what happens to that air during its journey."
+            ]
+          },
+          {
+            "kind": "bedside",
+            "title": "At the Bedside",
+            "paragraphs": [
+              "What happens when we bypass the nose?",
+              "An endotracheal tube or tracheostomy bypasses the normal nasal air conditioning mechanisms.",
+              "Inspired gas therefore no longer receives the same warming, humidification and filtration normally provided by the upper airway.",
+              "Without adequate humidification, airway secretions may become thicker and more difficult to clear, potentially contributing to airway obstruction.",
+              "This is why appropriate humidification is an important consideration when caring for patients with artificial airways.",
+              "We will return to this principle when exploring artificial airways and mechanical ventilation."
+            ]
+          }
+        ],
+        "reflection": {
+          "question": "Why might a patient with a blocked nose find breathing more difficult?",
+          "paragraphs": [
+            "Swelling of the nasal mucosa reduces the available airway cross-sectional area.",
+            "This can increase resistance to airflow, meaning that a greater pressure difference may be required to achieve the same airflow.",
+            "The patient may therefore experience increased breathing effort or compensate by breathing through the mouth.",
+            "We will explore the relationship between airway dimensions, airflow and resistance in the next section."
+          ]
+        },
         activities: ['Respiratory tract sequencing'],
         check: {
           prompt: 'Why does an intubated patient need artificial humidification?',

@@ -14,9 +14,10 @@
     "title": "Sagittal nasal cavity",
     "description": "Label the nostril, nasal valve, turbinate profiles, nasopharynx and vascular mucosa using a sagittal view.",
     "filename": "nasal-cavity.webp",
+    "viewer": "./assets/data/nasal-cavity.json",
     "aspectRatio": "4:3",
-    "caption": "Air passes through narrow channels before reaching the pharynx.",
-    "alt": "Sagittal view of the nasal cavity showing the turbinate profiles and route to the nasopharynx."
+    "caption": "Simplified sagittal cutaway of the nasal cavity demonstrating the relationship between nasal anatomy, airflow and the conditioning of inspired air. Particle movement and colour transitions are illustrative and are not to scale.",
+    "alt": "Sagittal cutaway of the nose and upper throat showing nasal hairs, three folds of vascular nasal lining, air passages above the palate and the passage behind the nasal cavity."
   },
   {
     "id": "turbinates",

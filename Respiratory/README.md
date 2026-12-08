@@ -45,6 +45,8 @@ The perfusion figure uses `assets/data/intro-perfusion.json`. Trace each route a
 
 The cellular respiration figure uses `assets/data/intro-cellular-respiration.json` for independent oxygen, carbon dioxide and ATP paths. ATP uses a labelled SVG symbol and separate gold pulses positioned at the cristae. The processes share a playback cycle, with independent offsets and particle counts for each stream.
 
+The nasal cavity uses `assets/data/nasal-cavity.json` and `nasal-viewer.js`. Select an anatomy hotspot to show one annotation at a time. Animation route points and heat surfaces use image-relative percentages. A route's `speed` multiplies its repeat rate, `timing` maps elapsed fractions to distance fractions, and `hold` keeps a captured particle at its endpoint before fading. The valve and connections between several channels are unclear in the source image. Review the fold and posterior palate landmarks, channel path endpoints and filtration targets clinically before publication.
+
 ## Clinical review notes
 
 Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.

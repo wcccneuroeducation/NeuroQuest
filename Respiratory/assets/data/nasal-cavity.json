@@ -1,0 +1,437 @@
+{
+  "id": "nasal-cavity",
+  "src": "../images/nasal-cavity.webp",
+  "title": "Nasal airflow and air conditioning",
+  "aspectRatio": "4:3",
+  "caption": "Simplified sagittal cutaway of the nasal cavity demonstrating the relationship between nasal anatomy, airflow and the conditioning of inspired air. Particle movement and colour transitions are illustrative and are not to scale.",
+  "alt": "Sagittal cutaway of the nose and upper throat showing nasal hairs, three folds of vascular nasal lining, air passages above the palate and the passage behind the nasal cavity.",
+  "groups": {
+    "air": {
+      "border": "#36BFFF",
+      "arrow": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35"
+    },
+    "fold": {
+      "border": "#B66AFF",
+      "arrow": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38"
+    },
+    "mucosa": {
+      "border": "#FF5268",
+      "arrow": "#FF5268",
+      "from": "#641B2B",
+      "to": "#300C1A"
+    },
+    "support": {
+      "border": "#E8C477",
+      "arrow": "#E8C477",
+      "from": "#554017",
+      "to": "#292008"
+    }
+  },
+  "structures": [
+    {
+      "id": "nostril",
+      "label": "Nostril",
+      "group": "air",
+      "box": [2, 75, 20, 6],
+      "target": [10.22, 68.88],
+      "fontSize": 17,
+      "description": "The external opening through which air enters the nasal airway."
+    },
+    {
+      "id": "vestibule",
+      "label": "Nasal vestibule",
+      "group": "air",
+      "box": [2, 53, 23, 6],
+      "target": [14.36, 65.65],
+      "fontSize": 17,
+      "description": "The first part of the nasal airway. Coarse hairs help intercept larger airborne particles."
+    },
+    {
+      "id": "superior-turbinate",
+      "label": "Superior turbinate",
+      "group": "fold",
+      "box": [44, 6, 24, 6],
+      "target": [52.62, 26.43],
+      "fontSize": 17,
+      "description": "The upper illustrated fold. Turbinates are bony projections covered with vascular mucosa."
+    },
+    {
+      "id": "middle-turbinate",
+      "label": "Middle turbinate",
+      "group": "fold",
+      "box": [37, 19, 23, 6],
+      "target": [47.24, 41.34],
+      "fontSize": 17,
+      "description": "The middle illustrated fold, which increases the mucosal surface available to condition air."
+    },
+    {
+      "id": "inferior-turbinate",
+      "label": "Inferior turbinate",
+      "group": "fold",
+      "box": [27, 35, 24, 6],
+      "target": [43.3, 55.25],
+      "fontSize": 17,
+      "description": "The lower illustrated fold, which helps shape the passage above the nasal floor."
+    },
+    {
+      "id": "nasal-meatuses",
+      "label": "Nasal meatuses",
+      "group": "fold",
+      "box": [36, 27, 24, 6],
+      "target": [52.07, 59.3],
+      "fontSize": 17,
+      "description": "Air passages beneath the corresponding turbinates. The hotspot marks the passage beneath the inferior turbinate."
+    },
+    {
+      "id": "vascular-mucosa",
+      "label": "Vascular nasal mucosa",
+      "group": "mucosa",
+      "box": [29, 7, 28, 6],
+      "target": [37.64, 35.54],
+      "fontSize": 17,
+      "description": "The moist lining contributes to warming, humidification and filtration. Its blood supply replenishes heat within the tissues."
+    },
+    {
+      "id": "hard-palate",
+      "label": "Hard palate",
+      "group": "support",
+      "box": [29, 78, 22, 6],
+      "target": [51.8, 64.92],
+      "fontSize": 17,
+      "description": "The bony structure separating the nasal cavity from the oral cavity."
+    },
+    {
+      "id": "soft-palate",
+      "label": "Soft palate",
+      "group": "support",
+      "box": [44, 87, 24, 6],
+      "target": [75.83, 76.06],
+      "fontSize": 17,
+      "description": "The mobile continuation of the hard palate. It helps coordinate breathing and swallowing."
+    },
+    {
+      "id": "nasopharynx",
+      "label": "Nasopharynx",
+      "group": "air",
+      "box": [72, 20, 25, 6],
+      "target": [80.73, 57.55],
+      "fontSize": 17,
+      "description": "The passage behind the nasal cavity through which inspired air travels towards the lower pharynx."
+    }
+  ],
+  "nasal": {
+    "duration": 5400,
+    "particlesPerPath": 2,
+    "colours": {
+      "air": "#36BFFF",
+      "cool": "#478BFF",
+      "warm": "#FFB454",
+      "vapour": "#A5F3FC",
+      "contaminant": "#A8A29E",
+      "mucosa": "#FF5268"
+    },
+    "temperature": {
+      "from": 0.18,
+      "to": 0.87
+    },
+    "paths": {
+      "air": [
+        {
+          "points": [
+            [10.5, 67.77],
+            [12.71, 66.67],
+            [15.4, 66.11],
+            [18.16, 66.21]
+          ],
+          "speed": 1.32,
+          "radius": 3.7,
+          "offset": 0.06,
+          "timing": [
+            [0, 0],
+            [0.52, 0.34],
+            [0.72, 0.8],
+            [1, 1]
+          ]
+        },
+        {
+          "points": [
+            [42.06, 29.28],
+            [46.96, 30.85],
+            [52.69, 32.32],
+            [58.36, 32.6],
+            [62.78, 33.43],
+            [65.88, 34.16]
+          ],
+          "speed": 0.83,
+          "radius": 3.3,
+          "offset": 0.14,
+          "timing": [
+            [0, 0],
+            [0.4, 0.3],
+            [0.63, 0.7],
+            [1, 1]
+          ]
+        },
+        {
+          "points": [
+            [33.29, 42.17],
+            [38.54, 44.48],
+            [43.44, 46.32],
+            [49.59, 46.96],
+            [55.18, 46.22],
+            [60.91, 44.84],
+            [64.78, 45.21],
+            [67.06, 47.33]
+          ],
+          "speed": 1.08,
+          "radius": 3.4,
+          "offset": 0.27
+        },
+        {
+          "points": [
+            [33.15, 59.12],
+            [38.67, 59.94],
+            [45.93, 60.04],
+            [53.38, 59.21],
+            [60.57, 57.92],
+            [66.44, 57.92],
+            [70.72, 59.94],
+            [73.62, 63.08],
+            [76.38, 67.5],
+            [78.31, 72.74],
+            [79.42, 78.45],
+            [80.18, 85.82]
+          ],
+          "speed": 0.98,
+          "radius": 3.6,
+          "offset": 0.41,
+          "timing": [
+            [0, 0],
+            [0.3, 0.23],
+            [0.51, 0.55],
+            [0.77, 0.75],
+            [1, 1]
+          ]
+        }
+      ],
+      "vapour": [
+        {
+          "points": [
+            [44.48, 59.21],
+            [46.55, 59.67],
+            [49.45, 59.76],
+            [54.21, 59.12],
+            [61.74, 58.01]
+          ],
+          "speed": 0.84,
+          "radius": 2.3,
+          "offset": 0.11,
+          "count": 2,
+          "grow": true
+        },
+        {
+          "points": [
+            [60.77, 60.77],
+            [62.91, 59.48],
+            [66.51, 58.56],
+            [70.58, 60.59],
+            [74.93, 65.1],
+            [78.11, 71.82]
+          ],
+          "speed": 0.98,
+          "radius": 2.4,
+          "offset": 0.37,
+          "count": 2,
+          "grow": true
+        },
+        {
+          "points": [
+            [71.2, 62.25],
+            [72.79, 62.52],
+            [75.41, 65.84],
+            [77.49, 70.35],
+            [79.07, 78.45],
+            [79.9, 85.45]
+          ],
+          "speed": 1.1,
+          "radius": 2.4,
+          "offset": 0.62,
+          "count": 2,
+          "grow": true
+        }
+      ],
+      "filter": [
+        {
+          "points": [
+            [10.43, 68.05],
+            [11.26, 66.57],
+            [12.43, 65.29]
+          ],
+          "speed": 1.02,
+          "radius": 5,
+          "offset": 0.07,
+          "count": 1,
+          "hold": 0.55
+        },
+        {
+          "points": [
+            [15.61, 67.77],
+            [14.71, 66.21],
+            [14.16, 64.27]
+          ],
+          "speed": 0.89,
+          "radius": 4.3,
+          "offset": 0.32,
+          "count": 1,
+          "hold": 0.5
+        },
+        {
+          "points": [
+            [40.26, 59.94],
+            [44.34, 59.94],
+            [49.45, 59.85],
+            [53.11, 60.87]
+          ],
+          "speed": 1.09,
+          "radius": 2.8,
+          "offset": 0.14,
+          "count": 1,
+          "hold": 0.42
+        },
+        {
+          "points": [
+            [54.35, 59.3],
+            [60.7, 57.64],
+            [67.06, 58.29],
+            [71.34, 60.96],
+            [76.86, 68.97],
+            [79.83, 82.41]
+          ],
+          "speed": 0.92,
+          "radius": 2.7,
+          "offset": 0.49,
+          "count": 1
+        }
+      ]
+    },
+    "arrows": [
+      [
+        [41.37, 59.48],
+        [47.86, 59.85],
+        [54.56, 59.12]
+      ],
+      [
+        [77.14, 70.53],
+        [79.01, 76.61],
+        [79.97, 82.69]
+      ]
+    ],
+    "heatSurfaces": [
+      [
+        [36.67, 59.58],
+        [44.41, 59.21],
+        [51.24, 58.47],
+        [59.19, 57.18],
+        [65.33, 55.71]
+      ],
+      [
+        [37.71, 43.46],
+        [44.89, 44.75],
+        [51.93, 44.94],
+        [58.49, 43.28]
+      ]
+    ],
+    "modes": [
+      {
+        "id": "anatomy",
+        "title": "Anatomy",
+        "description": "Select a hotspot or a structure name to see its role."
+      },
+      {
+        "id": "airflow",
+        "title": "Airflow",
+        "streams": [
+          "air"
+        ],
+        "legend": [
+          [
+            "air",
+            "Inspired airflow"
+          ]
+        ],
+        "description": "Inspired air speeds up through narrow regions such as the nasal valve. Channels curve around the turbinates and distribute air along different routes. The animation traces separate visible passages and illustrates changes in local speed. It is a schematic overview of airflow."
+      },
+      {
+        "id": "conditioning",
+        "title": "Air conditioning",
+        "options": [
+          {
+            "id": "warming",
+            "title": "Warming",
+            "streams": [
+              "air"
+            ],
+            "legend": [
+              [
+                "cool",
+                "Cooler air"
+              ],
+              [
+                "warm",
+                "Warmer air"
+              ],
+              [
+                "mucosa",
+                "Vascular mucosa"
+              ]
+            ],
+            "description": "Heat passes from the richly vascularised tissues, through the mucosal surface, to inspired air. The air warms progressively as it passes along the lining."
+          },
+          {
+            "id": "humidification",
+            "title": "Humidification",
+            "streams": [
+              "air",
+              "vapour"
+            ],
+            "legend": [
+              [
+                "air",
+                "Inspired airflow"
+              ],
+              [
+                "vapour",
+                "Water vapour"
+              ]
+            ],
+            "description": "Water evaporates from the moist mucosal lining and joins the moving air as vapour."
+          },
+          {
+            "id": "filtration",
+            "title": "Filtration",
+            "streams": [
+              "air",
+              "filter"
+            ],
+            "legend": [
+              [
+                "air",
+                "Inspired airflow"
+              ],
+              [
+                "contaminant",
+                "Airborne contaminants"
+              ]
+            ],
+            "description": "Nasal hairs intercept some larger particles, and mucus traps some smaller ones. Other particles continue through the airway. Mucociliary clearance helps remove material trapped in mucus."
+          }
+        ]
+      }
+    ],
+    "legendNote": "Colours identify the animated elements. Particle size, speed, colour and quantity are illustrative."
+  }
+}

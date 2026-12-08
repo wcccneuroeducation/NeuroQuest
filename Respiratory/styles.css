@@ -202,6 +202,16 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-phase-arrows { opacity: .55; }
 .anatomy-phase-arrows.is-active { opacity: 1; }
 .anatomy-phase-particle { filter: drop-shadow(0 0 3px var(--particle-glow)); }
+.nasal-segments {
+  width: fit-content;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--wash);
+}
+.nasal-heat path { fill: none; stroke-width: 8; stroke-linecap: round; }
+.anatomy-viewer .nasal-colour-note { margin: 0; font-size: .875rem; color: var(--muted); }
+.anatomy-viewer .nasal-anatomy-only { display: none; }
 .anatomy-atp-symbol text { font-size: 10px; font-weight: 750; }
 .anatomy-static-labels text, .anatomy-static-labels .anatomy-box { pointer-events: none; }
 .anatomy-diffusion-arrows path {
@@ -328,6 +338,8 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .feature-think { --feature-accent: var(--think); --feature-tint: var(--think-tint); }
 details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .learning-feature h4 { margin: 0; font-size: 1.05rem; }
+.reflection-question { display: block; margin: .35rem 0 0 1.9rem; }
+.lesson-reflection p:last-child { margin-bottom: 0; }
 .feature-icon {
   display: inline-grid;
   place-items: center;

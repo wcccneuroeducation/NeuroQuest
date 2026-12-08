@@ -1,3 +1,5 @@
+import { mountNasalViewer } from './nasal-viewer.js';
+
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
 
@@ -73,6 +75,10 @@ function createViewer(config, image) {
     });
     marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colors.arrow }));
     defs.append(gradient, marker);
+  }
+  if (config.nasal) {
+    mountNasalViewer({ config, point, viewer, stage, svg, prefix, svgElement, control, annotationLabel, curvedPath });
+    return viewer;
   }
   if (config.phases) {
     mountPhaseControls({ config, point, viewer, stage, svg, prefix });
