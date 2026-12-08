@@ -26,10 +26,15 @@ export function renderPhysicsViewer(config, element) {
   const length = right - left;
   const root = element('section', undefined, 'physics-viewer');
   root.setAttribute('aria-label', config.title);
-  const stage = svgElement('svg', {
+  const stage = element('div', undefined, 'physics-stage');
+  const flowSvg = svgElement('svg', {
     viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': config.alt ??
       'A blue tube with horizontal streams. Gas in the middle moves faster than gas near the walls.'
   });
+  const overlay = svgElement('svg', {
+    viewBox: `0 0 ${width} ${height}`, class: 'physics-overlay', 'aria-hidden': 'true'
+  });
+  stage.append(flowSvg, overlay);
   const defs = svgElement('defs');
   const clip = svgElement('clipPath', { id: id + '-tube' });
   clip.append(svgElement('rect', { x: left, y: top, width: length, height: bottom - top }));
@@ -42,8 +47,10 @@ export function renderPhysicsViewer(config, element) {
     markerWidth: 5, markerHeight: 5, orient: 'auto'
   });
   labelHead.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colours.walls }));
-  defs.append(clip, head, labelHead);
-  stage.append(defs, svgElement('rect', { width, height, fill: colours.background }),
+  defs.append(clip);
+  const overlayDefs = svgElement('defs');
+  overlayDefs.append(head, labelHead);
+  flowSvg.append(defs, svgElement('rect', { width, height, fill: colours.background }),
     svgElement('rect', { x: left, y: top, width: length, height: bottom - top, fill: colours.inside }));
   const flow = svgElement('g', { 'clip-path': `url(#${id}-tube)` });
   const trailGroup = svgElement('g');
@@ -51,11 +58,12 @@ export function renderPhysicsViewer(config, element) {
   flow.append(trailGroup, dots);
   const profile = svgElement('g');
   const annotations = svgElement('g');
-  stage.append(flow, profile);
+  flowSvg.append(flow);
+  overlay.append(overlayDefs, profile);
   for (const edge of [top, bottom]) {
-    stage.append(svgElement('line', { x1: left, x2: right, y1: edge, y2: edge, stroke: colours.walls, class: 'physics-wall' }));
+    overlay.append(svgElement('line', { x1: left, x2: right, y1: edge, y2: edge, stroke: colours.walls, class: 'physics-wall' }));
   }
-  stage.append(annotations);
+  overlay.append(annotations);
   const marks = Array.from({ length: particles.lanes }, (_, lane) => {
     const fraction = lane / (particles.lanes - 1) * 2 - 1;
     const velocity = laminarVelocity(fraction);
@@ -139,7 +147,7 @@ export function renderPhysicsViewer(config, element) {
   const restart = control('Restart', () => {
     stop();
     for (const mark of marks) mark.position = mark.origin;
-    draw(0);
+    drawParticles(0);
     start();
   });
   const toggle = (name, initial, set) => {
@@ -148,7 +156,7 @@ export function renderPhysicsViewer(config, element) {
       active = !active;
       button.textContent = (active ? 'Hide ' : 'Show ') + name;
       set(active);
-      draw(0);
+      updateOverlay();
     });
     return button;
   };
@@ -162,10 +170,11 @@ export function renderPhysicsViewer(config, element) {
   for (const button of [play, pause, restart]) button.classList.add('anatomy-motion-control');
   slider.addEventListener('input', () => {
     value.textContent = slider.value + '%';
-    draw(0);
+    drawParticles(0);
+    updateOverlay();
   });
 
-  function draw(dt) {
+  function drawParticles(dt) {
     const relative = Number(slider.value) / 100;
     for (const mark of marks) {
       mark.position = (mark.position + particles.speed * mark.velocity * relative * dt) % length;
@@ -177,6 +186,10 @@ export function renderPhysicsViewer(config, element) {
         line.setAttribute('x2', px - segment * index);
       });
     }
+  }
+
+  function updateOverlay() {
+    const relative = Number(slider.value) / 100;
     const amplitude = x(24) * relative;
     for (const { fraction, line } of vector) line.setAttribute('x2', reference + amplitude * laminarVelocity(fraction));
     curve.setAttribute('d', `M${reference},${top} Q${reference + 2 * amplitude},${centre} ${reference},${bottom}`);
@@ -205,7 +218,7 @@ export function renderPhysicsViewer(config, element) {
       stop();
       return;
     }
-    draw(Math.min(.05, (now - (previous ?? now)) / 1000));
+    drawParticles(Math.min(.05, (now - (previous ?? now)) / 1000));
     previous = now;
     frame = requestAnimationFrame(tick);
   }
@@ -218,7 +231,8 @@ export function renderPhysicsViewer(config, element) {
   }
 
   stop();
-  draw(0);
+  drawParticles(0);
+  updateOverlay();
   root.append(stage, toolbar, sliderLabel,
     element('p', 'Animation is disabled while reduced motion is enabled.', 'anatomy-reduced-motion'),
     ...(wallNote ? [wallNote] : []),

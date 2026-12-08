@@ -3,7 +3,7 @@ import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
-import { renderPhysicsViewer } from './physics-viewer.js?v=laminar-annotations';
+import { renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
