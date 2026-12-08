@@ -21,12 +21,13 @@
   },
   {
     "id": "turbinates",
-    "title": "Nasal turbinates and turbulent airflow",
+    "title": "Nasal turbinates and airflow dynamics",
     "description": "Show jets, bends and regions of possible local mixing over the mucosa. Label the depicted flow as a schematic example.",
     "filename": "turbinates.webp",
+    "viewer": "./assets/data/turbinates.json",
     "aspectRatio": "16:9",
-    "caption": "Nasal geometry influences how air contacts the mucosa.",
-    "alt": "Airflow lines bend around turbinates, with local mixing near the mucosal surface."
+    "caption": "Magnified schematic representation of the nasal turbinates and surrounding air passages. Animated airflow patterns illustrate possible changes in velocity, direction, local mixing and recirculation. They are not derived from measured airflow or computational fluid dynamics.",
+    "alt": "Magnified sagittal view of three red vascular turbinate folds with dark nasal air passages between them."
   },
   {
     "id": "laminar-flow",

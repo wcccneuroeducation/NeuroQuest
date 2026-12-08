@@ -210,6 +210,8 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   background: var(--wash);
 }
 .nasal-heat path { fill: none; stroke-width: 8; stroke-linecap: round; }
+.turbinate-spot-ring { fill: none; stroke-width: 2; stroke-dasharray: 4 3; }
+.anatomy-detail div > p:last-child { margin-bottom: 0; }
 .anatomy-viewer .nasal-colour-note { margin: 0; font-size: .875rem; color: var(--muted); }
 .anatomy-viewer .nasal-anatomy-only { display: none; }
 .anatomy-atp-symbol text { font-size: 10px; font-weight: 750; }
@@ -383,6 +385,9 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 }
 .intro-atp { color: var(--think); background: var(--think-tint); padding: 0 .2rem; border-radius: .2rem; }
 .intro-transition > p:last-child { margin-bottom: .35rem; }
+.lesson-transition { margin: 1.15rem 0; font-weight: 400; }
+.lesson-transition h3 { margin-top: 0; }
+.lesson-transition ul { margin-bottom: .35rem; }
 .pathway-steps {
   display: flex;
   flex-wrap: wrap;

@@ -1,10 +1,12 @@
+import { turbinateContent } from './turbinate-content.js';
+
 export const chapters = [
   {
     title: 'The Journey of a Breath',
     memoryAid: 'Trace the respiratory tract and match each region to its main function.',
     sections: [
       {
-        id: 'nose', title: 'Nose and nasal cavity', minutes: 5,
+        id: 'nose', title: 'Nose and nasal cavity', minutes: 9,
         objective: 'Explain how nasal anatomy conditions inspired air and what changes when that route is bypassed.',
         topics: [
           ['The first part of the airway', 'Air enters through the nostrils, passes through the nasal cavity and reaches the nasopharynx. The septum divides the cavity. The turbinates are curved projections from its lateral walls that increase the mucosal surface area and shape the channels through which air passes.'],
@@ -16,6 +18,8 @@ export const chapters = [
         clinical: 'An endotracheal tube bypasses the upper airway. Artificial humidification replaces moisture normally added upstream and helps limit the drying and thickening of airway secretions.',
         summary: 'The nasal cavity uses its shape, blood supply and mucosal lining to prepare air for the lower respiratory tract.',
         images: ['respiratory-tract', 'nasal-cavity', 'turbinates'],
+        figureNotes: { turbinates: turbinateContent },
+        transition: { paragraphs: turbinateContent.transition, topics: turbinateContent.preview },
         "features": [
           {
             "kind": "why",

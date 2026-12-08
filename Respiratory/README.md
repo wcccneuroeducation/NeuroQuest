@@ -47,6 +47,8 @@ The cellular respiration figure uses `assets/data/intro-cellular-respiration.jso
 
 The nasal cavity uses `assets/data/nasal-cavity.json` and `nasal-viewer.js`. Select an anatomy hotspot to show one annotation at a time. Animation route points and heat surfaces use image-relative percentages. A route's `speed` multiplies its repeat rate, `timing` maps elapsed fractions to distance fractions, and `hold` keeps a captured particle at its endpoint before fading. The valve and connections between several channels are unclear in the source image. Review the fold and posterior palate landmarks, channel path endpoints and filtration targets clinically before publication.
 
+The turbinate illustration uses `assets/data/turbinates.json` and `turbinate-viewer.js`. Each route has an image-relative centreline, a velocity profile and a clipping polygon. Eddies use the clipping polygon of their host route. Presets set the relative speed, route density, lateral variation, eddy density and trail length. Review the upper fold identity, each narrow passage and both eddy pockets against the artwork before publication.
+
 ## Clinical review notes
 
 Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.

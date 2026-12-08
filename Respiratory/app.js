@@ -1,5 +1,5 @@
-import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=nasal-cavity';
+import { chapters } from './content.js?v=turbinates';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
 
@@ -220,20 +220,17 @@ function renderChapterContent(lesson, illustrations) {
 
   for (const id of lesson.images ?? []) {
     if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
+    const notes = lesson.figureNotes?.[id];
+    if (notes) {
+      for (const [heading, text] of notes.topics) article.append(element('h3', heading), element('p', text));
+      for (const feature of notes.features) article.append(learningFeature(element, feature));
+      article.append(renderReflection(notes.reflection));
+    }
   }
   for (const feature of lesson.features ?? []) {
     article.append(learningFeature(element, feature));
   }
-  if (lesson.reflection) {
-    const reflection = element('details', undefined, 'learning-feature feature-think lesson-reflection');
-    const label = element('summary');
-    const icon = element('span', '↳', 'feature-icon');
-    icon.setAttribute('aria-hidden', 'true');
-    label.append(icon, document.createTextNode('Think It Through'));
-    label.append(element('strong', lesson.reflection.question, 'reflection-question'));
-    reflection.append(label, ...lesson.reflection.paragraphs.map(text => element('p', text)));
-    article.append(reflection);
-  }
+  if (lesson.reflection) article.append(renderReflection(lesson.reflection));
   if (lesson.deeper) {
     const details = element('details', undefined, 'learning-feature feature-why');
     const summary = element('summary', 'Explore the science · ' + lesson.deeper[0]);
@@ -258,11 +255,29 @@ function renderChapterContent(lesson, illustrations) {
   if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
     article.append(callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
   }
+  if (lesson.transition) {
+    const transition = element('section', undefined, 'intro-transition lesson-transition');
+    const topics = element('ul');
+    topics.append(...lesson.transition.topics.map(topic => element('li', topic)));
+    transition.append(element('h3', 'Next: The Science of Airflow'),
+      ...lesson.transition.paragraphs.map(text => element('p', text)), topics);
+    article.append(transition);
+  }
   if (lesson.topics) article.append(completionControl(lesson));
 }
 
+function renderReflection({ question, paragraphs }) {
+  const reflection = element('details', undefined, 'learning-feature feature-think lesson-reflection');
+  const label = element('summary');
+  const icon = element('span', '↳', 'feature-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  label.append(icon, document.createTextNode('Think It Through'), element('strong', question, 'reflection-question'));
+  reflection.append(label, ...paragraphs.map(text => element('p', text)));
+  return reflection;
+}
+
 async function start() {
-  const response = await fetch('./image-manifest.json?v=nasal-cavity');
+  const response = await fetch('./image-manifest.json?v=turbinates');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
