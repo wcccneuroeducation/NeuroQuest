@@ -5,12 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Respiratory anatomy and physiology for registered nurses.">
 <title>Understanding Breathing | Respiratory Foundations</title>
-<link rel="stylesheet" href="./styles.css?v=introduction">
-<script type="module" src="./app.js?v=introduction"></script>
+<script>
+(() => {
+  const key = 'neuroquest.respiratory.reading-theme';
+  const root = document.documentElement;
+  try {
+    if (localStorage.getItem(key) === 'dark') root.dataset.theme = 'dark';
+  } catch {
+    // The theme can still be changed for the current visit.
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('#theme-toggle');
+    const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    sync();
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      sync();
+      try {
+        localStorage.setItem(key, theme);
+      } catch {
+        // The current page already reflects the selection.
+      }
+    });
+    toggle.hidden = false;
+  });
+})();
+</script>
+<link rel="stylesheet" href="./styles.css?v=midnight-hybrid">
+<script type="module" src="./app.js?v=midnight-hybrid"></script>
 </head>
 <body>
 <a class="skip" href="#lesson">Skip to lesson</a>
-<header class="top"><div class="brand"><span class="monogram" aria-hidden="true">R</span> Respiratory Foundations</div><span class="audience">Anatomy &amp; physiology for nurses</span></header>
+<header class="top">
+  <div class="brand"><span class="monogram" aria-hidden="true">R</span> Respiratory Foundations</div>
+  <div class="top-tools">
+    <span class="audience">Anatomy &amp; physiology for nurses</span>
+    <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
 <div class="shell">
 <div class="sidebar">
 <button id="toggle" type="button" aria-expanded="true" aria-controls="course-nav">Module navigation</button>

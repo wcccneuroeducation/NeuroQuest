@@ -1,7 +1,7 @@
 import { chapters } from './content.js';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=structure-details';
 import { introduction } from './introduction-content.js';
-import { renderIntroduction } from './introduction.js';
+import { learningFeature, renderIntroduction } from './introduction.js?v=midnight-hybrid';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -203,13 +203,13 @@ function renderLesson(lesson, illustrations, moveFocus) {
 }
 
 function renderChapterContent(lesson, illustrations) {
-  article.append(callout('Learning objective', lesson.objective));
+  article.append(learningFeature(element, { kind: 'objective', title: 'Learning objective', paragraphs: [lesson.objective] }));
 
   if (lesson.topics) {
     lesson.topics.forEach(([heading, description]) => {
       article.append(element('h3', heading), element('p', description));
     });
-    article.append(callout('Key principle', lesson.principle));
+    article.append(learningFeature(element, { kind: 'principle', title: 'Key principle', paragraphs: [lesson.principle] }));
   } else {
     const list = element(lesson.ordered ? 'ol' : 'ul');
     lesson.plan.forEach(topic => list.append(element('li', topic)));
@@ -220,11 +220,17 @@ function renderChapterContent(lesson, illustrations) {
     if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
   }
   if (lesson.deeper) {
-    const details = element('details');
-    details.append(element('summary', 'Explore the science · ' + lesson.deeper[0]), element('p', lesson.deeper[1]));
+    const details = element('details', undefined, 'learning-feature feature-why');
+    const summary = element('summary', 'Explore the science · ' + lesson.deeper[0]);
+    const icon = element('span', '?', 'feature-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    summary.prepend(icon);
+    details.append(summary, element('p', lesson.deeper[1]));
     article.append(details);
   }
-  article.append(callout(lesson.plan ? 'Planned clinical application' : 'Clinical relevance', lesson.clinical, 'callout clinical'));
+  article.append(learningFeature(element, {
+    kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
+  }));
   if (lesson.summary) article.append(element('h3', 'In summary'), element('p', lesson.summary));
   if (lesson.check) article.append(knowledgeCheck(lesson.check));
   if (lesson.activities?.length) {

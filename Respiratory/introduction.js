@@ -1,4 +1,5 @@
 const icons = {
+  objective: '◎',
   principle: '◇',
   why: '?',
   bedside: '+',
