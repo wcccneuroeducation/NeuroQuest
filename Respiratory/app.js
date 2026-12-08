@@ -1,5 +1,5 @@
 import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=bilateral-airflow';
 
 const lessons = chapters.flatMap((chapter, chapterIndex) =>
   chapter.sections.map((section, sectionIndex) => ({
@@ -210,7 +210,7 @@ function renderLesson(lesson, illustrations, moveFocus) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json');
+  const response = await fetch('./image-manifest.json?v=bilateral-airflow');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   chapters.forEach((chapter, index) => {

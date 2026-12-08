@@ -153,7 +153,10 @@ function createViewer(config, image) {
   ];
   const settings = animation?.particles;
   const routes = paths.filter(path => path.points?.length > 1).map(({ points, from, to }) => {
-    const route = svgElement('polyline', { points: points.map(point).map(pair => pair.join(',')).join(' '), fill: 'none', stroke: 'none' });
+    const route = svgElement('polyline', {
+      points: points.map(point).map(pair => pair.join(',')).join(' '),
+      class: 'anatomy-airflow-trail', pathLength: 1, visibility: 'hidden'
+    });
     svg.append(route);
     const particles = Array.from({ length: settings?.count ?? 0 }, () =>
       svgElement('circle', { r: settings.radius, fill: settings.color, class: 'anatomy-particle', visibility: 'hidden' })
@@ -168,7 +171,8 @@ function createViewer(config, image) {
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
     play.textContent = 'Play ' + (animation?.label.toLowerCase() ?? 'sequence');
-    for (const { particles } of routes) {
+    for (const { route, particles } of routes) {
+      route.setAttribute('visibility', 'hidden');
       for (const particle of particles) particle.setAttribute('visibility', 'hidden');
     }
   }
@@ -197,6 +201,11 @@ function createViewer(config, image) {
         nextStep = (index + 1) % sequence.length;
       }
       routes.forEach(({ route, particles, from, to }, routeIndex) => {
+        if (from > 0 && progress > from) {
+          const traced = Math.min((progress - from) / (to - from), 1);
+          route.setAttribute('stroke-dasharray', traced + ' 1');
+          route.setAttribute('visibility', 'visible');
+        }
         particles.forEach((particle, i) => {
           const fraction = (progress - i * 0.045 - from) / (to - from);
           const visible = fraction >= 0 && fraction <= 1;

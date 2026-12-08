@@ -76,6 +76,14 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-highlights > * { display: none; fill-opacity: .25; stroke-width: 3; }
 .anatomy-highlights > .is-active { display: inline; }
 .anatomy-particle { filter: drop-shadow(0 0 3px #53daff); }
+.anatomy-airflow-trail {
+  fill: none;
+  stroke: #83e5ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #53daff);
+}
 .anatomy-controls, .anatomy-choices { display: flex; flex-wrap: wrap; gap: .35rem; }
 .anatomy-viewer button {
   padding: .35rem .65rem;

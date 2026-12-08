@@ -4,7 +4,7 @@
     "title": "Complete respiratory tract",
     "description": "Trace inspired air from the nostrils through the upper and lower airways to an alveolar inset.",
     "filename": "respiratory-tract.webp",
-    "viewer": "./assets/data/respiratory-tract.json",
+    "viewer": "./assets/data/respiratory-tract.json?v=bilateral-airflow",
     "aspectRatio": "16:10",
     "caption": "The route of inspired air from the nose to the alveoli.",
     "alt": "Airway overview with nose, pharynx, larynx, trachea, bronchi and an alveolar inset."
