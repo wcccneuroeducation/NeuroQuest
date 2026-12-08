@@ -185,9 +185,10 @@
     "title": "Ventilation",
     "description": "Show the airways and lungs with the diaphragm in two positions for inhalation and exhalation. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
     "filename": "intro-ventilation.webp",
-    "aspectRatio": "16:9",
-    "caption": "The lungs exchange air with the atmosphere during ventilation.",
-    "alt": "Two views of the chest show the lungs and diaphragm at different points in a breath."
+    "viewer": "./assets/data/intro-ventilation.json",
+    "aspectRatio": "2:1",
+    "caption": "Simplified representation of inspiration and expiration during spontaneous breathing. Changes in lung volume and diaphragm position are exaggerated for educational clarity.",
+    "alt": "Two chest views compare expanded lungs and a lowered, flatter diaphragm during inspiration with smaller lungs and a raised, domed diaphragm during expiration."
   },
   {
     "id": "intro-diffusion",

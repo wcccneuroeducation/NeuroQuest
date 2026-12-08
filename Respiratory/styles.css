@@ -175,6 +175,7 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   font-size: .875rem;
 }
 .anatomy-viewer button:hover { border-color: var(--link); }
+.anatomy-viewer button:disabled { opacity: .58; cursor: default; border-color: var(--line); }
 .anatomy-viewer button[aria-pressed="true"] { background: var(--button); color: var(--on-button); border-color: var(--button); }
 .anatomy-choices button { border-left: .25rem solid var(--anatomy-accent); }
 .anatomy-viewer .anatomy-detail {
@@ -191,6 +192,35 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   display: block;
   margin-bottom: .2rem;
   font-size: 1.125rem;
+}
+.anatomy-phase-label .anatomy-box { filter: none; stroke-opacity: .75; }
+.anatomy-phase-label.is-active .anatomy-box {
+  filter: drop-shadow(0 0 5px var(--anatomy-glow));
+  stroke-opacity: 1;
+}
+.anatomy-phase-label text, .anatomy-phase-label .anatomy-box { pointer-events: none; }
+.anatomy-phase-arrows { opacity: .55; }
+.anatomy-phase-arrows.is-active { opacity: 1; }
+.anatomy-phase-particle { filter: drop-shadow(0 0 3px var(--particle-glow)); }
+.anatomy-phase-notes > dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem;
+  margin: .85rem 0;
+}
+.anatomy-phase-notes dl > div {
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-inline-start: .25rem solid var(--phase-accent);
+  border-radius: .45rem;
+  background: var(--panel);
+}
+.anatomy-phase-notes dt { font-weight: 700; }
+.anatomy-phase-notes dd { margin: .2rem 0 0; }
+.anatomy-viewer .anatomy-reduced-motion { display: none; margin: 0; font-size: .9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-motion-control { display: none; }
+  .anatomy-viewer .anatomy-reduced-motion { display: block; }
 }
 .intro-subtitle {
   color: var(--link);

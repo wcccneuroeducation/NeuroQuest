@@ -37,6 +37,8 @@ Coordinates are percentages measured from the top-left of the original image. Ea
 
 To add playback, supply a duration in milliseconds, a sequence of structure IDs with start times as fractions of that duration, and an optional path of percentage-based points with particle settings. For a split, set `splitAt` to a fraction between 0 and 1 and add `branches`. Each branch starts at the final point of `path`. The viewer provides a step control for the sequence and hides automatic playback when reduced motion is enabled.
 
+The ventilation figure uses `assets/data/intro-ventilation.json` for alternating phases. Each phase has a label box, directional arrow points, particle settings, duration and pause in milliseconds. Its curved paths use the same image-relative percentages. A path's `from` and `to` are fractions of the phase duration, before spacing the following particles. Match neighbouring path endpoints and timing to split or merge airflow at a junction.
+
 ## Clinical review notes
 
 Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.

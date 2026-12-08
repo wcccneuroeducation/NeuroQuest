@@ -1,0 +1,163 @@
+{
+  "id": "intro-ventilation",
+  "src": "../images/intro-ventilation.webp",
+  "aspectRatio": "2:1",
+  "title": "Ventilation during spontaneous breathing",
+  "alt": "Two chest views compare expanded lungs and a lowered, flatter diaphragm during inspiration with smaller lungs and a raised, domed diaphragm during expiration.",
+  "caption": "Simplified representation of inspiration and expiration during spontaneous breathing. Changes in lung volume and diaphragm position are exaggerated for educational clarity.",
+  "groups": {
+    "inspiration": {
+      "border": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35",
+      "arrow": "#36BFFF"
+    },
+    "expiration": {
+      "border": "#FFB454",
+      "from": "#643913",
+      "to": "#2B1809",
+      "arrow": "#FFB454"
+    }
+  },
+  "phases": [
+    {
+      "group": "inspiration",
+      "title": "Inspiration",
+      "label": "Inspiration (Inhalation)",
+      "box": [1.5, 3, 18, 8.5],
+      "fontSize": 15,
+      "description": "Air moves into the lungs as the thoracic cavity expands and the diaphragm moves downwards.",
+      "duration": 2000,
+      "pauseAfter": 500,
+      "particles": {
+        "count": 4,
+        "radius": 4,
+        "spacing": 0.065
+      },
+      "arrows": [
+        [
+          [22, 9],
+          [22, 24]
+        ],
+        [
+          [24.1, 78.5],
+          [24.1, 89]
+        ]
+      ],
+      "paths": [
+        {
+          "from": 0,
+          "to": 0.39,
+          "fadeIn": true,
+          "points": [
+            [26.3, 4],
+            [26.3, 12],
+            [26.3, 23],
+            [26.4, 29],
+            [26.4, 32.6]
+          ]
+        },
+        {
+          "from": 0.39,
+          "to": 0.8,
+          "fadeOut": true,
+          "points": [
+            [26.4, 32.6],
+            [24.8, 35],
+            [22.7, 38.7],
+            [21.1, 42.1],
+            [19.7, 47],
+            [18.5, 50.5],
+            [16.5, 54.5]
+          ]
+        },
+        {
+          "from": 0.39,
+          "to": 0.8,
+          "fadeOut": true,
+          "points": [
+            [26.4, 32.6],
+            [28, 35],
+            [30, 38.2],
+            [31.8, 42.5],
+            [33.4, 47.2],
+            [35.6, 53.2],
+            [37.5, 56.8]
+          ]
+        }
+      ]
+    },
+    {
+      "group": "expiration",
+      "title": "Expiration",
+      "label": "Expiration (Exhalation)",
+      "box": [51, 3, 18, 8.5],
+      "fontSize": 15,
+      "description": "During quiet breathing, the respiratory muscles relax and elastic recoil causes air to move out of the lungs.",
+      "duration": 3000,
+      "pauseAfter": 700,
+      "particles": {
+        "count": 4,
+        "radius": 4,
+        "spacing": 0.065
+      },
+      "arrows": [
+        [
+          [70.8, 26],
+          [70.8, 11]
+        ],
+        [
+          [72.9, 75],
+          [72.9, 64]
+        ]
+      ],
+      "paths": [
+        {
+          "from": 0,
+          "to": 0.43,
+          "fadeIn": true,
+          "points": [
+            [65.2, 53.3],
+            [67.3, 50.5],
+            [68.8, 47.2],
+            [70.3, 42.8],
+            [72, 39.7],
+            [73.6, 36.5],
+            [75, 34.3]
+          ]
+        },
+        {
+          "from": 0,
+          "to": 0.43,
+          "fadeIn": true,
+          "points": [
+            [84.2, 53],
+            [82.2, 50],
+            [80.8, 46],
+            [79.3, 42],
+            [77.7, 39],
+            [76.1, 36.1],
+            [75, 34.3]
+          ]
+        },
+        {
+          "from": 0.43,
+          "to": 0.8,
+          "fadeOut": true,
+          "points": [
+            [75, 34.3],
+            [75.1, 29],
+            [75.1, 21],
+            [75, 12],
+            [74.9, 4]
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The colours distinguish the direction and phase of ventilation. The particles represent bulk airflow. Playback timing is illustrative.",
+    "Ventilation is the process of moving air. Gas exchange is a separate process that occurs within the gas exchange regions of the lungs.",
+    "We will explore the mechanisms responsible for ventilation in greater detail in the Mechanics of Breathing chapter."
+  ]
+}

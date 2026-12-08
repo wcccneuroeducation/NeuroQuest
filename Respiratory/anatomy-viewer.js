@@ -20,6 +20,7 @@ export async function mountAnatomyViewer(configPath, image, placeholder, caption
   if (!response.ok) throw new Error('Anatomy configuration unavailable');
   const config = await response.json();
   image.alt = config.alt;
+  if (config.phases && caption.isConnected) caption.parentElement.after(phaseNotes(config));
 
   image.addEventListener('load', () => {
     if (!image.isConnected) return;
@@ -61,6 +62,10 @@ function createViewer(config, image) {
     });
     marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colors.arrow }));
     defs.append(gradient, marker);
+  }
+  if (config.phases) {
+    mountPhaseControls({ config, point, viewer, stage, svg, prefix });
+    return viewer;
   }
 
   const modes = document.createElement('div');
@@ -110,23 +115,13 @@ function createViewer(config, image) {
   for (const structure of structures) {
     const { id, group, box, target, via = [] } = structure;
     const colors = config.groups[group];
-    const [x, y] = point(box);
-    const [w, h] = point(box.slice(2));
     const [cx, cy] = point(target);
+    const { label, rect, name, sheen, x, y, w, h } = annotationLabel(structure, config.groups[group], point, prefix);
     const from = [cx > x + w / 2 ? x + w : x, y + h / 2];
-    const label = svgElement('g', { class: 'anatomy-label' });
-    label.style.setProperty('--anatomy-glow', colors.border);
     const line = svgElement('polyline', {
       points: [from, ...via.map(point), [cx, cy]].map(pair => pair.join(',')).join(' '),
       class: 'anatomy-arrow', stroke: colors.arrow, 'marker-end': `url(#${prefix}-arrow-${group})`
     });
-    const rect = svgElement('rect', {
-      x, y, width: w, height: h, rx: 7, class: 'anatomy-box', stroke: colors.border,
-      fill: `url(#${prefix}-fill-${group})`
-    });
-    const sheen = svgElement('path', { d: `M${x + 10} ${y + 4} H${x + w - 10}`, class: 'anatomy-sheen' });
-    const name = svgElement('text', { x: x + w / 2, y: y + h / 2, 'font-size': structure.fontSize ?? 19 });
-    name.textContent = structure.label;
     label.append(line, rect, sheen, name);
     const hotspot = svgElement('circle', { cx, cy, r: 12, class: 'anatomy-hotspot', stroke: colors.border });
     const highlight = structure.highlight?.length
@@ -261,4 +256,167 @@ function createViewer(config, image) {
 
   setMode(config.modes[0]);
   return viewer;
+}
+
+function annotationLabel(annotation, colors, point, prefix) {
+  const [x, y] = point(annotation.box);
+  const [w, h] = point(annotation.box.slice(2));
+  const label = svgElement('g', { class: 'anatomy-label' });
+  label.style.setProperty('--anatomy-glow', colors.border);
+  const rect = svgElement('rect', {
+    x, y, width: w, height: h, rx: 7, class: 'anatomy-box', stroke: colors.border,
+    fill: `url(#${prefix}-fill-${annotation.group})`
+  });
+  const sheen = svgElement('path', { d: `M${x + 10} ${y + 4} H${x + w - 10}`, class: 'anatomy-sheen' });
+  const name = svgElement('text', { x: x + w / 2, y: y + h / 2, 'font-size': annotation.fontSize ?? 19 });
+  name.textContent = annotation.label;
+  return { label, rect, name, sheen, x, y, w, h };
+}
+
+function phaseNotes(config) {
+  const notes = document.createElement('div');
+  notes.className = 'anatomy-phase-notes';
+  const cards = document.createElement('dl');
+  for (const phase of config.phases) {
+    const card = document.createElement('div');
+    card.style.setProperty('--phase-accent', config.groups[phase.group].border);
+    const title = document.createElement('dt');
+    title.textContent = phase.title;
+    const explanation = document.createElement('dd');
+    explanation.textContent = phase.description;
+    card.append(title, explanation);
+    cards.append(card);
+  }
+  notes.append(cards);
+  for (const text of config.notes) {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    notes.append(paragraph);
+  }
+  return notes;
+}
+
+function curvedPath(points) {
+  const bends = points.slice(1, -1).map(([x, y], index) => {
+    const [nextX, nextY] = points[index + 2];
+    return `Q${x},${y} ${(x + nextX) / 2},${(y + nextY) / 2}`;
+  });
+  return [`M${points[0]}`, ...bends, `L${points.at(-1)}`].join(' ');
+}
+
+function mountPhaseControls({ config, point, viewer, stage, svg, prefix }) {
+  const controls = document.createElement('div');
+  controls.className = 'anatomy-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Ventilation playback');
+  const play = control('Play');
+  const pause = control('Pause');
+  const restart = control('Restart');
+  const arrowsButton = control('Hide arrows');
+  const notice = document.createElement('p');
+  notice.className = 'anatomy-reduced-motion';
+  notice.textContent = 'Animation is disabled while reduced motion is enabled.';
+  const layers = config.phases.map((phase, index) => {
+    const colors = config.groups[phase.group];
+    const { label, rect, sheen, name } = annotationLabel(phase, colors, point, prefix);
+    label.classList.add('anatomy-phase-label');
+    label.append(rect, sheen, name);
+    const arrows = svgElement('g', { class: 'anatomy-phase-arrows' });
+    for (const points of phase.arrows) {
+      arrows.append(svgElement('polyline', {
+        points: points.map(point).join(' '), class: 'anatomy-arrow', stroke: colors.arrow,
+        'marker-end': `url(#${prefix}-arrow-${phase.group})`
+      }));
+    }
+    const airflow = svgElement('g', { visibility: 'hidden' });
+    airflow.style.setProperty('--particle-glow', colors.arrow);
+    const paths = phase.paths.map(spec => {
+      const path = svgElement('path', { d: curvedPath(spec.points.map(point)), fill: 'none' });
+      const particles = Array.from({ length: phase.particles.count }, () =>
+        svgElement('circle', { r: phase.particles.radius, fill: colors.arrow, class: 'anatomy-phase-particle', opacity: 0 })
+      );
+      airflow.append(path, ...particles);
+      return { spec, path, particles };
+    });
+    svg.append(arrows, airflow, label);
+    const start = config.phases.slice(0, index).reduce((total, previous) => total + previous.duration + previous.pauseAfter, 0);
+    return { phase, label, arrows, airflow, paths, start };
+  });
+  const last = layers.at(-1);
+  const cycle = last.start + last.phase.duration + last.phase.pauseAfter;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+  let elapsed = 0;
+  let previousTime;
+  let arrowsVisible = true;
+
+  function render(time) {
+    for (const { phase, start, label, arrows, airflow, paths } of layers) {
+      const progress = (time - start) / phase.duration;
+      const active = progress >= 0 && progress < 1;
+      label.classList.toggle('is-active', active);
+      arrows.classList.toggle('is-active', active);
+      airflow.setAttribute('visibility', active ? 'visible' : 'hidden');
+      if (!active) continue;
+      for (const { spec, path, length, particles } of paths) {
+        particles.forEach((particle, index) => {
+          const fraction = (progress - index * phase.particles.spacing - spec.from) / (spec.to - spec.from);
+          const opacity = fraction < 0 || fraction >= 1 ? 0 : Math.min(
+            1, spec.fadeIn ? fraction / .2 : 1, spec.fadeOut ? (1 - fraction) / .27 : 1
+          );
+          particle.setAttribute('opacity', opacity);
+          if (opacity === 0) return;
+          const position = path.getPointAtLength(fraction * length);
+          particle.setAttribute('cx', position.x);
+          particle.setAttribute('cy', position.y);
+        });
+      }
+    }
+  }
+
+  function pausePlayback() {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = previousTime = undefined;
+    play.disabled = false;
+    pause.disabled = true;
+  }
+
+  function tick(now) {
+    if (!viewer.isConnected || motion.matches) {
+      pausePlayback();
+      render(-1);
+      return;
+    }
+    elapsed = (elapsed + now - (previousTime ?? now)) % cycle;
+    previousTime = now;
+    render(elapsed);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (frame !== undefined || motion.matches) return;
+    for (const { paths } of layers) {
+      for (const entry of paths) entry.length ??= entry.path.getTotalLength();
+    }
+    play.disabled = true;
+    pause.disabled = false;
+    frame = requestAnimationFrame(tick);
+  }
+
+  play.addEventListener('click', start);
+  pause.addEventListener('click', pausePlayback);
+  restart.addEventListener('click', () => {
+    pausePlayback();
+    elapsed = 0;
+    start();
+  });
+  arrowsButton.addEventListener('click', () => {
+    arrowsVisible = !arrowsVisible;
+    arrowsButton.textContent = arrowsVisible ? 'Hide arrows' : 'Show arrows';
+    for (const { arrows } of layers) arrows.classList.toggle('is-hidden', !arrowsVisible);
+  });
+  for (const button of [play, pause, restart]) button.classList.add('anatomy-motion-control');
+  pausePlayback();
+  controls.append(play, pause, restart, arrowsButton);
+  viewer.append(stage, controls, notice);
 }

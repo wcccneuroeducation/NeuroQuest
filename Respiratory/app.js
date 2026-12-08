@@ -1,5 +1,5 @@
 import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=structure-details';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=intro-ventilation';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=midnight-hybrid';
 
@@ -247,7 +247,7 @@ function renderChapterContent(lesson, illustrations) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=introduction');
+  const response = await fetch('./image-manifest.json?v=intro-ventilation');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
