@@ -64,15 +64,7 @@ export const chapters = [
             "We will explore the relationship between airway dimensions, airflow and resistance in the next section."
           ]
         },
-        activities: ['Respiratory tract sequencing'],
-        check: {
-          prompt: 'Why does an intubated patient need artificial humidification?',
-          options: [
-            ['The tube bypasses the upper airway that normally adds moisture.', 'The tube bypasses the mucosal surfaces that normally warm and humidify inspired air.'],
-            ['Positive pressure removes water from the blood.', 'The relevant change is the route that inspired gas takes. The tube bypasses the upper airway mucosa.'],
-            ['The alveoli stop making surfactant during intubation.', 'Surfactant helps stabilise alveoli. Humidification replaces moisture normally added higher in the airway.']
-          ], answer: 0
-        }
+        practice: './assets/data/activities/nose.json'
       },
       {
         id: 'airflow', title: 'The science of airflow', minutes: 7,

@@ -1,0 +1,233 @@
+{
+  "intro": "Before moving on, take a moment to apply what you have learned. These activities are designed to help you connect anatomical structures with their physiological functions.",
+  "activities": [
+    {
+      "id": "follow-the-air",
+      "type": "sequencing",
+      "title": "Follow the Air",
+      "instructions": "Arrange the following structures in the order that inspired air passes through them.",
+      "options": [
+        {
+          "id": "nostril",
+          "label": "Nostril"
+        },
+        {
+          "id": "vestibule",
+          "label": "Nasal vestibule"
+        },
+        {
+          "id": "valve",
+          "label": "Nasal valve"
+        },
+        {
+          "id": "cavity",
+          "label": "Nasal cavity"
+        },
+        {
+          "id": "nasopharynx",
+          "label": "Nasopharynx"
+        }
+      ],
+      "answer": [
+        "nostril",
+        "vestibule",
+        "valve",
+        "cavity",
+        "nasopharynx"
+      ],
+      "feedback": {
+        "incorrect": "Review the highlighted positions and try again.",
+        "correct": "Your sequence is correct."
+      },
+      "explanations": [
+        "Inspired air enters through the nostril, passes through the nasal vestibule and nasal valve, travels through the nasal cavity and continues into the nasopharynx.",
+        "The shape and lining of these structures influence the movement and conditioning of inspired air."
+      ]
+    },
+    {
+      "id": "structure-and-function",
+      "type": "matching",
+      "title": "Structure and Function",
+      "instructions": "Match each anatomical structure to its principal function.",
+      "prompts": [
+        {
+          "id": "hairs",
+          "label": "Nasal hairs"
+        },
+        {
+          "id": "vascular",
+          "label": "Vascular mucosa"
+        },
+        {
+          "id": "moist",
+          "label": "Moist mucosal lining"
+        },
+        {
+          "id": "turbinates",
+          "label": "Turbinates"
+        },
+        {
+          "id": "mucus",
+          "label": "Mucus"
+        }
+      ],
+      "options": [
+        {
+          "id": "intercept",
+          "label": "Intercept larger airborne particles."
+        },
+        {
+          "id": "heat",
+          "label": "Transfers heat to inspired air."
+        },
+        {
+          "id": "vapour",
+          "label": "Adds water vapour to inspired air."
+        },
+        {
+          "id": "area",
+          "label": "Increase surface area and influence airflow."
+        },
+        {
+          "id": "trap",
+          "label": "Traps inhaled contaminants."
+        }
+      ],
+      "answer": {
+        "hairs": "intercept",
+        "vascular": "heat",
+        "moist": "vapour",
+        "turbinates": "area",
+        "mucus": "trap"
+      },
+      "feedback": {
+        "incorrect": "Review the highlighted matches and try again.",
+        "correct": "All five structures are matched correctly."
+      },
+      "explanations": [
+        "The nasal cavity combines several anatomical features to warm, humidify and filter inspired air. These structures work together rather than independently."
+      ]
+    },
+    {
+      "id": "swelling-scenario",
+      "type": "scenario",
+      "title": "What Happens If?",
+      "instructions": "Choose an answer and check your reasoning.",
+      "scenario": "A patient develops significant swelling of the nasal mucosa.",
+      "prompt": "Assuming the patient attempts to maintain the same airflow through their nose, what would you expect to happen?",
+      "options": [
+        {
+          "id": "less-resistance",
+          "label": "Airway resistance decreases.",
+          "feedback": "Narrowing generally increases airway resistance. Consider the pressure difference needed to keep the flow the same."
+        },
+        {
+          "id": "more-pressure",
+          "label": "A greater pressure difference is required to maintain airflow."
+        },
+        {
+          "id": "lower-velocity",
+          "label": "Airflow velocity decreases through the narrowed region.",
+          "feedback": "For the same volumetric flow, average local velocity increases as the available cross-sectional area falls."
+        },
+        {
+          "id": "same-pressure",
+          "label": "The pressure required to move air remains unchanged.",
+          "feedback": "The same pressure difference may result in lower airflow. Maintaining the same airflow generally requires a greater pressure difference."
+        }
+      ],
+      "answer": "more-pressure",
+      "feedback": {
+        "correct": "Correct.",
+        "incorrect": "Review the reasoning, then try again."
+      },
+      "explanations": [
+        "Swelling of the nasal mucosa reduces the available cross-sectional area.",
+        "Maintaining the same airflow through a narrowed passage generally requires a greater pressure difference.",
+        "This may increase the work of breathing.",
+        "If the pressure difference remains unchanged, airflow may instead decrease.",
+        "This relationship between airway dimensions, pressure and airflow will be explored in the next section."
+      ]
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "thick-secretions",
+      "prompt": "An intubated patient develops increasingly thick airway secretions. Which normal physiological function has been bypassed by the endotracheal tube?",
+      "answer": "humidification",
+      "options": [
+        {
+          "id": "humidification",
+          "label": "Upper airway humidification."
+        },
+        {
+          "id": "surfactant",
+          "label": "Alveolar surfactant production."
+        },
+        {
+          "id": "perfusion",
+          "label": "Pulmonary capillary perfusion."
+        },
+        {
+          "id": "muscles",
+          "label": "Respiratory muscle contraction."
+        }
+      ],
+      "explanations": [
+        "An endotracheal tube bypasses the normal upper airway conditioning mechanisms. Without adequate artificial humidification, airway secretions may become thicker and more difficult to clear."
+      ]
+    },
+    {
+      "id": "curved-turbinates",
+      "prompt": "What is the principal advantage of the curved nasal turbinates compared with a simple straight airway?",
+      "answer": "surface",
+      "options": [
+        {
+          "id": "surface",
+          "label": "They increase mucosal surface area and influence airflow distribution."
+        },
+        {
+          "id": "resistance",
+          "label": "They prevent all resistance to airflow."
+        },
+        {
+          "id": "filtration",
+          "label": "They prevent all inhaled particles from reaching the lungs."
+        },
+        {
+          "id": "pressure",
+          "label": "They generate the pressure required for inspiration."
+        }
+      ],
+      "explanations": [
+        "The turbinates increase the available mucosal surface area and influence how air moves through the nasal cavity. This supports the conditioning of inspired air."
+      ]
+    },
+    {
+      "id": "mouth-breathing",
+      "prompt": "A patient begins breathing through their mouth because of nasal congestion. Which physiological change would you expect?",
+      "answer": "reduced-nasal",
+      "options": [
+        {
+          "id": "reduced-nasal",
+          "label": "Reduced contribution from the nasal air conditioning mechanisms."
+        },
+        {
+          "id": "no-humidification",
+          "label": "Complete cessation of airway humidification."
+        },
+        {
+          "id": "gas-exchange",
+          "label": "Loss of alveolar gas exchange."
+        },
+        {
+          "id": "nasal-hairs",
+          "label": "Increased filtration by the nasal hairs."
+        }
+      ],
+      "explanations": [
+        "Mouth breathing bypasses much of the nasal conditioning pathway. Other airway surfaces continue to contribute to warming and humidification, but the normal contribution of the nasal cavity is reduced."
+      ]
+    }
+  ]
+}

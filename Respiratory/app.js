@@ -1,7 +1,8 @@
-import { chapters } from './content.js?v=turbinates';
+import { chapters } from './content.js?v=learning-practice';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
+import { renderLearningPractice } from './learning-activities.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -26,15 +27,19 @@ function loadState() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     const completed = Array.isArray(stored?.completed) ? stored.completed : [];
-    return { last: stored?.last, completed: new Set(developed.map(lesson => lesson.id).filter(id => completed.includes(id))) };
+    return {
+      last: stored?.last,
+      completed: new Set(developed.map(lesson => lesson.id).filter(id => completed.includes(id))),
+      practice: stored?.practice && typeof stored.practice === 'object' ? stored.practice : {}
+    };
   } catch {
-    return { completed: new Set() };
+    return { completed: new Set(), practice: {} };
   }
 }
 
 function saveState() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ last: state.last, completed: [...state.completed] }));
+    localStorage.setItem(storageKey, JSON.stringify({ last: state.last, completed: [...state.completed], practice: state.practice }));
     return true;
   } catch {
     return false;
@@ -146,7 +151,7 @@ function completionControl(lesson) {
     const complete = state.completed.has(lesson.id);
     button.setAttribute('aria-pressed', String(complete));
     button.textContent = complete ? 'Mark as incomplete' : 'Mark as complete';
-    status.textContent = complete ? 'Lesson complete' : '';
+    status.textContent = complete ? 'Lesson complete' : (lesson.practice ? 'Lesson incomplete' : '');
   };
   button.addEventListener('click', () => {
     if (state.completed.has(lesson.id)) state.completed.delete(lesson.id);
@@ -243,7 +248,13 @@ function renderChapterContent(lesson, illustrations) {
   article.append(learningFeature(element, {
     kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
   }));
-  if (lesson.summary) article.append(element('h3', 'In summary'), element('p', lesson.summary));
+  if (lesson.practice && lesson.transition) article.append(renderTransition(lesson.transition));
+  if (lesson.summary) article.append(element('h3', lesson.practice ? 'In Summary' : 'In summary'), element('p', lesson.summary));
+  if (lesson.practice) {
+    const practice = element('div');
+    article.append(practice);
+    loadPractice(lesson, practice);
+  }
   if (lesson.check) article.append(knowledgeCheck(lesson.check));
   if (lesson.activities?.length) {
     const activity = element('section', undefined, 'planned');
@@ -255,15 +266,40 @@ function renderChapterContent(lesson, illustrations) {
   if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
     article.append(callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
   }
-  if (lesson.transition) {
-    const transition = element('section', undefined, 'intro-transition lesson-transition');
-    const topics = element('ul');
-    topics.append(...lesson.transition.topics.map(topic => element('li', topic)));
-    transition.append(element('h3', 'Next: The Science of Airflow'),
-      ...lesson.transition.paragraphs.map(text => element('p', text)), topics);
-    article.append(transition);
-  }
+  if (lesson.transition && !lesson.practice) article.append(renderTransition(lesson.transition));
   if (lesson.topics) article.append(completionControl(lesson));
+}
+
+function renderTransition({ paragraphs, topics }) {
+  const transition = element('section', undefined, 'intro-transition lesson-transition');
+  const list = element('ul');
+  list.append(...topics.map(topic => element('li', topic)));
+  transition.append(element('h3', 'Next: The Science of Airflow'),
+    ...paragraphs.map(text => element('p', text)), list);
+  return transition;
+}
+
+async function loadPractice(lesson, container) {
+  container.replaceChildren(element('p', 'Loading learning activities…'));
+  try {
+    const response = await fetch(lesson.practice);
+    if (!response.ok) throw new Error('Learning activity data unavailable');
+    const config = await response.json();
+    if (!container.isConnected) return;
+    const record = state.practice[lesson.id] ??= {};
+    const storageNotice = element('p', undefined, 'practice-meta');
+    storageNotice.setAttribute('role', 'status');
+    const panels = renderLearningPractice(config, record, () => {
+      if (!saveState()) storageNotice.textContent = 'Practice progress is available for this visit only.';
+    });
+    container.replaceChildren(...panels, storageNotice);
+  } catch {
+    if (!container.isConnected) return;
+    const retry = element('button', 'Retry loading activities', 'action');
+    retry.type = 'button';
+    retry.addEventListener('click', () => loadPractice(lesson, container));
+    container.replaceChildren(element('p', 'The activities could not be loaded.'), retry);
+  }
 }
 
 function renderReflection({ question, paragraphs }) {

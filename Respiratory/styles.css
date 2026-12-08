@@ -418,6 +418,75 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .option { display: flex; align-items: baseline; gap: .6rem; padding: .45rem; margin: .3rem 0; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
 .option input { accent-color: var(--link); }
 .feedback { padding: .55rem .75rem; background: var(--wash); border-radius: .35rem; }
+.practice-panel {
+  padding: clamp(.8rem, 3vw, 1.25rem);
+  margin: 1.15rem 0;
+  border: 1px solid var(--line);
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: .6rem;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.practice-panel h3 { margin-top: 0; }
+.practice-panel h4 { margin: .65rem 0 .3rem; }
+.practice-panel .practice-meta { margin: .3rem 0 .65rem; }
+.practice-meta { color: var(--muted); font-size: .9rem; }
+.practice-meta:empty { display: none; }
+.practice-bank, .practice-movement { display: flex; flex-wrap: wrap; gap: .4rem; }
+.practice-panel .action { min-height: 2.75rem; }
+.practice-panel .action:disabled {
+  cursor: default;
+  color: var(--muted);
+  background: var(--panel);
+  border-color: var(--line);
+}
+.practice-panel .action:disabled:hover { text-decoration: none; }
+.practice-dropzone { min-height: 3rem; background: var(--wash); border: 1px dashed var(--accent); border-radius: .45rem; }
+.practice-sequence, .practice-matches { display: grid; gap: .4rem; }
+.practice-sequence { padding: .4rem; margin: 0; list-style: none; }
+.practice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .5rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--panel);
+}
+.practice-row [draggable="true"], .practice-bank [draggable="true"] { cursor: grab; }
+.practice-movement .action { padding-inline: .5rem; }
+.practice-matches .practice-row > label { display: grid; width: 100%; gap: .25rem; }
+.practice-matches select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .35rem .55rem;
+  border: 1px solid var(--link);
+  border-radius: .35rem;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+}
+.practice-question fieldset { padding: 0; margin: 0 0 .6rem; min-width: 0; border: 0; }
+.practice-question legend { padding: 0; margin-bottom: .35rem; font-weight: 650; }
+.practice-question input { margin-inline-start: .2rem; }
+.practice-question .option { min-height: 2.75rem; }
+.practice-result {
+  padding: .55rem .75rem;
+  margin: .65rem 0;
+  border: 1px solid var(--line);
+  border-inline-start-width: .25rem;
+  border-radius: .35rem;
+}
+.practice-result p:last-child { margin-bottom: 0; }
+.practice-panel .practice-correct { border-color: var(--clinical); background: var(--clinical-tint); }
+.practice-panel .practice-review { border-color: var(--think); background: var(--think-tint); }
+.practice-mark { display: block; font-size: .875rem; }
+.practice-correct .practice-mark { color: var(--clinical-icon); }
+.practice-review .practice-mark { color: var(--think); }
+.practice-panel .actions { margin-top: .65rem; }
+.practice-navigation { padding-top: .6rem; border-top: 1px solid var(--line); }
 .planned { border-style: dashed; }
 .actions, #paging { display: flex; flex-wrap: wrap; gap: .7rem; }
 #paging { max-width: 72ch; justify-content: space-between; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
