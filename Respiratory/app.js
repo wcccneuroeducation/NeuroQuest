@@ -1,5 +1,5 @@
 import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=bilateral-airflow';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=structure-details';
 
 const lessons = chapters.flatMap((chapter, chapterIndex) =>
   chapter.sections.map((section, sectionIndex) => ({

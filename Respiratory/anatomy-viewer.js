@@ -74,6 +74,10 @@ function createViewer(config, image) {
   const detail = document.createElement('p');
   detail.className = 'anatomy-detail';
   detail.setAttribute('role', 'status');
+  const detailTitle = document.createElement('strong');
+  detailTitle.className = 'anatomy-detail-title';
+  const detailText = document.createElement('span');
+  detail.append(detailTitle, detailText);
   const playback = document.createElement('div');
   playback.className = 'anatomy-controls';
   const play = control('Play');
@@ -95,7 +99,10 @@ function createViewer(config, image) {
     }
     if (announce) {
       const structure = entries.get(id)?.structure;
-      detail.textContent = structure ? structure.label + ' — ' + structure.description : 'Select a structure to see its function.';
+      detailTitle.textContent = structure?.label ?? '';
+      detailTitle.hidden = !structure;
+      detailText.textContent = structure?.description ?? 'Select a structure to see its function.';
+      detail.style.setProperty('--anatomy-detail-accent', structure ? config.groups[structure.group].border : '');
     }
   }
 

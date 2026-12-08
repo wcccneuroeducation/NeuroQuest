@@ -97,7 +97,21 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-viewer button:hover { border-color: var(--teal); }
 .anatomy-viewer button[aria-pressed="true"] { background: #154b52; color: white; border-color: #154b52; }
 .anatomy-choices button { border-left: .25rem solid var(--anatomy-accent); }
-.anatomy-viewer .anatomy-detail { margin: 0; font-size: .9rem; }
+.anatomy-viewer .anatomy-detail {
+  margin: .15rem 0 .4rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: .3rem solid var(--anatomy-detail-accent, var(--teal));
+  border-radius: .5rem;
+  background: var(--wash);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.anatomy-detail-title {
+  display: block;
+  margin-bottom: .2rem;
+  font-size: 1.125rem;
+}
 .check fieldset { border: 0; padding: 0; margin: .5rem 0 0; min-width: 0; }
 .check legend { font-weight: 650; padding: 0; }
 .option { display: flex; align-items: baseline; gap: .6rem; padding: .45rem; margin: .3rem 0; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
