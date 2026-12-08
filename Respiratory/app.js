@@ -1,12 +1,16 @@
 import { chapters } from './content.js';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=structure-details';
+import { introduction } from './introduction-content.js';
+import { renderIntroduction } from './introduction.js';
 
-const lessons = chapters.flatMap((chapter, chapterIndex) =>
+const groups = [introduction, ...chapters];
+const lessons = groups.flatMap((chapter, chapterIndex) =>
   chapter.sections.map((section, sectionIndex) => ({
     ...section, chapter, chapterIndex, sectionIndex
   }))
 );
-const developed = lessons.filter(lesson => lesson.topics);
+const developed = lessons.filter(lesson => lesson.chapterIndex === 0 || lesson.topics);
+const availableMinutes = developed.reduce((total, lesson) => total + lesson.minutes, 0);
 const storageKey = 'neuroquest.respiratory.foundations.v1';
 const state = loadState();
 const nav = document.querySelector('#course-nav');
@@ -157,12 +161,48 @@ function completionControl(lesson) {
 
 function renderLesson(lesson, illustrations, moveFocus) {
   const index = lessons.indexOf(lesson);
-  const title = element('h2', lesson.title);
+  const isIntroduction = lesson.chapterIndex === 0;
+  const title = element('h2', lesson.heading ?? lesson.title);
   title.id = 'section-title';
   title.tabIndex = -1;
   const kind = lesson.minutes ? lesson.minutes + ' min reading' : '2 min reading · Chapter preview';
-  article.replaceChildren(element('p', 'Chapter ' + (lesson.chapterIndex + 1) + ' · ' + lesson.chapter.title +
-    ' · Section ' + (lesson.sectionIndex + 1) + ' of ' + lesson.chapter.sections.length + ' · ' + kind, 'meta'), title);
+  const section = isIntroduction
+    ? 'Introduction · 0.' + (lesson.sectionIndex + 1)
+    : 'Chapter ' + lesson.chapterIndex + ' · ' + lesson.chapter.title +
+      ' · Section ' + (lesson.sectionIndex + 1) + ' of ' + lesson.chapter.sections.length;
+  article.replaceChildren(element('p', section + ' · ' + kind, 'meta'), title);
+  if (isIntroduction) {
+    article.append(renderIntroduction(lesson, {
+      element, availableMinutes, renderImage: id => illustrations.has(id) ? figure(illustrations.get(id)) : null
+    }));
+  } else {
+    renderChapterContent(lesson, illustrations);
+  }
+
+  paging.replaceChildren();
+  if (index > 0) paging.append(lessonLink(lessons[index - 1], 'Previous · ' + lessons[index - 1].title, 'action'));
+  const next = lessons[index + 1];
+  if (next) {
+    const label = isIntroduction ? (next.chapterIndex === 0 ? 'Continue' : 'Begin the Journey') : 'Next · ' + next.title;
+    const link = lessonLink(next, label, 'action primary next');
+    if (isIntroduction) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        state.completed.add(lesson.id);
+        saveState();
+        updateProgress(lesson);
+      });
+    }
+    paging.append(link);
+  }
+  updateProgress(lesson);
+  if (moveFocus) {
+    if (narrowScreen.matches) setNavigation(false);
+    title.focus();
+  }
+}
+
+function renderChapterContent(lesson, illustrations) {
   article.append(callout('Learning objective', lesson.objective));
 
   if (lesson.topics) {
@@ -198,22 +238,13 @@ function renderLesson(lesson, illustrations, moveFocus) {
     article.append(callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
   }
   if (lesson.topics) article.append(completionControl(lesson));
-
-  paging.replaceChildren();
-  if (index > 0) paging.append(lessonLink(lessons[index - 1], 'Previous · ' + lessons[index - 1].title, 'action'));
-  if (index < lessons.length - 1) paging.append(lessonLink(lessons[index + 1], 'Next · ' + lessons[index + 1].title, 'action primary next'));
-  updateProgress(lesson);
-  if (moveFocus) {
-    if (narrowScreen.matches) setNavigation(false);
-    title.focus();
-  }
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=bilateral-airflow');
+  const response = await fetch('./image-manifest.json?v=introduction');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
-  chapters.forEach((chapter, index) => {
+  groups.forEach((chapter, index) => {
     const group = element('section', undefined, 'chapter');
     const list = element('ul');
     lessons.filter(lesson => lesson.chapter === chapter).forEach(lesson => {
@@ -221,7 +252,8 @@ async function start() {
       item.append(lessonLink(lesson));
       list.append(item);
     });
-    group.append(element('h2', (index + 1) + '. ' + chapter.title + (index ? ' · Preview' : '')), list);
+    const heading = index ? index + '. ' + chapter.title + (index > 1 ? ' · Preview' : '') : chapter.title;
+    group.append(element('h2', heading), list);
     chapterList.append(group);
   });
   toggle.addEventListener('click', () => setNavigation(nav.hidden));

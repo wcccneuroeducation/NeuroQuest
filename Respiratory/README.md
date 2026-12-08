@@ -14,7 +14,9 @@ On GitHub Pages, include this folder in the repository's published source and vi
 - `styles.css` defines the responsive layout, reading typography and component styles.
 - `content.js` contains chapters, lesson text, planned activities and question data.
 - `app.js` handles navigation, progress, question feedback and illustrations.
-- `image-manifest.json` contains the commissioning specifications for all 20 illustrations.
+- `introduction-content.js` contains the reusable programme foreword, module introduction, objectives and process content. Adjust `plannedMinutes` for the completed-module estimate.
+- `introduction.js` renders the learning journey, objectives, feature boxes and physiological pathway.
+- `image-manifest.json` contains the commissioning specifications for all 24 illustrations.
 - `assets/images/` holds the finished illustrations when available.
 
 ## Extend the module
@@ -36,5 +38,7 @@ Coordinates are percentages measured from the top-left of the original image. Ea
 To add playback, supply a duration in milliseconds, a sequence of structure IDs with start times as fractions of that duration, and an optional path of percentage-based points with particle settings. For a split, set `splitAt` to a fraction between 0 and 1 and add `branches`. Each branch starts at the final point of `path`. The viewer provides a step control for the sequence and hides automatic playback when reduced motion is enabled.
 
 ## Clinical review notes
+
+Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.
 
 Review the full chapter text, answer feedback and commissioning specifications before publication. Two primary studies consulted for Chapter 1 cover [regional nasal air conditioning](https://pmc.ncbi.nlm.nih.gov/articles/PMC11375134/) and [tube resistance under varying flow conditions](https://pubmed.ncbi.nlm.nih.gov/10834718/). The tube study used paediatric and neonatal tubes, and the teaching example uses the ideal laminar-flow equation to illustrate the relationship between radius and resistance.

@@ -179,5 +179,41 @@
     "aspectRatio": "4:3",
     "caption": "Central and peripheral chemoreceptors contribute to ventilatory feedback.",
     "alt": "Locations of brainstem chemoreceptive regions, carotid bodies and aortic bodies."
+  },
+  {
+    "id": "intro-ventilation",
+    "title": "Ventilation",
+    "description": "Show the airways and lungs with the diaphragm in two positions for inhalation and exhalation. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
+    "filename": "intro-ventilation.webp",
+    "aspectRatio": "16:9",
+    "caption": "The lungs exchange air with the atmosphere during ventilation.",
+    "alt": "Two views of the chest show the lungs and diaphragm at different points in a breath."
+  },
+  {
+    "id": "intro-diffusion",
+    "title": "Diffusion",
+    "description": "Magnify the alveolar and capillary walls. Leave space for viewer overlays showing the opposite movements of oxygen and carbon dioxide. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
+    "filename": "intro-diffusion.webp",
+    "aspectRatio": "16:9",
+    "caption": "Oxygen and carbon dioxide cross the alveolar-capillary membrane down their own gradients.",
+    "alt": "An alveolus sits against a capillary with red blood cells visible across the thin exchange membrane."
+  },
+  {
+    "id": "intro-perfusion",
+    "title": "Perfusion",
+    "description": "Show pulmonary capillaries wrapping around an alveolus and use contrasting colours for blood entering and leaving the capillary bed. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
+    "filename": "intro-perfusion.webp",
+    "aspectRatio": "16:9",
+    "caption": "Pulmonary perfusion brings blood to the alveolar exchange surface.",
+    "alt": "A network of blood vessels wraps around an alveolus, with contrasting colours at the inlet and outlet."
+  },
+  {
+    "id": "intro-cellular-respiration",
+    "title": "Cellular respiration",
+    "description": "Show a tissue capillary beside cells, with a magnified mitochondrion and space for overlays tracing oxygen delivery and carbon dioxide return. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
+    "filename": "intro-cellular-respiration.webp",
+    "aspectRatio": "16:9",
+    "caption": "Oxygen supports aerobic energy production in tissues, and carbon dioxide returns via the blood.",
+    "alt": "Tissue cells and a magnified mitochondrion lie beside a capillary."
   }
 ]
