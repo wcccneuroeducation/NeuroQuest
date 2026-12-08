@@ -1,0 +1,252 @@
+import { chapters } from './content.js';
+import { mountAnatomyViewer } from './anatomy-viewer.js';
+
+const lessons = chapters.flatMap((chapter, chapterIndex) =>
+  chapter.sections.map((section, sectionIndex) => ({
+    ...section, chapter, chapterIndex, sectionIndex
+  }))
+);
+const developed = lessons.filter(lesson => lesson.topics);
+const storageKey = 'neuroquest.respiratory.foundations.v1';
+const state = loadState();
+const nav = document.querySelector('#course-nav');
+const toggle = document.querySelector('#toggle');
+const chapterList = document.querySelector('#chapters');
+const article = document.querySelector('#section');
+const paging = document.querySelector('#paging');
+const progress = document.querySelector('#module-progress');
+const progressText = document.querySelector('#progress-text');
+const narrowScreen = window.matchMedia('(max-width: 760px)');
+
+function loadState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    const completed = Array.isArray(stored?.completed) ? stored.completed : [];
+    return { last: stored?.last, completed: new Set(developed.map(lesson => lesson.id).filter(id => completed.includes(id))) };
+  } catch {
+    return { completed: new Set() };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ last: state.last, completed: [...state.completed] }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function lessonLink(lesson, text = lesson.title, className) {
+  const link = element('a', text, className);
+  link.href = '#' + lesson.id;
+  link.dataset.lesson = lesson.id;
+  return link;
+}
+
+function callout(title, text, className = 'callout') {
+  const box = element('aside', undefined, className);
+  box.append(element('h3', title), element('p', text));
+  return box;
+}
+
+function figure(spec) {
+  const container = element('figure');
+  const placeholder = element('div', undefined, 'figure-placeholder');
+  placeholder.style.setProperty('--ratio', spec.aspectRatio.replace(':', ' / '));
+  placeholder.append(
+    element('span', 'Illustration planned · ' + spec.id),
+    element('strong', spec.title),
+    element('span', spec.description),
+    element('span', spec.filename + ' · ' + spec.aspectRatio)
+  );
+  const image = element('img');
+  image.alt = spec.alt;
+  image.hidden = true;
+  const caption = element('figcaption', spec.caption);
+  container.append(placeholder, image, caption);
+  function loadStaticImage() {
+    image.addEventListener('load', () => {
+      image.hidden = false;
+      placeholder.hidden = true;
+    }, { once: true });
+    image.src = './assets/images/' + encodeURIComponent(spec.filename);
+  }
+  if (spec.viewer) mountAnatomyViewer(spec.viewer, image, placeholder, caption).catch(loadStaticImage);
+  else loadStaticImage();
+  return container;
+}
+
+function knowledgeCheck(check) {
+  const form = element('form', undefined, 'check');
+  const choices = element('fieldset');
+  choices.append(element('legend', check.prompt));
+  check.options.forEach(([label], index) => {
+    const option = element('label', undefined, 'option');
+    const input = element('input');
+    input.type = 'radio';
+    input.name = 'answer';
+    input.value = index;
+    input.required = true;
+    option.append(input, element('span', label));
+    choices.append(option);
+  });
+  const submit = element('button', 'Check answer', 'action');
+  submit.type = 'submit';
+  const feedback = element('div');
+  feedback.setAttribute('role', 'status');
+  form.append(element('h3', 'Knowledge check'), choices, submit, feedback);
+  form.addEventListener('change', () => feedback.replaceChildren());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = Number(new FormData(form).get('answer'));
+    const message = answer === check.answer ? 'Correct. ' : 'Try again. ';
+    feedback.replaceChildren(element('p', message + check.options[answer][1], 'feedback'));
+  });
+  return form;
+}
+
+function setNavigation(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  nav.hidden = !open;
+}
+
+function updateProgress(current) {
+  progress.max = developed.length;
+  progress.value = state.completed.size;
+  progressText.textContent = state.completed.size + ' of ' + developed.length;
+  chapterList.querySelectorAll('a').forEach(link => {
+    const lesson = lessons.find(item => item.id === link.dataset.lesson);
+    const status = state.completed.has(lesson.id) ? ' · Complete' : '';
+    link.textContent = lesson.title + status;
+    if (lesson === current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function completionControl(lesson) {
+  const actions = element('div', undefined, 'actions');
+  const button = element('button', undefined, 'action primary');
+  const status = element('span', undefined, 'completion');
+  status.setAttribute('role', 'status');
+  const refresh = () => {
+    const complete = state.completed.has(lesson.id);
+    button.setAttribute('aria-pressed', String(complete));
+    button.textContent = complete ? 'Mark as incomplete' : 'Mark as complete';
+    status.textContent = complete ? 'Lesson complete' : '';
+  };
+  button.addEventListener('click', () => {
+    if (state.completed.has(lesson.id)) state.completed.delete(lesson.id);
+    else state.completed.add(lesson.id);
+    const saved = saveState();
+    updateProgress(lesson);
+    refresh();
+    if (!saved) status.textContent += (status.textContent ? ' · ' : '') + 'Progress is available for this visit only.';
+  });
+  refresh();
+  actions.append(button, status);
+  return actions;
+}
+
+function renderLesson(lesson, illustrations, moveFocus) {
+  const index = lessons.indexOf(lesson);
+  const title = element('h2', lesson.title);
+  title.id = 'section-title';
+  title.tabIndex = -1;
+  const kind = lesson.minutes ? lesson.minutes + ' min reading' : '2 min reading · Chapter preview';
+  article.replaceChildren(element('p', 'Chapter ' + (lesson.chapterIndex + 1) + ' · ' + lesson.chapter.title +
+    ' · Section ' + (lesson.sectionIndex + 1) + ' of ' + lesson.chapter.sections.length + ' · ' + kind, 'meta'), title);
+  article.append(callout('Learning objective', lesson.objective));
+
+  if (lesson.topics) {
+    lesson.topics.forEach(([heading, description]) => {
+      article.append(element('h3', heading), element('p', description));
+    });
+    article.append(callout('Key principle', lesson.principle));
+  } else {
+    const list = element(lesson.ordered ? 'ol' : 'ul');
+    lesson.plan.forEach(topic => list.append(element('li', topic)));
+    article.append(element('h3', 'Planned content'), list);
+  }
+
+  for (const id of lesson.images ?? []) {
+    if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
+  }
+  if (lesson.deeper) {
+    const details = element('details');
+    details.append(element('summary', 'Explore the science · ' + lesson.deeper[0]), element('p', lesson.deeper[1]));
+    article.append(details);
+  }
+  article.append(callout(lesson.plan ? 'Planned clinical application' : 'Clinical relevance', lesson.clinical, 'callout clinical'));
+  if (lesson.summary) article.append(element('h3', 'In summary'), element('p', lesson.summary));
+  if (lesson.check) article.append(knowledgeCheck(lesson.check));
+  if (lesson.activities?.length) {
+    const activity = element('section', undefined, 'planned');
+    const list = element('ul');
+    lesson.activities.forEach(item => list.append(element('li', item)));
+    activity.append(element('h3', 'Planned interactive activities'), list);
+    article.append(activity);
+  }
+  if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
+    article.append(callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
+  }
+  if (lesson.topics) article.append(completionControl(lesson));
+
+  paging.replaceChildren();
+  if (index > 0) paging.append(lessonLink(lessons[index - 1], 'Previous · ' + lessons[index - 1].title, 'action'));
+  if (index < lessons.length - 1) paging.append(lessonLink(lessons[index + 1], 'Next · ' + lessons[index + 1].title, 'action primary next'));
+  updateProgress(lesson);
+  if (moveFocus) {
+    if (narrowScreen.matches) setNavigation(false);
+    title.focus();
+  }
+}
+
+async function start() {
+  const response = await fetch('./image-manifest.json');
+  if (!response.ok) throw new Error('Image manifest failed to load');
+  const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
+  chapters.forEach((chapter, index) => {
+    const group = element('section', undefined, 'chapter');
+    const list = element('ul');
+    lessons.filter(lesson => lesson.chapter === chapter).forEach(lesson => {
+      const item = element('li');
+      item.append(lessonLink(lesson));
+      list.append(item);
+    });
+    group.append(element('h2', (index + 1) + '. ' + chapter.title + (index ? ' · Preview' : '')), list);
+    chapterList.append(group);
+  });
+  toggle.addEventListener('click', () => setNavigation(nav.hidden));
+  setNavigation(!narrowScreen.matches);
+
+  let current;
+  function navigate(moveFocus) {
+    const requested = location.hash.slice(1);
+    // The skip link uses a real document anchor and should leave the lesson alone.
+    if (requested === 'lesson' && current) return;
+    const lesson = lessons.find(item => item.id === requested) ??
+      lessons.find(item => item.id === state.last) ?? lessons[0];
+    if (requested !== lesson.id && requested !== 'lesson') history.replaceState(null, '', '#' + lesson.id);
+    state.last = lesson.id;
+    saveState();
+    renderLesson(lesson, illustrations, moveFocus);
+    current = lesson;
+  }
+
+  window.addEventListener('hashchange', () => navigate(true));
+  navigate(false);
+}
+
+start().catch(() => {
+  const title = element('h2', 'The module could not load');
+  title.id = 'section-title';
+  article.replaceChildren(title, element('p', 'Open this project through a local web server and reload the page. Check that image-manifest.json is available alongside index.html.'));
+});

@@ -1,0 +1,238 @@
+const svgNamespace = 'http://www.w3.org/2000/svg';
+let viewerNumber = 0;
+
+function svgElement(tag, attributes = {}) {
+  const node = document.createElementNS(svgNamespace, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+
+function control(text) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  return button;
+}
+
+export async function mountAnatomyViewer(configPath, image, placeholder, caption) {
+  const configUrl = new URL(configPath, document.baseURI);
+  const response = await fetch(configUrl);
+  if (!response.ok) throw new Error('Anatomy configuration unavailable');
+  const config = await response.json();
+  image.alt = config.alt;
+
+  image.addEventListener('load', () => {
+    if (!image.isConnected) return;
+    const viewer = createViewer(config, image);
+    image.replaceWith(viewer);
+    viewer.querySelector('.anatomy-stage').prepend(image);
+    image.hidden = false;
+    caption.textContent = config.caption;
+    placeholder.hidden = true;
+  }, { once: true });
+  image.src = new URL(config.src, configUrl).href;
+}
+
+function createViewer(config, image) {
+  const prefix = 'anatomy-' + ++viewerNumber;
+  const width = 1000;
+  const height = width * image.naturalHeight / image.naturalWidth;
+  const point = ([x, y]) => [x * width / 100, y * height / 100];
+  const viewer = document.createElement('section');
+  viewer.className = 'anatomy-viewer';
+  viewer.setAttribute('aria-label', config.title);
+
+  const stage = document.createElement('div');
+  stage.className = 'anatomy-stage';
+  const svg = svgElement('svg', { viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true' });
+  const defs = svgElement('defs');
+  const labels = svgElement('g');
+  const hotspots = svgElement('g');
+  const highlights = svgElement('g', { class: 'anatomy-highlights' });
+  svg.append(defs, highlights, labels, hotspots);
+  stage.append(svg);
+
+  for (const [id, colors] of Object.entries(config.groups)) {
+    const gradient = svgElement('linearGradient', { id: prefix + '-fill-' + id, x2: '0%', y2: '100%' });
+    gradient.append(svgElement('stop', { 'stop-color': colors.from }), svgElement('stop', { offset: '100%', 'stop-color': colors.to }));
+    const marker = svgElement('marker', {
+      id: prefix + '-arrow-' + id, viewBox: '0 0 10 10', refX: 9, refY: 5,
+      markerWidth: 5, markerHeight: 5, orient: 'auto'
+    });
+    marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colors.arrow }));
+    defs.append(gradient, marker);
+  }
+
+  const modes = document.createElement('div');
+  modes.className = 'anatomy-controls';
+  modes.setAttribute('role', 'group');
+  modes.setAttribute('aria-label', 'Display mode');
+  const choices = document.createElement('div');
+  choices.className = 'anatomy-choices';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Anatomical structures');
+  const detail = document.createElement('p');
+  detail.className = 'anatomy-detail';
+  detail.setAttribute('role', 'status');
+  const playback = document.createElement('div');
+  playback.className = 'anatomy-controls';
+  const play = control('Play');
+  const step = control('Next structure');
+  playback.append(play, step);
+  viewer.append(modes, stage, playback, choices, detail);
+
+  const entries = new Map();
+  let mode;
+  let selected;
+  function select(id, announce = true) {
+    selected = id;
+    for (const [key, entry] of entries) {
+      const active = key === selected;
+      entry.button.setAttribute('aria-pressed', String(active));
+      entry.label.classList.toggle('is-active', active);
+      entry.hotspot.classList.toggle('is-active', active);
+      entry.highlight.classList.toggle('is-active', active && Boolean(mode.highlight));
+    }
+    if (announce) {
+      const structure = entries.get(id)?.structure;
+      detail.textContent = structure ? structure.label + ' — ' + structure.description : 'Select a structure to see its function.';
+    }
+  }
+
+  const structures = config.structures.filter(item => item.enabled !== false).sort((a, b) => a.order - b.order);
+  for (const structure of structures) {
+    const { id, group, box, target, via = [] } = structure;
+    const colors = config.groups[group];
+    const [x, y] = point(box);
+    const [w, h] = point(box.slice(2));
+    const [cx, cy] = point(target);
+    const from = [cx > x + w / 2 ? x + w : x, y + h / 2];
+    const label = svgElement('g', { class: 'anatomy-label' });
+    label.style.setProperty('--anatomy-glow', colors.border);
+    const line = svgElement('polyline', {
+      points: [from, ...via.map(point), [cx, cy]].map(pair => pair.join(',')).join(' '),
+      class: 'anatomy-arrow', stroke: colors.arrow, 'marker-end': `url(#${prefix}-arrow-${group})`
+    });
+    const rect = svgElement('rect', {
+      x, y, width: w, height: h, rx: 7, class: 'anatomy-box', stroke: colors.border,
+      fill: `url(#${prefix}-fill-${group})`
+    });
+    const sheen = svgElement('path', { d: `M${x + 10} ${y + 4} H${x + w - 10}`, class: 'anatomy-sheen' });
+    const name = svgElement('text', { x: x + w / 2, y: y + h / 2, 'font-size': structure.fontSize ?? 19 });
+    name.textContent = structure.label;
+    label.append(line, rect, sheen, name);
+    const hotspot = svgElement('circle', { cx, cy, r: 12, class: 'anatomy-hotspot', stroke: colors.border });
+    const highlight = structure.highlight?.length
+      ? svgElement('polygon', { points: structure.highlight.map(point).map(pair => pair.join(',')).join(' ') })
+      : svgElement('circle', { cx, cy, r: 17 });
+    highlight.setAttribute('stroke', colors.border);
+    highlight.setAttribute('fill', colors.border);
+
+    const button = control(structure.label);
+    button.style.setProperty('--anatomy-accent', colors.border);
+    for (const target of [button, rect, name, hotspot]) {
+      target.addEventListener('click', () => {
+        stop();
+        select(selected === id ? undefined : id);
+      });
+    }
+    labels.append(label);
+    hotspots.append(hotspot);
+    highlights.append(highlight);
+    choices.append(button);
+    entries.set(id, { structure, button, label, hotspot, highlight });
+  }
+
+  const animation = config.animation;
+  const sequence = animation?.sequence.filter(item => entries.has(item.structure)) ?? [];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let route;
+  let particles = [];
+  if (animation?.path?.length > 1) {
+    route = svgElement('polyline', { points: animation.path.map(point).map(pair => pair.join(',')).join(' '), fill: 'none', stroke: 'none' });
+    svg.append(route);
+    const settings = animation.particles;
+    particles = Array.from({ length: settings?.count ?? 0 }, () =>
+      svgElement('circle', { r: settings.radius, fill: settings.color, class: 'anatomy-particle', visibility: 'hidden' })
+    );
+    svg.append(...particles);
+  }
+
+  let frame;
+  let nextStep = 0;
+  function stop() {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    play.textContent = 'Play ' + (animation?.label.toLowerCase() ?? 'sequence');
+    for (const particle of particles) particle.setAttribute('visibility', 'hidden');
+  }
+
+  play.addEventListener('click', () => {
+    if (frame !== undefined) {
+      stop();
+      select(selected);
+      return;
+    }
+    let start;
+    let stageIndex = -1;
+    const length = route?.getTotalLength();
+    play.textContent = 'Stop';
+    function tick(now) {
+      if (!viewer.isConnected || motion.matches) {
+        stop();
+        return;
+      }
+      start ??= now;
+      const progress = Math.min((now - start) / animation.duration, 1);
+      const index = sequence.findLastIndex(item => item.at <= progress);
+      if (index >= 0 && index !== stageIndex) {
+        stageIndex = index;
+        select(sequence[index].structure, false);
+        nextStep = (index + 1) % sequence.length;
+      }
+      particles.forEach((particle, i) => {
+        const fraction = progress - i * 0.045;
+        const position = route.getPointAtLength(Math.max(0, fraction) * length);
+        particle.setAttribute('cx', position.x);
+        particle.setAttribute('cy', position.y);
+        particle.setAttribute('visibility', fraction >= 0 ? 'visible' : 'hidden');
+      });
+      if (progress < 1) frame = requestAnimationFrame(tick);
+      else {
+        stop();
+        select(selected);
+        nextStep = 0;
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  });
+  step.addEventListener('click', () => {
+    stop();
+    select(sequence[nextStep].structure);
+    nextStep = (nextStep + 1) % sequence.length;
+  });
+
+  const modeButtons = new Map();
+  for (const item of config.modes) {
+    const button = control(item.label);
+    modeButtons.set(item.id, button);
+    modes.append(button);
+    button.addEventListener('click', () => setMode(item));
+  }
+
+  function setMode(item) {
+    mode = item;
+    stop();
+    nextStep = 0;
+    modeButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === item.id)));
+    labels.classList.toggle('is-hidden', item.annotations !== 'labels');
+    hotspots.classList.toggle('is-hidden', item.annotations !== 'hotspots');
+    choices.hidden = detail.hidden = item.annotations === 'none';
+    playback.hidden = !item.animation || !sequence.length;
+    play.hidden = motion.matches;
+    select(undefined);
+  }
+
+  setMode(config.modes[0]);
+  return viewer;
+}

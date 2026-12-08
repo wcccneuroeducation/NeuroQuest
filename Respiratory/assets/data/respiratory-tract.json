@@ -1,0 +1,225 @@
+{
+  "id": "respiratory-tract",
+  "src": "../images/respiratory-tract.webp",
+  "title": "Complete respiratory tract",
+  "caption": "The route of inspired air from the nose to the alveoli.",
+  "alt": "Side view of the upper airway connected to the trachea and branching airways of both lungs, with clusters of alveoli.",
+  "groups": {
+    "upper": {
+      "border": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35",
+      "arrow": "#36BFFF"
+    },
+    "conducting": {
+      "border": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38",
+      "arrow": "#B66AFF"
+    },
+    "exchange": {
+      "border": "#39EF91",
+      "from": "#105333",
+      "to": "#06271B",
+      "arrow": "#39EF91"
+    }
+  },
+  "structures": [
+    {
+      "id": "nasal-cavity",
+      "label": "Nasal cavity",
+      "group": "upper",
+      "box": [4, 10, 20, 6],
+      "target": [39, 12],
+      "via": [
+        [29, 13]
+      ],
+      "description": "Warms, humidifies and filters inspired air.",
+      "order": 1
+    },
+    {
+      "id": "oral-cavity",
+      "label": "Oral cavity",
+      "group": "upper",
+      "box": [4, 23, 20, 6],
+      "target": [38, 21],
+      "via": [
+        [29, 26]
+      ],
+      "description": "Provides a second route for inspired air to reach the pharynx.",
+      "order": 2
+    },
+    {
+      "id": "pharynx",
+      "label": "Pharynx",
+      "group": "upper",
+      "box": [76, 17, 20, 6],
+      "target": [48.8, 25],
+      "via": [
+        [68, 20]
+      ],
+      "description": "Carries air from the nose and mouth towards the larynx.",
+      "order": 3
+    },
+    {
+      "id": "larynx",
+      "label": "Larynx",
+      "group": "upper",
+      "box": [76, 34, 20, 6],
+      "target": [47.8, 38],
+      "via": [
+        [68, 37]
+      ],
+      "description": "Contains the vocal folds and helps protect the airway during swallowing.",
+      "order": 4
+    },
+    {
+      "id": "trachea",
+      "label": "Trachea",
+      "group": "conducting",
+      "box": [4, 42, 20, 6],
+      "target": [49.2, 50],
+      "via": [
+        [30, 45]
+      ],
+      "description": "Uses cartilage to help keep the airway open as it carries air towards the lungs.",
+      "order": 5
+    },
+    {
+      "id": "main-bronchi",
+      "label": "Main bronchi",
+      "group": "conducting",
+      "box": [76, 53, 20, 6],
+      "target": [51.8, 67],
+      "via": [
+        [70, 56]
+      ],
+      "description": "The right and left main bronchi carry air from the trachea into each lung.",
+      "order": 6
+    },
+    {
+      "id": "conducting-bronchioles",
+      "label": "Conducting bronchioles",
+      "group": "conducting",
+      "box": [2, 67, 24, 6],
+      "target": [39.3, 65],
+      "via": [
+        [29, 70]
+      ],
+      "description": "Small airways that carry air towards the respiratory zone. The conducting zone ends at the terminal bronchioles.",
+      "order": 7
+    },
+    {
+      "id": "alveoli",
+      "label": "Alveoli",
+      "group": "exchange",
+      "box": [76, 83, 20, 6],
+      "target": [65.5, 87],
+      "via": [
+        [72, 86]
+      ],
+      "description": "Tiny air spaces where oxygen and carbon dioxide diffuse between air and blood.",
+      "order": 8
+    },
+    {
+      "id": "respiratory-bronchioles",
+      "label": "Respiratory bronchioles",
+      "group": "exchange",
+      "enabled": false,
+      "description": "The first airways with alveoli along their walls.",
+      "order": 9
+    },
+    {
+      "id": "alveolar-ducts",
+      "label": "Alveolar ducts",
+      "group": "exchange",
+      "enabled": false,
+      "description": "Distal passages lined by alveolar openings.",
+      "order": 10
+    }
+  ],
+  "modes": [
+    {
+      "id": "labels",
+      "label": "Labels",
+      "annotations": "labels",
+      "highlight": true
+    },
+    {
+      "id": "hotspots",
+      "label": "Hotspots",
+      "annotations": "hotspots",
+      "highlight": true
+    },
+    {
+      "id": "plain",
+      "label": "Image only",
+      "annotations": "none"
+    },
+    {
+      "id": "airflow",
+      "label": "Airflow",
+      "annotations": "labels",
+      "highlight": true,
+      "animation": true
+    }
+  ],
+  "animation": {
+    "label": "Airflow",
+    "duration": 6500,
+    "particles": {
+      "count": 5,
+      "radius": 4,
+      "color": "#83E5FF"
+    },
+    "path": [
+      [31, 15],
+      [36, 14],
+      [42, 14],
+      [46.3, 16],
+      [48, 21],
+      [48.7, 26],
+      [48, 30],
+      [47.2, 33],
+      [48, 38],
+      [49, 44],
+      [49.4, 52],
+      [49.6, 60],
+      [51, 65],
+      [55, 69],
+      [58, 70],
+      [61, 69.5],
+      [64, 68]
+    ],
+    "sequence": [
+      {
+        "structure": "nasal-cavity",
+        "at": 0
+      },
+      {
+        "structure": "pharynx",
+        "at": 0.23
+      },
+      {
+        "structure": "larynx",
+        "at": 0.36
+      },
+      {
+        "structure": "trachea",
+        "at": 0.46
+      },
+      {
+        "structure": "main-bronchi",
+        "at": 0.67
+      },
+      {
+        "structure": "conducting-bronchioles",
+        "at": 0.8
+      },
+      {
+        "structure": "alveoli",
+        "at": 0.94
+      }
+    ]
+  }
+}

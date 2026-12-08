@@ -1,0 +1,183 @@
+[
+  {
+    "id": "respiratory-tract",
+    "title": "Complete respiratory tract",
+    "description": "Trace inspired air from the nostrils through the upper and lower airways to an alveolar inset.",
+    "filename": "respiratory-tract.webp",
+    "viewer": "./assets/data/respiratory-tract.json",
+    "aspectRatio": "16:10",
+    "caption": "The route of inspired air from the nose to the alveoli.",
+    "alt": "Airway overview with nose, pharynx, larynx, trachea, bronchi and an alveolar inset."
+  },
+  {
+    "id": "nasal-cavity",
+    "title": "Sagittal nasal cavity",
+    "description": "Label the nostril, nasal valve, turbinate profiles, nasopharynx and vascular mucosa using a sagittal view.",
+    "filename": "nasal-cavity.webp",
+    "aspectRatio": "4:3",
+    "caption": "Air passes through narrow channels before reaching the pharynx.",
+    "alt": "Sagittal view of the nasal cavity showing the turbinate profiles and route to the nasopharynx."
+  },
+  {
+    "id": "turbinates",
+    "title": "Nasal turbinates and turbulent airflow",
+    "description": "Show jets, bends and regions of possible local mixing over the mucosa. Label the depicted flow as a schematic example.",
+    "filename": "turbinates.webp",
+    "aspectRatio": "16:9",
+    "caption": "Nasal geometry influences how air contacts the mucosa.",
+    "alt": "Airflow lines bend around turbinates, with local mixing near the mucosal surface."
+  },
+  {
+    "id": "laminar-flow",
+    "title": "Laminar airflow",
+    "description": "Show smooth layers in an ideal tube with a parabolic velocity profile.",
+    "filename": "laminar-flow.webp",
+    "aspectRatio": "16:9",
+    "caption": "In fully developed laminar tube flow, the gas moves fastest at the centre.",
+    "alt": "Smooth parallel flow lines with longer velocity arrows near the centre of a tube."
+  },
+  {
+    "id": "turbulent-flow",
+    "title": "Turbulent airflow",
+    "description": "Show fluctuating velocity and eddies downstream of a constriction.",
+    "filename": "turbulent-flow.webp",
+    "aspectRatio": "16:9",
+    "caption": "Eddies produce mixing in turbulent flow.",
+    "alt": "Irregular flow lines and eddies downstream of a narrowing."
+  },
+  {
+    "id": "airway-narrowing",
+    "title": "Airway narrowing and resistance",
+    "description": "Compare two straight tubes under fixed laminar flow, with a greater pressure drop across the narrower tube.",
+    "filename": "airway-narrowing.webp",
+    "aspectRatio": "16:9",
+    "caption": "Maintaining flow through a narrower tube requires a larger pressure drop.",
+    "alt": "Two tubes carry the same flow with a larger pressure difference across the narrower tube."
+  },
+  {
+    "id": "pharynx-larynx",
+    "title": "Pharynx and larynx",
+    "description": "Compare breathing and swallowing with the vocal folds, epiglottis, trachea and oesophagus labelled.",
+    "filename": "pharynx-larynx.webp",
+    "aspectRatio": "4:3",
+    "caption": "The larynx changes configuration during swallowing.",
+    "alt": "Side views of an open airway during breathing and a protected airway during swallowing."
+  },
+  {
+    "id": "trachea",
+    "title": "Trachea and mucociliary escalator",
+    "description": "Label cartilage, posterior wall and carina, with a magnified inset showing cilia moving mucus upwards.",
+    "filename": "trachea.webp",
+    "aspectRatio": "4:3",
+    "caption": "Cilia move mucus towards the pharynx.",
+    "alt": "Tracheal rings and carina with an inset showing cilia carrying mucus upwards."
+  },
+  {
+    "id": "bronchial-tree",
+    "title": "Bronchial tree",
+    "description": "Show right and left main bronchi, then magnify branching to terminal and respiratory bronchioles.",
+    "filename": "bronchial-tree.webp",
+    "aspectRatio": "4:3",
+    "caption": "The conducting zone ends at the terminal bronchioles.",
+    "alt": "Branching bronchi and bronchioles with labels marking the conducting and respiratory zones."
+  },
+  {
+    "id": "cross-sectional-area",
+    "title": "Airway cross-sectional area and airflow velocity",
+    "description": "Compare individual and aggregate branch areas alongside mean velocity at a fixed total flow.",
+    "filename": "cross-sectional-area.webp",
+    "aspectRatio": "16:9",
+    "caption": "Mean velocity falls as total cross-sectional area increases.",
+    "alt": "Branching airways with increasing aggregate area and decreasing mean velocity."
+  },
+  {
+    "id": "alveolar-sac",
+    "title": "Alveolar sac",
+    "description": "Trace an alveolar duct into the shared space of a sac and label individual alveoli.",
+    "filename": "alveolar-sac.webp",
+    "aspectRatio": "4:3",
+    "caption": "Alveoli open into shared spaces at the ends of ducts.",
+    "alt": "Alveolar duct leading into a sac formed by multiple alveoli."
+  },
+  {
+    "id": "exchange-membrane",
+    "title": "Alveolar-capillary membrane",
+    "description": "Label type I and II cells, a macrophage, interstitial layer, capillary endothelium and a red cell.",
+    "filename": "exchange-membrane.webp",
+    "aspectRatio": "4:3",
+    "caption": "Oxygen crosses the thin interface between alveolar gas and capillary blood.",
+    "alt": "Magnified section showing the alveolar lining, thin exchange barrier and a capillary."
+  },
+  {
+    "id": "gas-diffusion",
+    "title": "Oxygen and carbon dioxide diffusion",
+    "description": "Use two labelled arrows to show opposing movement down individual partial pressure gradients.",
+    "filename": "gas-diffusion.webp",
+    "aspectRatio": "16:9",
+    "caption": "Each gas diffuses down its own partial pressure gradient.",
+    "alt": "Oxygen moves into blood while carbon dioxide moves into alveolar gas."
+  },
+  {
+    "id": "surfactant",
+    "title": "Surfactant and surface tension",
+    "description": "Compare two schematic air–liquid interfaces with differing surfactant concentrations and explain the model limitation.",
+    "filename": "surfactant.webp",
+    "aspectRatio": "16:9",
+    "caption": "Surfactant reduces surface tension at the alveolar interface.",
+    "alt": "Schematic alveolar surfaces showing surfactant molecules at the air–liquid interface."
+  },
+  {
+    "id": "pulmonary-circulation",
+    "title": "Pulmonary circulation",
+    "description": "Trace blood from right ventricle through pulmonary arteries and capillaries to the left atrium via pulmonary veins.",
+    "filename": "pulmonary-circulation.webp",
+    "aspectRatio": "16:9",
+    "caption": "Pulmonary blood flow brings venous blood to the exchange surface.",
+    "alt": "Flow diagram of the pulmonary circuit from right ventricle to left atrium."
+  },
+  {
+    "id": "breathing-muscles",
+    "title": "Diaphragm and intercostal muscles",
+    "description": "Show diaphragmatic descent and rib elevation during inspiration.",
+    "filename": "breathing-muscles.webp",
+    "aspectRatio": "4:3",
+    "caption": "Contraction increases thoracic volume during inspiration.",
+    "alt": "Chest wall diagram showing elevated ribs and a descended diaphragm during inspiration."
+  },
+  {
+    "id": "pleura",
+    "title": "Pleural membranes",
+    "description": "Label visceral and parietal pleura and the thin fluid layer in the potential space between them.",
+    "filename": "pleura.webp",
+    "aspectRatio": "4:3",
+    "caption": "The pleura mechanically couple the lungs to the chest wall.",
+    "alt": "Cross-section of chest wall and lung showing both pleural layers and their intervening space."
+  },
+  {
+    "id": "breath-cycle",
+    "title": "Inspiration and expiration",
+    "description": "Align airflow direction, alveolar and intrapleural pressures relative to atmosphere, and volume across a quiet breath.",
+    "filename": "breath-cycle.webp",
+    "aspectRatio": "16:9",
+    "caption": "Alveolar pressure relative to atmosphere governs the direction of flow.",
+    "alt": "Aligned traces for pressure, airflow and volume over one breath."
+  },
+  {
+    "id": "neural-pathways",
+    "title": "Respiratory neural pathways",
+    "description": "Show brainstem output through the spinal cord, phrenic nerves and intercostal nerves.",
+    "filename": "neural-pathways.webp",
+    "aspectRatio": "4:3",
+    "caption": "Brainstem output reaches the respiratory muscles via spinal pathways.",
+    "alt": "Diagram linking the brainstem to the diaphragm and intercostal muscles."
+  },
+  {
+    "id": "chemoreceptors",
+    "title": "Chemoreceptor locations",
+    "description": "Show central chemoreceptive regions and peripheral carotid and aortic bodies with feedback pathways.",
+    "filename": "chemoreceptors.webp",
+    "aspectRatio": "4:3",
+    "caption": "Central and peripheral chemoreceptors contribute to ventilatory feedback.",
+    "alt": "Locations of brainstem chemoreceptive regions, carotid bodies and aortic bodies."
+  }
+]

@@ -1,0 +1,40 @@
+# Respiratory Foundations
+
+**Understanding Breathing** is a standalone, self-directed respiratory anatomy and physiology prototype for registered nurses. Chapter 1 contains six complete lessons. Chapters 2–4 contain objectives, topic outlines and planned clinical applications. Clinical review is required before publication.
+
+## Run locally
+
+From this folder, run `python -m http.server 8000` and open `http://localhost:8000/`. On Windows, `py -m http.server 8000` is an alternative if the Python launcher is installed. An IDE static server also works. A web server is needed to load the JavaScript module and JSON manifest. The app has no build step or external dependencies.
+
+On GitHub Pages, include this folder in the repository's published source and visit the site's `/Respiratory/` path. Relative asset paths and lesson hashes work under a repository subpath.
+
+## Files
+
+- `index.html` contains the page shell.
+- `styles.css` defines the responsive layout, reading typography and component styles.
+- `content.js` contains chapters, lesson text, planned activities and question data.
+- `app.js` handles navigation, progress, question feedback and illustrations.
+- `image-manifest.json` contains the commissioning specifications for all 20 illustrations.
+- `assets/images/` holds the finished illustrations when available.
+
+## Extend the module
+
+Add entries to `chapters` in `content.js`. Use a stable, URL-safe lesson ID so links and saved progress survive content edits. For a finished lesson, supply `topics` as heading and paragraph pairs, a reading estimate in `minutes`, and the objective, principle, clinical application and summary. Outlines use `plan` for the topic list and can use `ordered: true` for a sequence. Add `images` by manifest ID and list any future activities in `activities`. The last section of each chapter displays the chapter's `memoryAid` placeholder.
+
+For a knowledge check, provide `prompt`, `options` as pairs of choice text and explanatory feedback, and `answer` as the zero-based correct choice index. Learners can retry freely and mark lessons complete independently of their answers. The browser saves the last opened lesson and completed developed lessons. Progress is local to that browser and site origin. Lesson links can be shared directly.
+
+## Replace a placeholder
+
+Place the finished image in `assets/images/` with exactly the filename specified in `image-manifest.json`, including case and extension. The illustration automatically replaces the placeholder after it loads. Match the specified aspect ratio and review the supplied caption and alternative text against the final image. To change the format or filename, update the corresponding manifest entry.
+
+## Add an interactive illustration
+
+Set the illustration's `viewer` field in `image-manifest.json` to its JSON configuration path. Use `assets/data/respiratory-tract.json` as an example. The configuration's `src` is relative to that JSON file. Install the original unlabelled image at that path and reopen or reload the lesson. The placeholder stays visible until the image loads.
+
+Coordinates are percentages measured from the top-left of the original image. Each structure uses a `box` of `[left, top, width, height]`, a `target` of `[x, y]` and optional `via` points for arrow bends. An optional `highlight` polygon uses the same coordinate system. Enable a future structure by adding its box and target and removing `enabled: false`. Each mode chooses labels, hotspots or no annotations and can also enable highlighting and playback.
+
+To add playback, supply a duration in milliseconds, a sequence of structure IDs with start times as fractions of that duration, and an optional path of percentage-based points with particle settings. The viewer provides a step control for the sequence and hides automatic playback when reduced motion is enabled.
+
+## Clinical review notes
+
+Review the full chapter text, answer feedback and commissioning specifications before publication. Two primary studies consulted for Chapter 1 cover [regional nasal air conditioning](https://pmc.ncbi.nlm.nih.gov/articles/PMC11375134/) and [tube resistance under varying flow conditions](https://pubmed.ncbi.nlm.nih.gov/10834718/). The tube study used paediatric and neonatal tubes, and the teaching example uses the ideal laminar-flow equation to illustrate the relationship between radius and resistance.
