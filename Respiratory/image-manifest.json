@@ -205,17 +205,19 @@
     "title": "Perfusion",
     "description": "Show pulmonary capillaries wrapping around an alveolus and use contrasting colours for blood entering and leaving the capillary bed. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
     "filename": "intro-perfusion.webp",
+    "viewer": "./assets/data/intro-perfusion.json",
     "aspectRatio": "16:9",
-    "caption": "Pulmonary perfusion brings blood to the alveolar exchange surface.",
-    "alt": "A network of blood vessels wraps around an alveolus, with contrasting colours at the inlet and outlet."
+    "caption": "Simplified, magnified representation of pulmonary perfusion. Blood flows through the capillary network surrounding the alveolus. Colours, vessel dimensions, blood cell sizes and movement speeds are illustrative and are not to scale.",
+    "alt": "An illuminated blue alveolus wrapped in a branching pulmonary capillary network. A vessel enters from the left and a vessel leaves towards the right."
   },
   {
     "id": "intro-cellular-respiration",
     "title": "Cellular respiration",
     "description": "Show a tissue capillary beside cells, with a magnified mitochondrion and space for overlays tracing oxygen delivery and carbon dioxide return. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
     "filename": "intro-cellular-respiration.webp",
+    "viewer": "./assets/data/intro-cellular-respiration.json",
     "aspectRatio": "16:9",
-    "caption": "Oxygen supports aerobic energy production in tissues, and carbon dioxide returns via the blood.",
-    "alt": "Tissue cells and a magnified mitochondrion lie beside a capillary."
+    "caption": "Simplified, magnified representation of a mitochondrion and the role of oxygen in aerobic metabolism. Particle movement, colours, molecular quantities and energy production effects are illustrative and are not to scale.",
+    "alt": "A mitochondrial cutaway shows a blue outer membrane, violet folds of the inner membrane, and a matrix with gold highlights."
   }
 ]

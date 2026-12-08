@@ -154,7 +154,36 @@ export const introduction = {
         "Understanding the differences between these processes will help us interpret clinical observations and recognise why apparently reassuring measurements do not always tell the whole story.",
         "We will return to these concepts throughout the programme."
       ],
-      "closing": "To understand how this remarkable process takes place, we will begin by following the journey of a single breath, from the moment air enters the nose to its arrival at the alveoli."
+      "summary": [
+        [
+          "Ventilation",
+          "Moves air into and out of the lungs."
+        ],
+        [
+          "Diffusion",
+          "Allows oxygen and carbon dioxide to cross the alveolar-capillary membrane."
+        ],
+        [
+          "Perfusion and circulation",
+          "Bring blood to the alveoli and transport oxygen to the tissues."
+        ],
+        [
+          "Cellular respiration",
+          "Uses nutrients and oxygen to support efficient ATP production."
+        ]
+      ],
+      "summaryBedside": [
+        "Breathing does not guarantee effective oxygen delivery.",
+        "A patient may have adequate ventilation and apparently normal oxygen saturations, but this does not necessarily mean that sufficient oxygen is reaching the tissues.",
+        "Effective oxygen delivery also depends on factors including haemoglobin concentration and cardiac output.",
+        "The respiratory and cardiovascular systems must work together to meet cellular metabolic demands.",
+        "Understanding these relationships will help us recognise why individual clinical observations do not always provide the complete picture."
+      ],
+      "closing": [
+        "We have now established why we breathe and how ventilation, diffusion, perfusion and cellular respiration are connected.",
+        "Throughout the following chapters, we will explore each of these processes in greater detail, examining the anatomy, physiology and scientific principles that allow them to occur.",
+        "Our journey begins with the first point of contact between the atmosphere and the respiratory system: the nose."
+      ]
     }
   ]
 };

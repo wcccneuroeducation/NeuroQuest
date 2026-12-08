@@ -1,0 +1,361 @@
+{
+  "id": "intro-perfusion",
+  "title": "Pulmonary perfusion",
+  "src": "../images/intro-perfusion.webp",
+  "aspectRatio": "16:9",
+  "caption": "Simplified, magnified representation of pulmonary perfusion. Blood flows through the capillary network surrounding the alveolus. Colours, vessel dimensions, blood cell sizes and movement speeds are illustrative and are not to scale.",
+  "alt": "An illuminated blue alveolus wrapped in a branching pulmonary capillary network. A vessel enters from the left and a vessel leaves towards the right.",
+  "groups": {
+    "arteriole": {
+      "border": "#36BFFF",
+      "arrow": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35"
+    },
+    "alveolus": {
+      "border": "#50D9EF",
+      "arrow": "#50D9EF",
+      "from": "#124753",
+      "to": "#071F32"
+    },
+    "capillaries": {
+      "border": "#B66AFF",
+      "arrow": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38"
+    },
+    "venule": {
+      "border": "#FF5268",
+      "arrow": "#FF5268",
+      "from": "#641B2B",
+      "to": "#300C1A"
+    }
+  },
+  "structures": [
+    {
+      "id": "arteriole",
+      "label": "Pulmonary arteriole",
+      "group": "arteriole",
+      "box": [1.5, 42, 22, 7],
+      "target": [15, 36],
+      "via": [
+        [24, 37]
+      ],
+      "fontSize": 17
+    },
+    {
+      "id": "alveolus",
+      "label": "Alveolus",
+      "group": "alveolus",
+      "box": [29, 3, 13, 7],
+      "target": [50, 31],
+      "via": [
+        [45, 14]
+      ],
+      "fontSize": 18
+    },
+    {
+      "id": "capillary-network",
+      "label": "Pulmonary capillary network",
+      "group": "capillaries",
+      "box": [24, 92, 29, 7],
+      "target": [45.8, 80],
+      "via": [
+        [53.5, 89]
+      ],
+      "fontSize": 17
+    },
+    {
+      "id": "venule",
+      "label": "Pulmonary venule",
+      "group": "venule",
+      "box": [78, 58, 21, 7],
+      "target": [87, 42],
+      "via": [
+        [77, 55]
+      ],
+      "fontSize": 17
+    }
+  ],
+  "perfusion": {
+    "duration": 9500,
+    "particlesPerPath": 5,
+    "cell": {
+      "rx": 9,
+      "ry": 5,
+      "capillaryScale": 0.4
+    },
+    "colors": [
+      {
+        "at": 0,
+        "color": "#4768D9"
+      },
+      {
+        "at": 0.25,
+        "color": "#7956C8"
+      },
+      {
+        "at": 0.5,
+        "color": "#B64EAC"
+      },
+      {
+        "at": 0.75,
+        "color": "#E84D75"
+      },
+      {
+        "at": 1,
+        "color": "#FF4055"
+      }
+    ],
+    "paths": [
+      {
+        "points": [
+          [2.69, 0.21],
+          [3.11, 5.53],
+          [3.95, 11.58],
+          [5.08, 17.85],
+          [6.76, 23.27],
+          [8.97, 28.16],
+          [11.96, 32.31],
+          [14.95, 35.28],
+          [18.06, 37.83],
+          [20.99, 40.38],
+          [23.74, 42.4],
+          [25.84, 44],
+          [26.67, 40.6],
+          [27.63, 38.68],
+          [29.9, 36.13],
+          [32.3, 33.69],
+          [34.45, 30.61],
+          [35.35, 26.57],
+          [36.9, 22.42],
+          [38.82, 18.38],
+          [41.45, 15.41],
+          [44.08, 12.54],
+          [46.65, 10.73],
+          [49.28, 10.1],
+          [51.32, 9.78],
+          [53.71, 8.08],
+          [56.04, 7.01],
+          [58.07, 6.8],
+          [60.17, 8.5],
+          [61.72, 11.9],
+          [63.1, 16.05],
+          [64.23, 19.77],
+          [65.85, 23.17],
+          [67.94, 26.14],
+          [70.39, 29.33],
+          [72.49, 34.11],
+          [75, 36.56],
+          [77.27, 36.88],
+          [79.07, 35.39],
+          [80.5, 32.84],
+          [81.82, 32.62],
+          [83.73, 30.39],
+          [84.63, 25.61],
+          [86.12, 21.15],
+          [88.34, 17.22],
+          [91.03, 13.92],
+          [94.26, 11.26],
+          [97.07, 9.46],
+          [99.88, 8.29]
+        ],
+        "exchange": [0.27, 0.799]
+      },
+      {
+        "points": [
+          [2.69, 0.21],
+          [3.11, 5.53],
+          [3.95, 11.58],
+          [5.08, 17.85],
+          [6.76, 23.27],
+          [8.97, 28.16],
+          [11.96, 32.31],
+          [14.95, 35.28],
+          [18.06, 37.83],
+          [20.99, 40.38],
+          [23.74, 42.4],
+          [25.84, 44],
+          [26.79, 41.34],
+          [28.89, 40.38],
+          [31.82, 40.28],
+          [34.63, 40.38],
+          [37.38, 41.55],
+          [39.89, 44.42],
+          [41.39, 48.14],
+          [42.4, 51.65],
+          [44.62, 53.88],
+          [47.49, 56.54],
+          [49.82, 58.87],
+          [51.91, 60.04],
+          [54.72, 58.87],
+          [57.3, 57.17],
+          [60.11, 55.9],
+          [62.5, 54.41],
+          [63.94, 50.27],
+          [66.03, 46.23],
+          [68.18, 43.04],
+          [69.98, 44.42],
+          [72.43, 47.29],
+          [75, 48.99],
+          [77.27, 50.9],
+          [79.55, 51.22],
+          [82.18, 51.43],
+          [83.85, 50.16],
+          [85.11, 46.76],
+          [86.12, 42.3],
+          [86.96, 37.19],
+          [87.8, 32.62],
+          [89.29, 28.27],
+          [91.15, 24.44],
+          [93.6, 21.25],
+          [96.77, 18.49],
+          [99.88, 16.05]
+        ],
+        "exchange": [0.279, 0.798]
+      },
+      {
+        "points": [
+          [2.69, 0.21],
+          [3.11, 5.53],
+          [3.95, 11.58],
+          [5.08, 17.85],
+          [6.76, 23.27],
+          [8.97, 28.16],
+          [11.96, 32.31],
+          [14.95, 35.28],
+          [18.06, 37.83],
+          [20.99, 40.38],
+          [23.74, 42.4],
+          [25.84, 44],
+          [26.61, 45.8],
+          [26.14, 49.73],
+          [25.12, 53.77],
+          [24.34, 56.85],
+          [26.61, 59.09],
+          [28.53, 61.64],
+          [31.04, 65.46],
+          [33.37, 68.44],
+          [34.99, 72.05],
+          [36.18, 75.77],
+          [37.68, 79.6],
+          [39.53, 81.83],
+          [42.28, 81.72],
+          [44.68, 80.87],
+          [46.23, 80.02],
+          [48.39, 82.04],
+          [50.9, 83.95],
+          [53.29, 85.23],
+          [55.26, 85.12],
+          [56.94, 83.74],
+          [58.43, 80.98],
+          [59.93, 77.26],
+          [61, 73.96],
+          [63.64, 73.96],
+          [66.45, 73.01],
+          [69.08, 71.41],
+          [71.59, 68.86],
+          [73.56, 65.46],
+          [75.24, 61.85],
+          [76.32, 57.49],
+          [77.03, 52.6],
+          [77.27, 50.9],
+          [79.55, 51.22],
+          [82.18, 51.43],
+          [83.85, 50.16],
+          [85.11, 46.76],
+          [86.12, 42.3],
+          [86.96, 37.19],
+          [87.8, 32.62],
+          [89.29, 28.27],
+          [91.15, 24.44],
+          [93.6, 21.25],
+          [96.77, 18.49],
+          [99.88, 16.05]
+        ],
+        "exchange": [0.248, 0.82]
+      }
+    ],
+    "arrows": [
+      {
+        "id": "incoming",
+        "color": "#36BFFF",
+        "points": [
+          [8.67, 28.16],
+          [12.02, 32.52],
+          [15.19, 35.39]
+        ]
+      },
+      {
+        "id": "network",
+        "color": "#B66AFF",
+        "points": [
+          [35.41, 40.91],
+          [38.34, 42.61],
+          [40.31, 45.48]
+        ]
+      },
+      {
+        "id": "outgoing",
+        "color": "#FF5268",
+        "points": [
+          [89.83, 16.05],
+          [92.94, 12.33],
+          [96.53, 9.88]
+        ]
+      }
+    ],
+    "legend": [
+      {
+        "title": "Blue/purple: relatively deoxygenated blood",
+        "color": "#4768D9"
+      },
+      {
+        "title": "Red: oxygenated blood",
+        "color": "#FF4055"
+      }
+    ],
+    "topics": [
+      {
+        "group": "arteriole",
+        "title": "Blood arriving at the lungs",
+        "description": "Relatively deoxygenated blood is pumped from the right ventricle through the pulmonary arteries towards the lungs."
+      },
+      {
+        "group": "capillaries",
+        "title": "Pulmonary capillary network",
+        "description": "Blood passes through an extensive network of small capillaries surrounding the alveoli. This brings the blood into close proximity with alveolar gas, allowing oxygen and carbon dioxide to diffuse across the alveolar-capillary membrane."
+      },
+      {
+        "group": "venule",
+        "title": "Blood leaving the lungs",
+        "description": "Oxygenated blood returns through the pulmonary veins to the left atrium before being pumped around the body by the left ventricle."
+      }
+    ],
+    "features": [
+      {
+        "kind": "why",
+        "title": "Understanding the Why",
+        "paragraphs": [
+          "Why do pulmonary arteries carry deoxygenated blood?",
+          "Arteries and veins are classified according to the direction in which they carry blood relative to the heart, not according to the oxygen content of the blood.",
+          "Arteries carry blood away from the heart, whilst veins return blood towards the heart.",
+          "The pulmonary arteries therefore carry relatively deoxygenated blood from the right ventricle towards the lungs, whilst the pulmonary veins return oxygenated blood to the left atrium."
+        ]
+      },
+      {
+        "kind": "principle",
+        "title": "Key Principle",
+        "paragraphs": [
+          "Effective gas exchange requires both ventilation and perfusion.",
+          "Air must reach the alveoli, and blood must reach the pulmonary capillaries.",
+          "If either process is significantly impaired, effective gas exchange may be compromised.",
+          "We will explore the relationship between ventilation and perfusion in greater detail later in the programme."
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Blue, purple and red conventionally represent relative blood oxygenation in this illustration. Deoxygenated blood is dark red. The colour change is gradual and illustrative, and does not show a fixed site or degree of oxygenation."
+  ]
+}

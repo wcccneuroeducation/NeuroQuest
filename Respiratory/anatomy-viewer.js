@@ -14,17 +14,22 @@ function control(text) {
   return button;
 }
 
-export async function mountAnatomyViewer(configPath, image, placeholder, caption, renderPrinciple) {
+export async function mountAnatomyViewer(configPath, image, placeholder, caption, renderFeature) {
   const configUrl = new URL(configPath, document.baseURI);
   const response = await fetch(configUrl);
   if (!response.ok) throw new Error('Anatomy configuration unavailable');
   const config = await response.json();
   image.alt = config.alt;
-  if (caption.isConnected && (config.phases || config.diffusion)) {
-    const topics = config.diffusion?.gases ?? config.phases;
+  const topicModel = config.metabolism ?? config.perfusion;
+  if (caption.isConnected && (config.phases || config.diffusion || topicModel)) {
+    const topics = topicModel?.topics ?? config.diffusion?.gases ?? config.phases;
     const notes = phaseNotes(topics, config);
-    const principle = config.diffusion?.principle;
-    if (principle && renderPrinciple) notes.children[0].after(renderPrinciple(principle));
+    if (renderFeature && config.diffusion?.principle) {
+      notes.children[0].after(renderFeature({ kind: 'principle', title: 'Key Principle', paragraphs: config.diffusion.principle }));
+    }
+    if (renderFeature && topicModel) {
+      notes.children[0].after(...topicModel.features.map(renderFeature));
+    }
     caption.parentElement.after(notes);
   }
 
@@ -73,8 +78,8 @@ function createViewer(config, image) {
     mountPhaseControls({ config, point, viewer, stage, svg, prefix });
     return viewer;
   }
-  if (config.diffusion) {
-    mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefix });
+  if (config.diffusion || config.perfusion || config.metabolism) {
+    mountContinuousFlow({ config, point, viewer, stage, svg, defs, labels, prefix });
     return viewer;
   }
 
@@ -287,13 +292,22 @@ function phaseNotes(topics, config) {
   const notes = document.createElement('div');
   notes.className = 'anatomy-phase-notes';
   const cards = document.createElement('dl');
+  if (config.perfusion) cards.className = 'anatomy-perfusion-sequence';
   for (const phase of topics) {
     const card = document.createElement('div');
     card.style.setProperty('--phase-accent', phase.color ?? config.groups[phase.group].border);
     const title = document.createElement('dt');
     title.textContent = phase.title;
     const explanation = document.createElement('dd');
-    explanation.textContent = phase.description;
+    if (Array.isArray(phase.description)) {
+      for (const text of phase.description) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        explanation.append(paragraph);
+      }
+    } else {
+      explanation.textContent = phase.description;
+    }
     card.append(title, explanation);
     cards.append(card);
   }
@@ -306,19 +320,24 @@ function phaseNotes(topics, config) {
   return notes;
 }
 
-function curvedPath(points) {
+function curvedPath(points, rounding) {
   const bends = points.slice(1, -1).map(([x, y], index) => {
     const [nextX, nextY] = points[index + 2];
-    return `Q${x},${y} ${(x + nextX) / 2},${(y + nextY) / 2}`;
+    if (rounding === undefined) return `Q${x},${y} ${(x + nextX) / 2},${(y + nextY) / 2}`;
+    const [previousX, previousY] = points[index];
+    return `L${x + (previousX - x) * rounding},${y + (previousY - y) * rounding} Q${x},${y} ${x + (nextX - x) * rounding},${y + (nextY - y) * rounding}`;
   });
   return [`M${points[0]}`, ...bends, `L${points.at(-1)}`].join(' ');
 }
 
-function mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefix }) {
-  const model = config.diffusion;
+function mountContinuousFlow({ config, point, viewer, stage, svg, defs, labels, prefix }) {
+  const perfusion = config.perfusion;
+  const metabolism = config.metabolism;
+  const model = perfusion ?? metabolism ?? config.diffusion;
   const legend = document.createElement('ul');
-  legend.className = 'anatomy-gas-legend';
-  legend.setAttribute('aria-label', 'Gas colours');
+  legend.className = 'anatomy-flow-legend';
+  legend.setAttribute('role', 'list');
+  legend.setAttribute('aria-label', perfusion ? 'Blood oxygenation colours' : metabolism ? 'Metabolism animation key' : 'Gas colours');
   const labelKey = document.createElement('ul');
   labelKey.className = 'anatomy-label-key';
   labelKey.setAttribute('aria-label', 'Anatomical labels');
@@ -341,39 +360,56 @@ function mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefi
   }
   labels.classList.add('anatomy-static-labels');
 
-  const arrows = svgElement('g', { class: 'anatomy-diffusion-arrows' });
+  const arrows = svgElement('g', { class: perfusion ? 'anatomy-perfusion-arrows' : 'anatomy-diffusion-arrows' });
   const particlesLayer = svgElement('g', { visibility: 'hidden' });
   svg.append(arrows, particlesLayer, labels);
-  const paths = model.gases.flatMap(gas => {
+  for (const entry of perfusion ? perfusion.legend : model.gases) {
     const item = document.createElement('li');
-    item.textContent = gas.title;
-    item.style.setProperty('--key-colour', gas.color);
+    item.textContent = entry.title;
+    item.style.setProperty('--key-colour', entry.color);
+    if (entry.symbol) item.className = 'anatomy-symbol-key';
     legend.append(item);
-    const markerId = prefix + '-gas-' + gas.id;
+  }
+  const flowArrows = perfusion ? perfusion.arrows : model.gases.map(gas => ({ ...gas, points: gas.arrow }));
+  for (const { id, color, points } of flowArrows) {
+    const markerId = prefix + '-flow-' + id;
     const marker = svgElement('marker', {
       id: markerId, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto'
     });
-    marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: gas.color }));
+    marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: color }));
     defs.append(marker);
     arrows.append(svgElement('path', {
-      d: curvedPath(gas.arrow.map(point)), stroke: gas.color, 'marker-end': `url(#${markerId})`
+      d: curvedPath(points.map(point)), stroke: color, 'marker-end': `url(#${markerId})`
     }));
-    return gas.paths.map((points, index) => {
-      const path = svgElement('path', { d: curvedPath(points.map(point)), fill: 'none' });
-      const particles = Array.from({ length: model.particlesPerPath }, () => {
-        const particle = svgElement('circle', { r: model.radius, fill: gas.color, class: 'anatomy-phase-particle', opacity: 0 });
-        particle.style.setProperty('--particle-glow', gas.color);
-        return particle;
-      });
-      particlesLayer.append(path, ...particles);
-      return { path, particles, offset: index / (gas.paths.length * model.particlesPerPath) };
+  }
+  const makeCell = perfusion && bloodCellFactory(perfusion.cell, defs, prefix);
+  const pulses = metabolism ? cristaPulses(metabolism, defs, particlesLayer, point, prefix) : [];
+  const colorStops = perfusion?.colors.map(({ at, color }) => ({
+    at, channels: color.slice(1).match(/../g).map(value => parseInt(value, 16))
+  }));
+  const routes = perfusion
+    ? perfusion.paths.map((route, index) => ({ ...route, offset: index / (perfusion.paths.length * model.particlesPerPath) }))
+    : model.gases.flatMap(gas => gas.paths.map((points, index) => ({
+      points, color: gas.color, symbol: gas.symbol, count: gas.particlesPerPath,
+      offset: index / (gas.paths.length * model.particlesPerPath) + (gas.offset ?? 0)
+    })));
+  const paths = routes.map(({ points, offset, color, exchange, symbol, count }) => {
+    const path = svgElement('path', { d: curvedPath(points.map(point), perfusion ? .18 : undefined), fill: 'none' });
+    const particles = Array.from({ length: count ?? model.particlesPerPath }, () => {
+      if (makeCell) return makeCell();
+      if (symbol) return atpSymbol(symbol, color);
+      const particle = svgElement('circle', { r: model.radius, fill: color, class: 'anatomy-phase-particle', opacity: 0 });
+      particle.style.setProperty('--particle-glow', color);
+      return particle;
     });
+    particlesLayer.append(path, ...particles);
+    return { path, particles, offset, exchange, symbol };
   });
 
   const controls = document.createElement('div');
   controls.className = 'anatomy-controls';
   controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Diffusion playback');
+  controls.setAttribute('aria-label', perfusion ? 'Perfusion playback' : metabolism ? 'Cellular respiration playback' : 'Diffusion playback');
   const play = control('Play');
   const pause = control('Pause');
   const restart = control('Restart');
@@ -410,12 +446,31 @@ function mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefi
     }
     elapsed = (elapsed + now - (previous ?? now)) % model.duration;
     previous = now;
-    for (const { path, particles, offset, length } of paths) {
+    const progress = elapsed / model.duration;
+    for (const { node, offset } of pulses) {
+      node.setAttribute('opacity', .34 * Math.sin(Math.PI * (progress + offset)) ** 2);
+    }
+    for (const { path, particles, offset, length, exchange, symbol } of paths) {
       particles.forEach((particle, index) => {
-        const fraction = (elapsed / model.duration + offset + index / particles.length) % 1;
-        const position = path.getPointAtLength(length * fraction);
-        particle.setAttribute('cx', position.x);
-        particle.setAttribute('cy', position.y);
+        const fraction = (progress + offset + index / particles.length) % 1;
+        const distance = length * fraction;
+        const position = path.getPointAtLength(distance);
+        if (perfusion) {
+          const ahead = path.getPointAtLength(Math.min(length, distance + 2));
+          const behind = path.getPointAtLength(Math.max(0, distance - 2));
+          const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+          const [entry, exit] = exchange;
+          const oxygenation = Math.max(0, Math.min((fraction - entry) / (exit - entry), 1));
+          const narrowing = Math.max(0, Math.min(1, (fraction - entry + .05) / .05, (exit + .05 - fraction) / .05));
+          const scale = 1 - (1 - perfusion.cell.capillaryScale) * narrowing;
+          particle.setAttribute('transform', `translate(${position.x} ${position.y}) rotate(${angle}) scale(${scale})`);
+          particle.setAttribute('color', bloodColor(colorStops, oxygenation));
+        } else if (symbol) {
+          particle.setAttribute('transform', `translate(${position.x} ${position.y})`);
+        } else {
+          particle.setAttribute('cx', position.x);
+          particle.setAttribute('cy', position.y);
+        }
         particle.setAttribute('opacity', Math.min(1, fraction / .12, (1 - fraction) / .16));
       });
     }
@@ -441,6 +496,59 @@ function mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefi
   controls.append(play, pause, restart, visibilityControl('anatomical labels', labels, labelKey),
     visibilityControl('directional arrows', arrows));
   viewer.append(stage, legend, labelKey, controls, notice);
+}
+
+function cristaPulses(model, defs, layer, point, prefix) {
+  const id = prefix + '-crista-light';
+  const gradient = svgElement('radialGradient', { id });
+  gradient.append(
+    svgElement('stop', { 'stop-color': model.pulseColor }),
+    svgElement('stop', { offset: '100%', 'stop-color': model.pulseColor, 'stop-opacity': 0 })
+  );
+  defs.append(gradient);
+  return model.pulses.map(({ center, radius, offset }) => {
+    const [cx, cy] = point(center);
+    const node = svgElement('circle', { cx, cy, r: radius, fill: `url(#${id})`, opacity: 0, class: 'anatomy-crista-pulse' });
+    layer.append(node);
+    return { node, offset };
+  });
+}
+
+function atpSymbol(symbol, color) {
+  const glyph = svgElement('g', { class: 'anatomy-atp-symbol', opacity: 0 });
+  const text = svgElement('text', { fill: color, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+  text.textContent = symbol;
+  glyph.append(svgElement('rect', { x: -15, y: -8, width: 30, height: 16, rx: 4, fill: '#30250b', stroke: color }), text);
+  return glyph;
+}
+
+function bloodCellFactory({ rx, ry }, defs, prefix) {
+  const id = prefix + '-cell-shading';
+  const shading = svgElement('linearGradient', { id, x2: '0%', y2: '100%' });
+  shading.append(
+    svgElement('stop', { 'stop-color': 'white', 'stop-opacity': .45 }),
+    svgElement('stop', { offset: '55%', 'stop-color': 'white', 'stop-opacity': 0 }),
+    svgElement('stop', { offset: '100%', 'stop-color': 'black', 'stop-opacity': .4 })
+  );
+  defs.append(shading);
+  return () => {
+    const cell = svgElement('g', { opacity: 0 });
+    cell.append(
+      svgElement('ellipse', { rx, ry, fill: 'currentColor', stroke: '#ffd9ee', 'stroke-opacity': .55, 'stroke-width': .8 }),
+      svgElement('ellipse', { rx, ry, fill: `url(#${id})` }),
+      svgElement('ellipse', { rx: rx * .48, ry: ry * .44, fill: '#2d0c29', 'fill-opacity': .42 })
+    );
+    return cell;
+  };
+}
+
+function bloodColor(stops, progress) {
+  const index = stops.findIndex(stop => stop.at >= progress);
+  const right = stops[index];
+  const left = stops[Math.max(0, index - 1)];
+  const fraction = index === 0 ? 0 : (progress - left.at) / (right.at - left.at);
+  const rgb = left.channels.map((value, channel) => Math.round(value + (right.channels[channel] - value) * fraction));
+  return `rgb(${rgb.join(', ')})`;
 }
 
 function mountPhaseControls({ config, point, viewer, stage, svg, prefix }) {

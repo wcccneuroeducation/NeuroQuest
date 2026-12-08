@@ -41,6 +41,10 @@ The ventilation figure uses `assets/data/intro-ventilation.json` for alternating
 
 The diffusion figure uses `assets/data/intro-diffusion.json` for simultaneous gas exchange. Each gas specifies its colour, directional arrow and several particle paths. List each path's points from origin to destination using the viewer's image-relative percentages.
 
+The perfusion figure uses `assets/data/intro-perfusion.json`. Trace each route along connected vessel centrelines using image-relative percentages. The route's `exchange` pair marks the capillary section as fractions of path length. Cell size and oxygenation colour stops are configurable separately from the route geometry.
+
+The cellular respiration figure uses `assets/data/intro-cellular-respiration.json` for independent oxygen, carbon dioxide and ATP paths. ATP uses a labelled SVG symbol and separate gold pulses positioned at the cristae. The processes share a playback cycle, with independent offsets and particle counts for each stream.
+
 ## Clinical review notes
 
 Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.

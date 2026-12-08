@@ -202,6 +202,7 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-phase-arrows { opacity: .55; }
 .anatomy-phase-arrows.is-active { opacity: 1; }
 .anatomy-phase-particle { filter: drop-shadow(0 0 3px var(--particle-glow)); }
+.anatomy-atp-symbol text { font-size: 10px; font-weight: 750; }
 .anatomy-static-labels text, .anatomy-static-labels .anatomy-box { pointer-events: none; }
 .anatomy-diffusion-arrows path {
   fill: none;
@@ -209,7 +210,13 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   stroke-dasharray: 5 4;
   stroke-linecap: round;
 }
-.anatomy-gas-legend, .anatomy-label-key {
+.anatomy-perfusion-arrows path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .82;
+}
+.anatomy-flow-legend, .anatomy-label-key {
   display: flex;
   flex-wrap: wrap;
   gap: .3rem .9rem;
@@ -218,8 +225,8 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   list-style: none;
   font-size: .875rem;
 }
-.anatomy-gas-legend li, .anatomy-label-key li { display: inline-flex; align-items: center; gap: .35rem; }
-.anatomy-gas-legend li::before, .anatomy-label-key li::before {
+.anatomy-flow-legend li, .anatomy-label-key li { display: inline-flex; align-items: center; gap: .35rem; }
+.anatomy-flow-legend li::before, .anatomy-label-key li::before {
   content: '';
   width: .7rem;
   height: .7rem;
@@ -227,6 +234,7 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
   border-radius: 50%;
   background: var(--key-colour);
 }
+.anatomy-flow-legend .anatomy-symbol-key::before { width: .9rem; border-radius: .2rem; }
 @media (min-width: 761px) {
   .anatomy-label-key {
     position: absolute;
@@ -251,7 +259,22 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 }
 .anatomy-phase-notes dt { font-weight: 700; }
 .anatomy-phase-notes dd { margin: .2rem 0 0; }
+.anatomy-phase-notes dd p:last-child { margin-bottom: 0; }
 .anatomy-phase-notes .feature-principle p:first-of-type { font-weight: 700; }
+.anatomy-phase-notes .anatomy-perfusion-sequence { grid-template-columns: 1fr; gap: 1.05rem; }
+.anatomy-perfusion-sequence > div { position: relative; }
+.anatomy-perfusion-sequence > div + div::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -.9rem;
+  inset-inline-start: 1rem;
+  width: .45rem;
+  height: .45rem;
+  border-inline-end: 2px solid var(--muted);
+  border-block-end: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+.anatomy-perfusion-sequence ~ .feature-why p:first-of-type { font-weight: 700; }
 .anatomy-viewer .anatomy-reduced-motion { display: none; margin: 0; font-size: .9rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .anatomy-motion-control { display: none; }
@@ -324,6 +347,30 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 }
 .intro-pathway h3 { margin-top: 0; }
 .intro-pathway h4 { margin: .75rem 0 .25rem; }
+.intro-process-summary { list-style: none; padding: 0; margin: .7rem 0 1.1rem; }
+.intro-process-summary li {
+  position: relative;
+  display: grid;
+  padding: .55rem .8rem;
+  border: 1px solid var(--line);
+  border-inline-start: .25rem solid var(--process-colour);
+  border-radius: .4rem;
+}
+.intro-process-summary li > strong { color: var(--process-colour); }
+.intro-process-summary li + li { margin-top: .95rem; }
+.intro-process-summary li + li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -.85rem;
+  inset-inline-start: .85rem;
+  width: .4rem;
+  height: .4rem;
+  border-inline-end: 2px solid var(--muted);
+  border-block-end: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+.intro-atp { color: var(--think); background: var(--think-tint); padding: 0 .2rem; border-radius: .2rem; }
+.intro-transition > p:last-child { margin-bottom: .35rem; }
 .pathway-steps {
   display: flex;
   flex-wrap: wrap;

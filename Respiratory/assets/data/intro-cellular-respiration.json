@@ -1,0 +1,258 @@
+{
+  "id": "intro-cellular-respiration",
+  "src": "../images/intro-cellular-respiration.webp",
+  "title": "Aerobic metabolism in a mitochondrion",
+  "aspectRatio": "16:9",
+  "caption": "Simplified, magnified representation of a mitochondrion and the role of oxygen in aerobic metabolism. Particle movement, colours, molecular quantities and energy production effects are illustrative and are not to scale.",
+  "alt": "A mitochondrial cutaway shows a blue outer membrane, violet folds of the inner membrane, and a matrix with gold highlights.",
+  "groups": {
+    "outer": {
+      "border": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35",
+      "arrow": "#36BFFF"
+    },
+    "inner": {
+      "border": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38",
+      "arrow": "#B66AFF"
+    },
+    "matrix": {
+      "border": "#50D9EF",
+      "from": "#124753",
+      "to": "#071F32",
+      "arrow": "#50D9EF"
+    }
+  },
+  "structures": [
+    {
+      "id": "outer-mitochondrial-membrane",
+      "label": "Outer mitochondrial membrane",
+      "group": "outer",
+      "box": [1.5, 90, 29, 7],
+      "target": [15, 83],
+      "via": [
+        [6, 86]
+      ],
+      "fontSize": 16
+    },
+    {
+      "id": "inner-mitochondrial-membrane",
+      "label": "Inner mitochondrial membrane",
+      "group": "inner",
+      "box": [72, 2, 27, 7],
+      "target": [86, 17],
+      "via": [
+        [95, 13]
+      ],
+      "fontSize": 16
+    },
+    {
+      "id": "cristae",
+      "label": "Cristae",
+      "group": "inner",
+      "box": [32, 4, 13, 7],
+      "target": [51, 20],
+      "via": [
+        [48, 12]
+      ],
+      "fontSize": 18
+    },
+    {
+      "id": "mitochondrial-matrix",
+      "label": "Mitochondrial matrix",
+      "group": "matrix",
+      "box": [73, 87, 25, 7],
+      "target": [55, 61],
+      "via": [
+        [70, 83],
+        [63, 74]
+      ],
+      "fontSize": 17
+    }
+  ],
+  "metabolism": {
+    "duration": 6300,
+    "particlesPerPath": 2,
+    "radius": 4,
+    "gases": [
+      {
+        "id": "oxygen",
+        "title": "Oxygen (O₂)",
+        "color": "#39EF91",
+        "arrow": [
+          [3.11, 67.48],
+          [6.52, 65.14],
+          [10.47, 61.96]
+        ],
+        "paths": [
+          [
+            [2.57, 70.14],
+            [5.14, 68.12],
+            [8.31, 64.72],
+            [10.83, 61.11],
+            [12.32, 58.66]
+          ],
+          [
+            [29.31, 17.75],
+            [32.48, 21.57],
+            [36.54, 24.02],
+            [39.65, 25.61],
+            [41.69, 28.69]
+          ],
+          [
+            [98.09, 26.04],
+            [94.02, 26.14],
+            [90.61, 25.93],
+            [88.28, 24.97],
+            [86.84, 23.06]
+          ]
+        ]
+      },
+      {
+        "id": "carbon-dioxide",
+        "title": "Carbon dioxide (CO₂)",
+        "color": "#FFB454",
+        "arrow": [
+          [57, 70.46],
+          [56.64, 79.81],
+          [57.83, 89.59]
+        ],
+        "paths": [
+          [
+            [30.56, 67.27],
+            [26.02, 70.78],
+            [21.11, 78.11],
+            [16.75, 86.72],
+            [13.28, 94.16]
+          ],
+          [
+            [54.96, 62.06],
+            [56.46, 71.52],
+            [56.46, 80.13],
+            [57.42, 89.48],
+            [57.95, 96.92]
+          ],
+          [
+            [81.04, 32.2],
+            [84.33, 33.58],
+            [88.16, 37.62],
+            [92.46, 41.87],
+            [96.29, 45.06]
+          ]
+        ]
+      },
+      {
+        "id": "atp",
+        "title": "ATP",
+        "color": "#FFE36E",
+        "arrow": [
+          [66.51, 41.02],
+          [72.49, 47.61],
+          [80.32, 64.19]
+        ],
+        "paths": [
+          [
+            [42.11, 52.39],
+            [40.73, 60.68],
+            [40.49, 68.86],
+            [43, 79.06],
+            [45.51, 89.9],
+            [47.25, 97.24]
+          ],
+          [
+            [61.6, 30.61],
+            [65.25, 24.34],
+            [67.05, 16.47],
+            [66.81, 8.4],
+            [65.85, 0.32]
+          ],
+          [
+            [66.51, 41.02],
+            [72.31, 47.72],
+            [76.61, 55.58],
+            [82.72, 66.1],
+            [85.83, 70.56]
+          ]
+        ],
+        "symbol": "ATP",
+        "particlesPerPath": 1,
+        "offset": 0.22
+      }
+    ],
+    "pulses": [
+      {
+        "center": [41.93, 52.5],
+        "radius": 23,
+        "offset": 0
+      },
+      {
+        "center": [58.31, 43.68],
+        "radius": 24,
+        "offset": 0.36
+      },
+      {
+        "center": [66.21, 39.21],
+        "radius": 22,
+        "offset": 0.68
+      }
+    ],
+    "pulseColor": "#FFE36E",
+    "topics": [
+      {
+        "title": "Why do cells need oxygen?",
+        "description": [
+          "Every living cell requires a continuous supply of usable energy to maintain its normal functions.",
+          "This energy is made available primarily through a molecule known as adenosine triphosphate, or ATP.",
+          "Cells obtain energy from nutrients such as glucose and fatty acids. In most human cells, mitochondria use oxygen to support the efficient production of ATP through aerobic metabolism."
+        ],
+        "group": "outer"
+      },
+      {
+        "title": "The role of mitochondria",
+        "description": [
+          "Mitochondria are specialised structures within cells that produce much of the ATP required for normal cellular activity.",
+          "The inner mitochondrial membrane contains numerous folds known as cristae.",
+          "These folds increase the available membrane surface area for the processes involved in aerobic ATP production."
+        ],
+        "group": "inner"
+      },
+      {
+        "title": "Carbon dioxide production",
+        "description": [
+          "As nutrients are metabolised, carbon dioxide is produced.",
+          "Carbon dioxide diffuses out of the cells and enters the bloodstream, where it is transported back to the lungs for removal through ventilation."
+        ],
+        "group": "matrix"
+      }
+    ],
+    "features": [
+      {
+        "kind": "why",
+        "title": "Understanding the Why",
+        "paragraphs": [
+          "Why is oxygen so important?",
+          "Oxygen allows most human cells to produce ATP efficiently through aerobic metabolism.",
+          "When oxygen availability becomes insufficient to meet cellular metabolic demands, aerobic ATP production may become impaired.",
+          "Cells can continue to generate some ATP through glycolysis, but this produces considerably less ATP per glucose molecule than complete aerobic metabolism.",
+          "If energy production cannot meet cellular demand, normal cellular functions may become compromised.",
+          "We will revisit these principles when exploring tissue hypoxia, respiratory failure and circulatory shock."
+        ]
+      },
+      {
+        "kind": "principle",
+        "title": "Key Principle",
+        "paragraphs": [
+          "The ultimate purpose of oxygen delivery is to support cellular metabolism.",
+          "Ventilation, diffusion, pulmonary perfusion and systemic circulation must work together to deliver oxygen to the tissues and facilitate the removal of carbon dioxide.",
+          "A problem at any point along this pathway may compromise normal cellular function."
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The colours identify the animated elements. Oxygen supports efficient ATP production. Carbon dioxide is released as nutrients are broken down. The paths show these processes schematically, and particle counts do not represent molecular ratios.",
+    "Cells use ATP for active transport, maintaining ion gradients, muscle contraction, and repair and maintenance."
+  ]
+}

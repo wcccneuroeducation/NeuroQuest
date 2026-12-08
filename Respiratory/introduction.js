@@ -47,19 +47,46 @@ function pathway(element) {
     ['carbon', 'Carbon dioxide towards the atmosphere', ['Body tissues', 'Bloodstream', 'Alveoli', 'Airways', 'Atmosphere']]
   ];
   for (const [kind, label, stages] of routes) {
-    const list = element('ol', undefined, 'pathway-steps pathway-' + kind);
-    for (const [index, stage] of stages.entries()) {
-      const item = element('li');
-      if (index) {
-        const arrow = element('span', '→', 'pathway-arrow');
-        arrow.setAttribute('aria-hidden', 'true');
-        item.append(arrow);
-      }
-      item.append(element('span', stage));
-      list.append(item);
-    }
-    panel.append(element('h4', label), list);
+    panel.append(element('h4', label), pathwaySteps(element, kind, stages));
   }
+  return panel;
+}
+
+function pathwaySteps(element, kind, stages) {
+  const list = element('ol', undefined, 'pathway-steps pathway-' + kind);
+  for (const [index, stage] of stages.entries()) {
+    const item = element('li');
+    if (index) {
+      const arrow = element('span', '→', 'pathway-arrow');
+      arrow.setAttribute('aria-hidden', 'true');
+      item.append(arrow);
+    }
+    item.append(element('span', stage));
+    list.append(item);
+  }
+  return list;
+}
+
+function processSummary(element, processes) {
+  const panel = element('section', undefined, 'intro-pathway');
+  const sequence = element('ol', undefined, 'intro-process-summary');
+  sequence.setAttribute('role', 'list');
+  processes.forEach(([title, description], index) => {
+    const item = element('li', undefined, 'process-' + index);
+    const text = element('span');
+    if (description.endsWith('ATP production.')) {
+      const start = description.lastIndexOf('ATP');
+      text.append(document.createTextNode(description.slice(0, start)), element('strong', 'ATP', 'intro-atp'),
+        document.createTextNode(description.slice(start + 3)));
+    } else {
+      text.textContent = description;
+    }
+    item.append(element('strong', title), text);
+    sequence.append(item);
+  });
+  panel.append(element('h3', 'Bringing the four processes together'), sequence,
+    element('h4', 'Carbon dioxide return'),
+    pathwaySteps(element, 'carbon', ['Body tissues', 'Circulation to the lungs', 'Across the membrane into the alveoli', 'Out during expiration']));
   return panel;
 }
 
@@ -95,11 +122,22 @@ export function renderIntroduction(lesson, { element, renderImage, availableMinu
     content.append(sequence, learningFeature(element, {
       kind: 'bedside', title: 'At the Bedside', paragraphs: lesson.clinical
     }));
+    if (lesson.summary) {
+      content.append(processSummary(element, lesson.summary), learningFeature(element, {
+        kind: 'bedside', title: 'At the Bedside', paragraphs: lesson.summaryBedside
+      }));
+    }
   }
 
   if (lesson.closing) {
-    const closing = element('p', lesson.closing, lesson.processes ? 'intro-transition' : 'intro-final');
-    content.append(closing);
+    const paragraphs = [].concat(lesson.closing);
+    const closingClass = lesson.processes ? 'intro-transition' : 'intro-final';
+    if (paragraphs.length === 1) content.append(element('p', paragraphs[0], closingClass));
+    else {
+      const closing = element('div', undefined, closingClass);
+      closing.append(...paragraphs.map(text => element('p', text)));
+      content.append(closing);
+    }
   }
   return content;
 }

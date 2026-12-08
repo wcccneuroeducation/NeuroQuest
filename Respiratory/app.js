@@ -1,7 +1,7 @@
 import { chapters } from './content.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=intro-diffusion';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=intro-cellular';
 import { introduction } from './introduction-content.js';
-import { learningFeature, renderIntroduction } from './introduction.js?v=midnight-hybrid';
+import { learningFeature, renderIntroduction } from './introduction.js?v=intro-cellular';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -83,8 +83,8 @@ function figure(spec) {
     }, { once: true });
     image.src = './assets/images/' + encodeURIComponent(spec.filename);
   }
-  if (spec.viewer) mountAnatomyViewer(spec.viewer, image, placeholder, caption, paragraphs =>
-    learningFeature(element, { kind: 'principle', title: 'Key Principle', paragraphs }, 'h4')
+  if (spec.viewer) mountAnatomyViewer(spec.viewer, image, placeholder, caption, feature =>
+    learningFeature(element, feature, 'h4')
   ).catch(loadStaticImage);
   else loadStaticImage();
   return container;
@@ -249,7 +249,7 @@ function renderChapterContent(lesson, illustrations) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=intro-diffusion');
+  const response = await fetch('./image-manifest.json?v=intro-cellular');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
