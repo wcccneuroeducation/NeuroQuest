@@ -39,6 +39,8 @@ To add playback, supply a duration in milliseconds, a sequence of structure IDs 
 
 The ventilation figure uses `assets/data/intro-ventilation.json` for alternating phases. Each phase has a label box, directional arrow points, particle settings, duration and pause in milliseconds. Its curved paths use the same image-relative percentages. A path's `from` and `to` are fractions of the phase duration, before spacing the following particles. Match neighbouring path endpoints and timing to split or merge airflow at a junction.
 
+The diffusion figure uses `assets/data/intro-diffusion.json` for simultaneous gas exchange. Each gas specifies its colour, directional arrow and several particle paths. List each path's points from origin to destination using the viewer's image-relative percentages.
+
 ## Clinical review notes
 
 Review the simplified respiration pathway, the pulse oximetry and ventilation discussion in the At the Bedside box, and the four new illustration specifications before publication.

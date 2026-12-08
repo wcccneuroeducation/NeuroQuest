@@ -195,9 +195,10 @@
     "title": "Diffusion",
     "description": "Magnify the alveolar and capillary walls. Leave space for viewer overlays showing the opposite movements of oxygen and carbon dioxide. Use a pure black background, illuminated anatomy with electric-blue surroundings, contrasting structures and subtle 3D depth. Leave labels, arrows and text to browser overlays.",
     "filename": "intro-diffusion.webp",
+    "viewer": "./assets/data/intro-diffusion.json",
     "aspectRatio": "16:9",
-    "caption": "Oxygen and carbon dioxide cross the alveolar-capillary membrane down their own gradients.",
-    "alt": "An alveolus sits against a capillary with red blood cells visible across the thin exchange membrane."
+    "caption": "Simplified, magnified representation of gas diffusion across the alveolar-capillary interface. Anatomical dimensions, particle numbers and movement speeds are illustrative and are not to scale.",
+    "alt": "A magnified cross-section of an alveolar air space with blue and purple walls beside a curved pulmonary capillary containing red blood cells."
   },
   {
     "id": "intro-perfusion",

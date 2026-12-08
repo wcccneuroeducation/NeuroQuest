@@ -14,13 +14,19 @@ function control(text) {
   return button;
 }
 
-export async function mountAnatomyViewer(configPath, image, placeholder, caption) {
+export async function mountAnatomyViewer(configPath, image, placeholder, caption, renderPrinciple) {
   const configUrl = new URL(configPath, document.baseURI);
   const response = await fetch(configUrl);
   if (!response.ok) throw new Error('Anatomy configuration unavailable');
   const config = await response.json();
   image.alt = config.alt;
-  if (config.phases && caption.isConnected) caption.parentElement.after(phaseNotes(config));
+  if (caption.isConnected && (config.phases || config.diffusion)) {
+    const topics = config.diffusion?.gases ?? config.phases;
+    const notes = phaseNotes(topics, config);
+    const principle = config.diffusion?.principle;
+    if (principle && renderPrinciple) notes.children[0].after(renderPrinciple(principle));
+    caption.parentElement.after(notes);
+  }
 
   image.addEventListener('load', () => {
     if (!image.isConnected) return;
@@ -65,6 +71,10 @@ function createViewer(config, image) {
   }
   if (config.phases) {
     mountPhaseControls({ config, point, viewer, stage, svg, prefix });
+    return viewer;
+  }
+  if (config.diffusion) {
+    mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefix });
     return viewer;
   }
 
@@ -273,13 +283,13 @@ function annotationLabel(annotation, colors, point, prefix) {
   return { label, rect, name, sheen, x, y, w, h };
 }
 
-function phaseNotes(config) {
+function phaseNotes(topics, config) {
   const notes = document.createElement('div');
   notes.className = 'anatomy-phase-notes';
   const cards = document.createElement('dl');
-  for (const phase of config.phases) {
+  for (const phase of topics) {
     const card = document.createElement('div');
-    card.style.setProperty('--phase-accent', config.groups[phase.group].border);
+    card.style.setProperty('--phase-accent', phase.color ?? config.groups[phase.group].border);
     const title = document.createElement('dt');
     title.textContent = phase.title;
     const explanation = document.createElement('dd');
@@ -302,6 +312,135 @@ function curvedPath(points) {
     return `Q${x},${y} ${(x + nextX) / 2},${(y + nextY) / 2}`;
   });
   return [`M${points[0]}`, ...bends, `L${points.at(-1)}`].join(' ');
+}
+
+function mountDiffusion({ config, point, viewer, stage, svg, defs, labels, prefix }) {
+  const model = config.diffusion;
+  const legend = document.createElement('ul');
+  legend.className = 'anatomy-gas-legend';
+  legend.setAttribute('aria-label', 'Gas colours');
+  const labelKey = document.createElement('ul');
+  labelKey.className = 'anatomy-label-key';
+  labelKey.setAttribute('aria-label', 'Anatomical labels');
+  for (const structure of config.structures) {
+    const colors = config.groups[structure.group];
+    const { label, rect, sheen, name, x, y, w, h } = annotationLabel(structure, colors, point, prefix);
+    const [cx, cy] = point(structure.target);
+    const [exitX] = structure.via?.length ? point(structure.via[0]) : [cx];
+    const from = [exitX > x + w / 2 ? x + w : x, y + h / 2];
+    const arrow = svgElement('polyline', {
+      points: [from, ...(structure.via ?? []).map(point), [cx, cy]].join(' '),
+      class: 'anatomy-arrow', stroke: colors.arrow, 'marker-end': `url(#${prefix}-arrow-${structure.group})`
+    });
+    label.append(arrow, rect, sheen, name);
+    labels.append(label);
+    const item = document.createElement('li');
+    item.textContent = structure.label;
+    item.style.setProperty('--key-colour', colors.border);
+    labelKey.append(item);
+  }
+  labels.classList.add('anatomy-static-labels');
+
+  const arrows = svgElement('g', { class: 'anatomy-diffusion-arrows' });
+  const particlesLayer = svgElement('g', { visibility: 'hidden' });
+  svg.append(arrows, particlesLayer, labels);
+  const paths = model.gases.flatMap(gas => {
+    const item = document.createElement('li');
+    item.textContent = gas.title;
+    item.style.setProperty('--key-colour', gas.color);
+    legend.append(item);
+    const markerId = prefix + '-gas-' + gas.id;
+    const marker = svgElement('marker', {
+      id: markerId, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto'
+    });
+    marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: gas.color }));
+    defs.append(marker);
+    arrows.append(svgElement('path', {
+      d: curvedPath(gas.arrow.map(point)), stroke: gas.color, 'marker-end': `url(#${markerId})`
+    }));
+    return gas.paths.map((points, index) => {
+      const path = svgElement('path', { d: curvedPath(points.map(point)), fill: 'none' });
+      const particles = Array.from({ length: model.particlesPerPath }, () => {
+        const particle = svgElement('circle', { r: model.radius, fill: gas.color, class: 'anatomy-phase-particle', opacity: 0 });
+        particle.style.setProperty('--particle-glow', gas.color);
+        return particle;
+      });
+      particlesLayer.append(path, ...particles);
+      return { path, particles, offset: index / (gas.paths.length * model.particlesPerPath) };
+    });
+  });
+
+  const controls = document.createElement('div');
+  controls.className = 'anatomy-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Diffusion playback');
+  const play = control('Play');
+  const pause = control('Pause');
+  const restart = control('Restart');
+  const notice = document.createElement('p');
+  notice.className = 'anatomy-reduced-motion';
+  notice.textContent = 'Animation is disabled while reduced motion is enabled.';
+  function visibilityControl(name, layer, key) {
+    let visible = true;
+    const button = control('Hide ' + name);
+    button.addEventListener('click', () => {
+      visible = !visible;
+      layer.classList.toggle('is-hidden', !visible);
+      if (key) key.hidden = !visible;
+      button.textContent = (visible ? 'Hide ' : 'Show ') + name;
+    });
+    return button;
+  }
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let elapsed = 0;
+  let previous;
+  let frame;
+  function pausePlayback() {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = previous = undefined;
+    play.disabled = false;
+    pause.disabled = true;
+  }
+  function tick(now) {
+    if (!viewer.isConnected || motion.matches) {
+      pausePlayback();
+      particlesLayer.setAttribute('visibility', 'hidden');
+      return;
+    }
+    elapsed = (elapsed + now - (previous ?? now)) % model.duration;
+    previous = now;
+    for (const { path, particles, offset, length } of paths) {
+      particles.forEach((particle, index) => {
+        const fraction = (elapsed / model.duration + offset + index / particles.length) % 1;
+        const position = path.getPointAtLength(length * fraction);
+        particle.setAttribute('cx', position.x);
+        particle.setAttribute('cy', position.y);
+        particle.setAttribute('opacity', Math.min(1, fraction / .12, (1 - fraction) / .16));
+      });
+    }
+    particlesLayer.setAttribute('visibility', 'visible');
+    frame = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (frame !== undefined || motion.matches) return;
+    for (const entry of paths) entry.length ??= entry.path.getTotalLength();
+    play.disabled = true;
+    pause.disabled = false;
+    frame = requestAnimationFrame(tick);
+  }
+  play.addEventListener('click', start);
+  pause.addEventListener('click', pausePlayback);
+  restart.addEventListener('click', () => {
+    pausePlayback();
+    elapsed = 0;
+    start();
+  });
+  for (const button of [play, pause, restart]) button.classList.add('anatomy-motion-control');
+  pausePlayback();
+  controls.append(play, pause, restart, visibilityControl('anatomical labels', labels, labelKey),
+    visibilityControl('directional arrows', arrows));
+  viewer.append(stage, legend, labelKey, controls, notice);
 }
 
 function mountPhaseControls({ config, point, viewer, stage, svg, prefix }) {

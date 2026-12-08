@@ -1,0 +1,170 @@
+{
+  "id": "intro-diffusion",
+  "title": "Diffusion across the alveolar-capillary interface",
+  "src": "../images/intro-diffusion.webp",
+  "aspectRatio": "16:9",
+  "caption": "Simplified, magnified representation of gas diffusion across the alveolar-capillary interface. Anatomical dimensions, particle numbers and movement speeds are illustrative and are not to scale.",
+  "alt": "A magnified cross-section of an alveolar air space with blue and purple walls beside a curved pulmonary capillary containing red blood cells.",
+  "groups": {
+    "air": {
+      "border": "#36BFFF",
+      "arrow": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35"
+    },
+    "membrane": {
+      "border": "#B66AFF",
+      "arrow": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38"
+    },
+    "capillary": {
+      "border": "#FF5268",
+      "arrow": "#FF5268",
+      "from": "#641B2B",
+      "to": "#300C1A"
+    }
+  },
+  "structures": [
+    {
+      "id": "alveolar-air-space",
+      "label": "Alveolar air space",
+      "group": "air",
+      "box": [2, 15, 21, 7],
+      "target": [43, 44],
+      "via": [
+        [28, 29]
+      ],
+      "fontSize": 17
+    },
+    {
+      "id": "alveolar-capillary-membrane",
+      "label": "Alveolar-capillary membrane",
+      "group": "membrane",
+      "box": [64, 3, 30, 7],
+      "target": [66.9, 56.3],
+      "via": [
+        [62.5, 15],
+        [68.8, 37]
+      ],
+      "fontSize": 17
+    },
+    {
+      "id": "pulmonary-capillary",
+      "label": "Pulmonary capillary",
+      "group": "capillary",
+      "box": [76, 86, 22, 7],
+      "target": [76.6, 64.3],
+      "via": [
+        [74, 80]
+      ],
+      "fontSize": 17
+    }
+  ],
+  "diffusion": {
+    "duration": 5600,
+    "particlesPerPath": 2,
+    "radius": 4,
+    "gases": [
+      {
+        "id": "oxygen",
+        "title": "Oxygen (O₂)",
+        "color": "#39EF91",
+        "description": "Oxygen diffuses from the alveolar air space into the pulmonary capillary blood because its partial pressure is normally higher within the alveoli than in the incoming pulmonary capillary blood.",
+        "arrow": [
+          [53, 64],
+          [57, 73],
+          [61, 79]
+        ],
+        "paths": [
+          [
+            [39, 62],
+            [41, 69],
+            [42, 75],
+            [43, 81],
+            [44, 87],
+            [44, 92]
+          ],
+          [
+            [47, 57],
+            [50, 65],
+            [52, 71],
+            [54, 77],
+            [56, 83],
+            [57, 86]
+          ],
+          [
+            [54, 52],
+            [58, 57],
+            [60, 63],
+            [64, 67],
+            [67, 71],
+            [69.5, 72]
+          ],
+          [
+            [57, 43],
+            [62, 46],
+            [65, 50],
+            [69, 53],
+            [72, 56],
+            [75, 58]
+          ]
+        ]
+      },
+      {
+        "id": "carbon-dioxide",
+        "title": "Carbon dioxide (CO₂)",
+        "color": "#FFB454",
+        "description": "Carbon dioxide diffuses from the pulmonary capillary blood into the alveolar air space because its partial pressure is normally higher within the incoming blood than in the alveoli.",
+        "arrow": [
+          [69, 67],
+          [65, 60],
+          [61, 54]
+        ],
+        "paths": [
+          [
+            [36, 87],
+            [37, 82],
+            [37, 78],
+            [36, 72],
+            [34, 67],
+            [35, 61]
+          ],
+          [
+            [51, 92],
+            [50, 86],
+            [49, 80],
+            [48, 75],
+            [47, 69],
+            [45, 64]
+          ],
+          [
+            [62, 82],
+            [60, 76],
+            [58, 71],
+            [56, 66],
+            [54, 62],
+            [52, 57]
+          ],
+          [
+            [78, 54],
+            [75, 51],
+            [72, 48],
+            [68, 45],
+            [64, 42],
+            [60, 41]
+          ]
+        ]
+      }
+    ],
+    "principle": [
+      "Each gas diffuses independently down its own partial pressure gradient.",
+      "Oxygen and carbon dioxide can therefore move in opposite directions across the same membrane at the same time."
+    ]
+  },
+  "notes": [
+    "The colours identify the gases. The moving particles show their net movement down partial pressure gradients in a simplified model.",
+    "Effective gas exchange depends on more than simply getting air into the lungs. Oxygen and carbon dioxide must also be able to cross the alveolar-capillary membrane.",
+    "We will explore the factors influencing diffusion, including surface area, membrane thickness and partial pressure gradients, in greater detail in the Gas Exchange chapter."
+  ]
+}
