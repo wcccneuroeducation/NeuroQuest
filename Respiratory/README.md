@@ -33,7 +33,7 @@ Set the illustration's `viewer` field in `image-manifest.json` to its JSON confi
 
 Coordinates are percentages measured from the top-left of the original image. Each structure uses a `box` of `[left, top, width, height]`, a `target` of `[x, y]` and optional `via` points for arrow bends. An optional `highlight` polygon uses the same coordinate system. Enable a future structure by adding its box and target and removing `enabled: false`. Each mode chooses labels, hotspots or no annotations and can also enable highlighting and playback.
 
-To add playback, supply a duration in milliseconds, a sequence of structure IDs with start times as fractions of that duration, and an optional path of percentage-based points with particle settings. The viewer provides a step control for the sequence and hides automatic playback when reduced motion is enabled.
+To add playback, supply a duration in milliseconds, a sequence of structure IDs with start times as fractions of that duration, and an optional path of percentage-based points with particle settings. For a split, set `splitAt` to a fraction between 0 and 1 and add `branches`. Each branch starts at the final point of `path`. The viewer provides a step control for the sequence and hides automatic playback when reduced motion is enabled.
 
 ## Clinical review notes
 

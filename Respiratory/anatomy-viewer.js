@@ -146,17 +146,21 @@ function createViewer(config, image) {
   const animation = config.animation;
   const sequence = animation?.sequence.filter(item => entries.has(item.structure)) ?? [];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let route;
-  let particles = [];
-  if (animation?.path?.length > 1) {
-    route = svgElement('polyline', { points: animation.path.map(point).map(pair => pair.join(',')).join(' '), fill: 'none', stroke: 'none' });
+  const split = animation?.branches?.length ? animation.splitAt : 1;
+  const paths = [
+    { points: animation?.path, from: 0, to: split },
+    ...(animation?.branches ?? []).map(points => ({ points, from: split, to: 1 }))
+  ];
+  const settings = animation?.particles;
+  const routes = paths.filter(path => path.points?.length > 1).map(({ points, from, to }) => {
+    const route = svgElement('polyline', { points: points.map(point).map(pair => pair.join(',')).join(' '), fill: 'none', stroke: 'none' });
     svg.append(route);
-    const settings = animation.particles;
-    particles = Array.from({ length: settings?.count ?? 0 }, () =>
+    const particles = Array.from({ length: settings?.count ?? 0 }, () =>
       svgElement('circle', { r: settings.radius, fill: settings.color, class: 'anatomy-particle', visibility: 'hidden' })
     );
     svg.append(...particles);
-  }
+    return { route, particles, from, to };
+  });
 
   let frame;
   let nextStep = 0;
@@ -164,7 +168,9 @@ function createViewer(config, image) {
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
     play.textContent = 'Play ' + (animation?.label.toLowerCase() ?? 'sequence');
-    for (const particle of particles) particle.setAttribute('visibility', 'hidden');
+    for (const { particles } of routes) {
+      for (const particle of particles) particle.setAttribute('visibility', 'hidden');
+    }
   }
 
   play.addEventListener('click', () => {
@@ -175,7 +181,7 @@ function createViewer(config, image) {
     }
     let start;
     let stageIndex = -1;
-    const length = route?.getTotalLength();
+    const lengths = routes.map(({ route }) => route.getTotalLength());
     play.textContent = 'Stop';
     function tick(now) {
       if (!viewer.isConnected || motion.matches) {
@@ -190,12 +196,16 @@ function createViewer(config, image) {
         select(sequence[index].structure, false);
         nextStep = (index + 1) % sequence.length;
       }
-      particles.forEach((particle, i) => {
-        const fraction = progress - i * 0.045;
-        const position = route.getPointAtLength(Math.max(0, fraction) * length);
-        particle.setAttribute('cx', position.x);
-        particle.setAttribute('cy', position.y);
-        particle.setAttribute('visibility', fraction >= 0 ? 'visible' : 'hidden');
+      routes.forEach(({ route, particles, from, to }, routeIndex) => {
+        particles.forEach((particle, i) => {
+          const fraction = (progress - i * 0.045 - from) / (to - from);
+          const visible = fraction >= 0 && fraction <= 1;
+          particle.setAttribute('visibility', visible ? 'visible' : 'hidden');
+          if (!visible) return;
+          const position = route.getPointAtLength(fraction * lengths[routeIndex]);
+          particle.setAttribute('cx', position.x);
+          particle.setAttribute('cy', position.y);
+        });
       });
       if (progress < 1) frame = requestAnimationFrame(tick);
       else {
