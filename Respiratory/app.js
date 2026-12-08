@@ -3,7 +3,7 @@ import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
-import { renderPhysicsViewer } from './physics-viewer.js';
+import { renderPhysicsViewer } from './physics-viewer.js?v=laminar-annotations';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -387,7 +387,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=laminar-flow');
+  const response = await fetch('./image-manifest.json?v=laminar-annotations');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

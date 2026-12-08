@@ -35,12 +35,13 @@
     {
       "text": "Direction of airflow",
       "at": [
-        9,
-        15
+        10,
+        10
       ],
+      "from": [11, 16],
       "target": [
-        36,
-        27
+        32,
+        16
       ],
       "group": "walls"
     },
@@ -50,6 +51,7 @@
         69,
         15
       ],
+      "from": [77, 16.5],
       "target": [
         77,
         27
@@ -59,37 +61,44 @@
     {
       "text": "Maximum velocity",
       "at": [
-        9,
-        85
-      ],
-      "target": [
         35,
-        52
+        87
       ],
+      "from": [41, 83.3],
+      "target": [38, 52],
+      "anchor": "centreline",
       "group": "walls"
     },
     {
       "text": "Reduced velocity near wall",
       "at": [
-        9,
-        94
+        5,
+        87
       ],
-      "target": [
-        14,
-        72
-      ],
+      "from": [16, 83.3],
+      "target": [13, 72],
+      "anchor": "near-wall",
+      "group": "walls"
+    },
+    {
+      "text": "Zero velocity at the wall",
+      "at": [39, 10],
+      "from": [48, 11.5],
+      "target": [48, 27],
+      "anchor": "upper-wall",
+      "optional": true,
+      "explanation": "Under the no-slip condition, gas velocity at the stationary tube wall is zero.",
       "group": "walls"
     },
     {
       "text": "Parabolic velocity profile",
       "at": [
-        61,
-        85
+        62,
+        87
       ],
-      "target": [
-        64,
-        54
-      ],
+      "from": [78, 83.3],
+      "target": [64, 65],
+      "anchor": "profile-curve",
       "group": "profile"
     }
   ],

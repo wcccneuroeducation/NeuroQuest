@@ -87,14 +87,18 @@ export function renderPhysicsViewer(config, element) {
     stroke: colours.profile, 'stroke-width': 1, 'stroke-dasharray': '4 6' }));
   profile.append(curve);
 
-  const labelNodes = config.labels.map(({ text, at, target, group }) => {
+  const optionalLabel = config.labels.find(label => label.optional);
+  const labelNodes = config.labels.map(({ text, at, from, target, group, anchor, optional }) => {
     const label = svgElement('g');
     const labelX = x(at[0]);
     const labelY = y(at[1]);
     const boxWidth = text.length * 9 + 24;
     const color = colours[group];
+    const targetY = anchor === 'centreline' ? centre
+      : anchor === 'near-wall' ? bottom - 2 * radius / (particles.lanes - 1)
+      : anchor === 'upper-wall' ? top : y(target[1]);
     const line = svgElement('line', {
-      x1: labelX + 12, y1: labelY, x2: x(target[0]), y2: y(target[1]),
+      x1: from ? x(from[0]) : labelX + 12, y1: from ? y(from[1]) : labelY, x2: x(target[0]), y2: targetY,
       stroke: color, 'stroke-width': 1.5, 'marker-end': `url(#${id}-${group === 'profile' ? 'head' : 'label-head'})`
     });
     const box = svgElement('rect', { x: labelX, y: labelY - 20, width: boxWidth, height: 28, rx: 6, fill: colours.inside, stroke: color });
@@ -102,7 +106,7 @@ export function renderPhysicsViewer(config, element) {
     name.textContent = text;
     label.append(line, box, name);
     annotations.append(label);
-    return { node: label, line, group };
+    return { node: label, line, group, anchor, targetY, optional };
   });
 
   const toolbar = element('div', undefined, 'anatomy-controls');
@@ -127,6 +131,8 @@ export function renderPhysicsViewer(config, element) {
   let showTrails = controls.trails;
   let showProfile = controls.profile;
   let showLabels = controls.labels;
+  let showWallVelocity = false;
+  const wallNote = optionalLabel && element('p', optionalLabel.explanation, 'practice-meta');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const play = control('Play', start);
   const pause = control('Pause', stop);
@@ -150,6 +156,9 @@ export function renderPhysicsViewer(config, element) {
   const profileButton = toggle('velocity profile', showProfile, active => { showProfile = active; });
   const labels = toggle('labels', showLabels, active => { showLabels = active; });
   toolbar.append(play, pause, restart, trails, profileButton, labels);
+  if (optionalLabel) {
+    toolbar.append(toggle('zero velocity at the wall', false, active => { showWallVelocity = active; }));
+  }
   for (const button of [play, pause, restart]) button.classList.add('anatomy-motion-control');
   slider.addEventListener('input', () => {
     value.textContent = slider.value + '%';
@@ -174,11 +183,14 @@ export function renderPhysicsViewer(config, element) {
     profile.classList.toggle('physics-hidden', !showProfile || relative === 0);
     trailGroup.classList.toggle('physics-hidden', !showTrails || relative === 0);
     annotations.classList.toggle('physics-hidden', !showLabels);
-    for (const { node, line, group } of labelNodes) {
-      if (group !== 'profile') continue;
-      line.setAttribute('x2', reference + amplitude);
-      node.classList.toggle('physics-hidden', !showProfile || relative === 0);
+    for (const { node, line, group, anchor, targetY, optional } of labelNodes) {
+      if (anchor === 'profile-curve') {
+        line.setAttribute('x2', reference + amplitude * laminarVelocity((targetY - centre) / radius));
+      }
+      node.classList.toggle('physics-hidden', (group === 'profile' && (!showProfile || relative === 0)) ||
+        (optional && !showWallVelocity));
     }
+    if (wallNote) wallNote.hidden = !showLabels || !showWallVelocity;
   }
 
   function stop() {
@@ -209,6 +221,7 @@ export function renderPhysicsViewer(config, element) {
   draw(0);
   root.append(stage, toolbar, sliderLabel,
     element('p', 'Animation is disabled while reduced motion is enabled.', 'anatomy-reduced-motion'),
+    ...(wallNote ? [wallNote] : []),
     ...config.explanations.map(text => element('p', text, 'practice-meta')));
   return root;
 }

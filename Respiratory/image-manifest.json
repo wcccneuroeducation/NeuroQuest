@@ -34,7 +34,7 @@
     "title": "Laminar airflow",
     "description": "Show smooth layers in an ideal tube with a parabolic velocity profile.",
     "filename": "laminar-flow.webp",
-    "physics": "./assets/data/laminar-flow.json",
+    "physics": "./assets/data/laminar-flow.json?v=laminar-annotations",
     "aspectRatio": "16:9",
     "caption": "Interactive representation of ideal, steady, fully developed laminar airflow through a straight circular tube. Particle velocities follow a simplified parabolic velocity distribution. Animation speeds and particle quantities are illustrative and are not to scale.",
     "alt": "Smooth parallel flow lines with longer velocity arrows near the centre of a tube."
