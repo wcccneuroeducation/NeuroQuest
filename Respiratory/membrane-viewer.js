@@ -72,12 +72,6 @@ function makePanel({ entry, prefix, annotation, group, button, configUrl }) {
   const labels = button('Hide anatomical labels');
   const particles = button('Hide gas particles');
   const directions = button('Show directional arrows');
-  const speed = node('input');
-  Object.assign(speed, { type: 'range', min: '50', max: '150', step: '10', value: '100' });
-  const speedOutput = node('output', '100%');
-  const slider = node('label', undefined, 'physics-slider anatomy-motion-control');
-  slider.append(node('span', 'Animation speed'), speed, speedOutput);
-  speed.addEventListener('input', () => { speedOutput.textContent = speed.value + '%'; });
   for (const control of [play, pause, restart]) control.classList.add('anatomy-motion-control');
   actions.append(previousMode, nextMode, play, pause, restart, labels, particles, directions);
   const description = node('p', modes[0][2]);
@@ -169,7 +163,6 @@ function makePanel({ entry, prefix, annotation, group, button, configUrl }) {
     play.disabled = !animated || playing;
     pause.disabled = !playing;
     restart.disabled = !animated;
-    slider.hidden = !animated;
     particles.hidden = directions.hidden = modeIndex !== 3;
     labels.textContent = showLabels ? 'Hide anatomical labels' : 'Show anatomical labels';
     particles.textContent = showGas ? 'Hide gas particles' : 'Show gas particles';
@@ -202,7 +195,7 @@ function makePanel({ entry, prefix, annotation, group, button, configUrl }) {
       cancelFrame();
       return;
     }
-    elapsed += Math.min(.06, (now - (last ?? now)) / 1000) * Number(speed.value) / 100;
+    elapsed += Math.min(.06, (now - (last ?? now)) / 1000);
     last = now;
     renderFrame();
     if (modeIndex === 1 && elapsed >= entry.steps.length * 1.7) {
@@ -277,7 +270,7 @@ function makePanel({ entry, prefix, annotation, group, button, configUrl }) {
     schedule();
   });
   observer.observe(stage);
-  panel.append(choices, description, stage, legend, actions, slider, layerControls, labelControls, scale, detail, reducedNote);
+  panel.append(choices, description, stage, legend, actions, layerControls, labelControls, scale, detail, reducedNote);
   selectMode(0);
   return {
     panel,

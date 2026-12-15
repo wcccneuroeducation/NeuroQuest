@@ -1,6 +1,6 @@
 import { chapters } from './content.js?v=exchange-membrane';
 import { renderChapterResources } from './chapter-resources.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=exchange-membrane';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=membrane-fixed-speed';
 import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js?v=copd-callout';
 import { introduction } from './introduction-content.js?v=exchange-membrane';

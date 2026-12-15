@@ -4,7 +4,7 @@ import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-controls';
 import { mountTracheaViewer } from './trachea-viewer.js?v=fixed-speed';
 import { mountBronchialViewer } from './bronchial-viewer.js?v=anatomy-modes';
 import { mountAlveolarViewer } from './alveolar-viewer.js?v=membrane';
-import { mountMembraneLesson } from './membrane-viewer.js';
+import { mountMembraneLesson } from './membrane-viewer.js?v=fixed-speed';
 import { mountThoracicViewer } from './thoracic-viewer.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
