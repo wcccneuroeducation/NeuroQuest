@@ -64,7 +64,7 @@
     "title": "Pharynx and larynx",
     "description": "Compare breathing and swallowing with the vocal folds, epiglottis, trachea and oesophagus labelled.",
     "filename": "pharynx-larynx.webp",
-    "viewer": "./assets/data/pharynx-larynx.json",
+    "viewer": "./assets/data/pharynx-larynx.json?v=matched-frames",
     "aspectRatio": "4:3",
     "caption": "The larynx changes configuration during swallowing.",
     "alt": "Side views of an open airway during breathing and a protected airway during swallowing."

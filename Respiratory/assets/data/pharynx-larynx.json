@@ -1,6 +1,6 @@
 {
   "id": "pharynx-larynx",
-  "src": "../images/pharynx-larynx.webp",
+  "src": "../images/pharynx-larynx.webp?v=matched-frames",
   "alt": "Sagittal head and neck cutaway with the larynx and trachea in front of the oesophagus.",
   "title": "Pharynx and larynx during breathing and swallowing",
   "caption": "Simplified sagittal views and a superior view of the vocal folds. The swallowing sequence is slowed for teaching and uses two static anatomical images.",
@@ -118,7 +118,7 @@
   ],
   "larynx": {
     "swallowImage": {
-      "src": "../images/pharynx-larynx-swallow.webp",
+      "src": "../images/pharynx-larynx-swallow.webp?v=matched-frames",
       "width": 1088,
       "height": 1446,
       "alt": "Swallowing cutaway with the inverted epiglottis above the protected laryngeal inlet."
@@ -194,12 +194,12 @@
     "bolus": {
       "colour": "#FFB454",
       "prepare": [
-        [29.26, 29.47],
-        [35.33, 28.42],
-        [41.21, 28.21],
-        [46.38, 29.4],
-        [50.36, 31.02],
-        [52.72, 32.63]
+        [29.23, 29.05],
+        [35.85, 27.73],
+        [42.56, 27.8],
+        [48.44, 29.18],
+        [51.29, 30.64],
+        [52.76, 32.64]
       ],
       "pass": [
         [52.76, 32.64],
