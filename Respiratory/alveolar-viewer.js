@@ -26,7 +26,12 @@ function annotation(entry, point, height, arrow) {
   const start = entry.side === 'left' ? 251 : 749;
   const boxHeight = entry.lines.length * 26 + 10;
   const label = svg('g', { class: 'alveolar-callout' });
-  const leaders = { x1: start, y1: y, x2: tx, y2: ty };
+  const leaders = {
+    x1: entry.leaderFrom === 'bottom' ? x : start,
+    y1: entry.leaderFrom === 'bottom' ? y + boxHeight / 2 : y,
+    x2: tx,
+    y2: ty
+  };
   const text = svg('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
   entry.lines.forEach((line, i) => {
     const span = svg('tspan', { x, y: y + (i - (entry.lines.length - 1) / 2) * 26 });

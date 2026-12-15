@@ -228,7 +228,8 @@
               "pneumocyte"
             ],
             "side": "left",
-            "row": 59,
+            "row": 46,
+            "leaderFrom": "bottom",
             "target": [16.619, 59.626],
             "description": "Extremely thin, flattened epithelial cells line approximately 95% of the alveolar surface, providing a short diffusion distance between gas and capillary blood.",
             "kind": "cells"

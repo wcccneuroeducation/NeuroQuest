@@ -94,7 +94,7 @@
     "title": "Alveolar sac",
     "description": "Trace an alveolar duct into the shared space of a sac and label individual alveoli.",
     "filename": "respiratory-unit.webp",
-    "viewer": "./assets/data/alveolar-sac.json",
+    "viewer": "./assets/data/alveolar-sac.json?v=type1-label",
     "aspectRatio": "1672:941",
     "caption": "Alveoli open into shared spaces at the ends of ducts.",
     "alt": "Distal airways leading into multiple alveolar sacs."
