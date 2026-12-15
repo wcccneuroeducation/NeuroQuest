@@ -1,0 +1,84 @@
+{
+  "id": "pleural-anatomy",
+  "title": "Pleura and pleural cavity",
+  "alt": "Cross-section showing lung on the left and the ribs and intercostal muscles on the right, separated by an exaggerated pleural space.",
+  "src": "../images/pleural-anatomy.webp",
+  "caption": "The pleural space has been exaggerated in this illustration to make the individual layers easier to identify. In normal physiology, the pleural surfaces lie closely together, separated by a thin film of fluid.",
+  "thoracic": {
+    "views": [
+      {
+        "title": "Pleura and pleural cavity",
+        "src": "../images/pleural-anatomy.webp",
+        "size": [1448, 1086],
+        "alt": "Cross-section showing lung on the left and the ribs and intercostal muscles on the right, separated by an exaggerated pleural space.",
+        "note": "The pleural fluid is a thin film. The artwork shows the space between the membranes, without a separately identifiable fluid layer.",
+        "labels": [
+          {
+            "id": "tissue",
+            "name": "Lung tissue",
+            "side": "left",
+            "row": 17,
+            "target": [33.149, 21.363],
+            "description": "Gas exchange takes place in the alveoli within lung tissue."
+          },
+          {
+            "id": "visceral",
+            "name": "Visceral pleura",
+            "side": "left",
+            "row": 55,
+            "target": [60.843, 67.587],
+            "description": "This thin membrane covers the lung and extends into its fissures."
+          },
+          {
+            "id": "cavity",
+            "name": "Pleural cavity",
+            "side": "left",
+            "row": 76,
+            "target": [63.191, 72.56],
+            "description": "This is the potential space between the pleural layers. Normally it contains only a small amount of lubricating fluid."
+          },
+          {
+            "id": "diaphragm",
+            "name": "Diaphragm",
+            "side": "left",
+            "row": 91,
+            "target": [39.71, 86.188],
+            "description": "The diaphragm forms the muscular floor of the thorax. Parietal pleura covers its upper surface."
+          },
+          {
+            "id": "chest-wall",
+            "name": "Chest wall",
+            "side": "right",
+            "row": 12,
+            "target": [78.729, 25.506],
+            "description": "The chest wall includes ribs, intercostal muscles and surrounding tissues."
+          },
+          {
+            "id": "ribs",
+            "name": "Ribs",
+            "side": "right",
+            "row": 37,
+            "target": [76.036, 39.503],
+            "description": "The cut ends of ribs form part of the bony chest wall."
+          },
+          {
+            "id": "intercostal",
+            "name": "Intercostal muscles",
+            "side": "right",
+            "row": 61,
+            "target": [74.931, 58.932],
+            "description": "These muscles lie between the ribs and help move the chest wall."
+          },
+          {
+            "id": "parietal",
+            "name": "Parietal pleura",
+            "side": "right",
+            "row": 81,
+            "target": [67.472, 74.033],
+            "description": "This thin membrane lines the inside of the chest wall, the diaphragm and the mediastinal surfaces."
+          }
+        ]
+      }
+    ]
+  }
+}

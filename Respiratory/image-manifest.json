@@ -100,6 +100,26 @@
     "alt": "Distal airways leading into multiple alveolar sacs."
   },
   {
+    "id": "lungs-anterior",
+    "title": "Explore the lungs",
+    "description": "Compare anterior and posterior lung anatomy and explore how the lungs sit within the thorax.",
+    "filename": "lungs-anterior.webp",
+    "aspectRatio": "1536:1024",
+    "viewer": "./assets/data/lungs-thoracic.json",
+    "caption": "The lobes appear differently from the front and back.",
+    "alt": "Front view of both lungs with coloured lobes and visible fissures."
+  },
+  {
+    "id": "pleural-anatomy",
+    "title": "Pleura and pleural cavity",
+    "description": "Explore the relationship between the pleural membranes, lungs, ribs and diaphragm.",
+    "filename": "pleural-anatomy.webp",
+    "aspectRatio": "1448:1086",
+    "viewer": "./assets/data/pleural-anatomy.json",
+    "caption": "The pleural space is exaggerated in this illustration.",
+    "alt": "Cross-section of lung, pleural membranes, chest wall and diaphragm."
+  },
+  {
     "id": "exchange-membrane",
     "title": "Alveolar-capillary membrane",
     "description": "Label type I and II cells, a macrophage, interstitial layer, capillary endothelium and a red cell.",

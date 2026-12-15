@@ -3,11 +3,13 @@ import { airflowContent } from './airflow-content.js';
 import { pharynxContent } from './pharynx-content.js';
 import { tracheaContent } from './trachea-content.js';
 import { alveolarContent } from './alveolar-content.js';
+import { thoracicLesson } from './thoracic-lesson.js';
 
 export const chapters = [
   {
     title: 'The Journey of a Breath',
-    memoryAid: 'Trace the respiratory tract and match each region to its main function.',
+    memoryAidTitle: 'Downloadable memory aid – The Journey of a Breath',
+    memoryAid: 'A printable revision guide covering the respiratory tract, airway functions, alveolar anatomy, lung lobes and the key principles introduced throughout Chapter 1.',
     sections: [
       {
         id: 'nose', title: 'Nose and nasal cavity', minutes: 9,
@@ -166,7 +168,8 @@ export const chapters = [
             ['The exchange surface or its blood supply can be compromised.', 'Gas transfer also depends on the available surface, diffusion distance, gradients and pulmonary perfusion.']
           ], answer: 1
         }
-      }
+      },
+      thoracicLesson
     ]
   },
   {

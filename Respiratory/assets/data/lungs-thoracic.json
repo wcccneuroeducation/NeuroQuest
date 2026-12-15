@@ -1,0 +1,524 @@
+{
+  "id": "lungs-anterior",
+  "title": "Explore the lungs",
+  "alt": "Front view of both lungs with coloured lobes and visible fissures.",
+  "src": "../images/lungs-anterior.webp",
+  "caption": "Lung and thorax illustrations viewed from the front and back. Highlights represent visible portions of the lobes.",
+  "thoracic": {
+    "views": [
+      {
+        "title": "Anterior view",
+        "src": "../images/lungs-anterior.webp",
+        "size": [1536, 1024],
+        "alt": "Front view of both lungs with coloured lobes and visible fissures.",
+        "note": "The patient’s right appears on your left. The lingula is part of the left upper lobe.",
+        "orientation": [
+          "Patient right",
+          "Patient left"
+        ],
+        "labels": [
+          {
+            "id": "trachea",
+            "name": "Trachea",
+            "side": "left",
+            "row": 6,
+            "target": [50.13, 13.379],
+            "description": "The trachea carries air towards the two main bronchi."
+          },
+          {
+            "id": "right-upper",
+            "name": "Right upper lobe",
+            "side": "left",
+            "row": 23,
+            "target": [29.557, 24.023],
+            "description": "The right upper lobe occupies most of the upper anterior right chest and a smaller area at the top of the back."
+          },
+          {
+            "id": "horizontal",
+            "name": "Horizontal fissure",
+            "side": "left",
+            "row": 38,
+            "target": [25.065, 44.238],
+            "description": "The horizontal fissure separates the right upper and middle lobes."
+          },
+          {
+            "id": "right-middle",
+            "name": "Right middle lobe",
+            "side": "left",
+            "row": 52,
+            "target": [27.214, 49.609],
+            "description": "This lobe lies between the right horizontal and oblique fissures, predominantly on the anterior and lateral chest."
+          },
+          {
+            "id": "right-oblique",
+            "name": "Right oblique fissure",
+            "side": "left",
+            "row": 69,
+            "target": [25.521, 58.887],
+            "description": "The right oblique fissure separates the lower lobe from the upper and middle lobes."
+          },
+          {
+            "id": "right-lower",
+            "name": "Right lower lobe",
+            "side": "left",
+            "row": 87,
+            "target": [17.969, 76.953],
+            "description": "This lobe lies below the right oblique fissure and occupies much of the posterior right chest."
+          },
+          {
+            "id": "left-upper",
+            "name": "Left upper lobe",
+            "side": "right",
+            "row": 19,
+            "target": [64.128, 23.926],
+            "description": "The left upper lobe occupies much of the anterior left chest. Its lingula projects below the cardiac notch."
+          },
+          {
+            "id": "notch",
+            "name": "Cardiac notch",
+            "side": "right",
+            "row": 39,
+            "target": [58.659, 54.004],
+            "description": "The indentation on the medial edge of the left upper lobe accommodates the heart."
+          },
+          {
+            "id": "lingula",
+            "name": "Lingula",
+            "side": "right",
+            "row": 72,
+            "target": [59.31, 73.438],
+            "description": "The tongue-like projection below the cardiac notch belongs to the left upper lobe."
+          },
+          {
+            "id": "left-oblique",
+            "name": "Left oblique fissure",
+            "side": "right",
+            "row": 56,
+            "target": [70.964, 64.746],
+            "description": "The left oblique fissure separates the upper and lower lobes."
+          },
+          {
+            "id": "left-lower",
+            "name": "Left lower lobe",
+            "side": "right",
+            "row": 88,
+            "target": [79.036, 76.855],
+            "description": "This lobe lies below the left oblique fissure and occupies much of the posterior left chest."
+          }
+        ],
+        "regions": {
+          "right-upper": [
+            [20.117, 37.402],
+            [21.875, 30.566],
+            [25.846, 22.363],
+            [31.315, 14.551],
+            [36.003, 9.863],
+            [39.974, 6.934],
+            [42.578, 8.496],
+            [44.141, 12.695],
+            [44.596, 19.043],
+            [44.01, 24.023],
+            [45.247, 28.516],
+            [46.549, 34.766],
+            [46.68, 39.258],
+            [45.964, 42.09],
+            [43.88, 43.555],
+            [39.714, 43.848],
+            [33.268, 43.945],
+            [26.888, 43.457],
+            [23.047, 43.652],
+            [21.159, 41.992],
+            [20.182, 39.844]
+          ],
+          "right-middle": [
+            [20.182, 44.043],
+            [23.047, 45.215],
+            [28.906, 45.02],
+            [35.938, 45.703],
+            [43.555, 45.605],
+            [44.466, 47.363],
+            [44.727, 54.395],
+            [44.206, 62.305],
+            [43.555, 68.164],
+            [41.732, 71.973],
+            [39.453, 73.73],
+            [37.891, 72.559],
+            [35.417, 68.945],
+            [32.227, 64.941],
+            [28.841, 61.914],
+            [24.805, 58.789],
+            [22.526, 55.371],
+            [20.898, 51.367],
+            [19.987, 47.168]
+          ],
+          "right-lower": [
+            [19.141, 46.094],
+            [20.378, 51.855],
+            [22.396, 56.055],
+            [25.391, 60.059],
+            [29.232, 63.184],
+            [33.203, 67.48],
+            [35.872, 71.191],
+            [37.37, 74.414],
+            [34.31, 76.855],
+            [30.208, 79.297],
+            [25.195, 83.105],
+            [21.419, 87.891],
+            [19.336, 92.09],
+            [17.904, 95.508],
+            [16.211, 90.43],
+            [15.43, 83.008],
+            [15.104, 75.391],
+            [15.365, 68.945],
+            [16.081, 62.598],
+            [17.188, 55.664]
+          ],
+          "left-upper": [
+            [56.185, 19.434],
+            [56.25, 13.867],
+            [57.747, 9.375],
+            [59.896, 7.031],
+            [62.24, 6.641],
+            [65.43, 8.789],
+            [70.182, 14.453],
+            [74.544, 22.07],
+            [78.06, 31.934],
+            [79.557, 39.16],
+            [79.427, 44.434],
+            [77.865, 50.586],
+            [75.521, 56.543],
+            [72.786, 60.254],
+            [68.75, 64.063],
+            [65.495, 68.457],
+            [61.914, 74.316],
+            [60.091, 76.563],
+            [58.203, 75.684],
+            [57.031, 73.34],
+            [57.161, 69.824],
+            [59.245, 64.258],
+            [60.286, 59.766],
+            [60.091, 55.176],
+            [58.724, 51.563],
+            [55.664, 48.145],
+            [53.646, 45.02],
+            [53.255, 41.016],
+            [53.841, 35.156],
+            [54.753, 29.199],
+            [56.12, 24.121]
+          ],
+          "left-lower": [
+            [79.753, 47.266],
+            [81.12, 53.906],
+            [82.878, 64.063],
+            [83.529, 71.777],
+            [83.464, 80.762],
+            [82.357, 89.453],
+            [80.273, 95.801],
+            [79.036, 96.68],
+            [76.823, 91.504],
+            [74.544, 87.207],
+            [71.029, 83.301],
+            [66.732, 80.273],
+            [63.411, 78.223],
+            [62.956, 77.344],
+            [65.82, 72.949],
+            [69.792, 67.48],
+            [72.917, 63.477],
+            [75.846, 60.449],
+            [77.669, 56.445]
+          ]
+        }
+      },
+      {
+        "title": "Posterior view",
+        "src": "../images/lungs-posterior.webp",
+        "size": [1448, 1086],
+        "alt": "Back view of both lungs showing upper lobes above the oblique fissures and larger lower-lobe surfaces below.",
+        "note": "The patient’s right appears on your right. The lower lobes occupy much of the posterior surface.",
+        "orientation": [
+          "Patient left",
+          "Patient right"
+        ],
+        "labels": [
+          {
+            "id": "left-upper",
+            "name": "Left upper lobe",
+            "side": "left",
+            "row": 24,
+            "target": [26.865, 26.611],
+            "description": "The left upper lobe occupies much of the anterior left chest. Its lingula projects below the cardiac notch."
+          },
+          {
+            "id": "left-oblique",
+            "name": "Left oblique fissure",
+            "side": "left",
+            "row": 50,
+            "target": [22.721, 43.646],
+            "description": "The oblique fissure marks the boundary between the posterior upper and lower lobes."
+          },
+          {
+            "id": "left-lower",
+            "name": "Left lower lobe",
+            "side": "left",
+            "row": 77,
+            "target": [21.064, 74.77],
+            "description": "This lobe lies below the left oblique fissure and occupies much of the posterior left chest."
+          },
+          {
+            "id": "right-upper",
+            "name": "Right upper lobe",
+            "side": "right",
+            "row": 24,
+            "target": [70.856, 26.796],
+            "description": "The right upper lobe occupies most of the upper anterior right chest and a smaller area at the top of the back."
+          },
+          {
+            "id": "right-oblique",
+            "name": "Right oblique fissure",
+            "side": "right",
+            "row": 50,
+            "target": [72.997, 41.713],
+            "description": "The oblique fissure separates the right lower lobe from the lobes above it."
+          },
+          {
+            "id": "right-lower",
+            "name": "Right lower lobe",
+            "side": "right",
+            "row": 77,
+            "target": [76.657, 72.284],
+            "description": "This lobe lies below the right oblique fissure and occupies much of the posterior right chest."
+          }
+        ],
+        "regions": {
+          "left-upper": [
+            [14.572, 50.829],
+            [16.436, 43.37],
+            [18.715, 35.635],
+            [21.616, 27.624],
+            [24.724, 21.087],
+            [28.591, 15.101],
+            [33.149, 10.405],
+            [37.362, 7.643],
+            [39.848, 7.735],
+            [41.782, 9.392],
+            [43.025, 12.799],
+            [43.577, 19.337],
+            [43.094, 23.757],
+            [43.923, 26.243],
+            [44.406, 28.729],
+            [40.677, 29.374],
+            [38.191, 30.847],
+            [35.843, 33.241],
+            [32.044, 37.385],
+            [28.108, 39.411],
+            [23.964, 42.081],
+            [19.613, 45.764],
+            [16.229, 49.263]
+          ],
+          "left-lower": [
+            [44.337, 31.952],
+            [42.956, 31.768],
+            [39.986, 32.413],
+            [37.086, 34.53],
+            [33.978, 37.845],
+            [31.561, 41.713],
+            [28.936, 44.567],
+            [26.036, 48.25],
+            [23.066, 53.591],
+            [20.58, 59.484],
+            [18.094, 65.93],
+            [15.401, 72.099],
+            [13.536, 79.19],
+            [13.191, 85.267],
+            [14.296, 91.805],
+            [16.367, 95.764],
+            [17.956, 96.409],
+            [21.271, 92.726],
+            [25.552, 89.411],
+            [30.801, 85.543],
+            [36.05, 83.333],
+            [39.227, 82.597],
+            [42.541, 79.19],
+            [44.268, 75.046],
+            [45.028, 69.337],
+            [45.304, 61.971],
+            [45.028, 54.512],
+            [44.682, 47.606],
+            [44.544, 40.792]
+          ],
+          "right-upper": [
+            [55.318, 32.136],
+            [55.663, 26.611],
+            [56.423, 22.836],
+            [56.561, 16.298],
+            [57.873, 10.589],
+            [59.807, 7.919],
+            [62.224, 7.551],
+            [65.677, 9.116],
+            [69.959, 12.339],
+            [73.412, 17.035],
+            [76.796, 22.928],
+            [79.696, 30.11],
+            [81.561, 37.753],
+            [82.942, 44.475],
+            [83.84, 50.276],
+            [80.663, 46.409],
+            [77.003, 43.646],
+            [73.55, 40.976],
+            [70.787, 38.306],
+            [67.403, 35.82],
+            [63.536, 33.517],
+            [60.912, 32.32],
+            [58.218, 32.505],
+            [56.354, 34.07]
+          ],
+          "right-lower": [
+            [56.423, 35.175],
+            [58.425, 33.702],
+            [60.912, 33.702],
+            [63.881, 34.991],
+            [67.472, 37.293],
+            [70.58, 39.595],
+            [74.033, 44.383],
+            [77.831, 50.368],
+            [80.87, 56.077],
+            [83.287, 63.352],
+            [84.738, 70.258],
+            [84.945, 77.532],
+            [84.323, 85.175],
+            [82.459, 92.449],
+            [80.456, 95.856],
+            [78.936, 96.409],
+            [74.793, 92.541],
+            [70.511, 89.779],
+            [65.953, 87.017],
+            [61.602, 85.175],
+            [58.011, 82.597],
+            [55.18, 80.203],
+            [53.453, 76.059],
+            [52.831, 70.994],
+            [53.039, 65.009],
+            [54.144, 58.379],
+            [55.041, 51.381],
+            [55.939, 44.475]
+          ]
+        }
+      },
+      {
+        "title": "Within the thorax",
+        "src": "../images/lungs-thorax.webp",
+        "size": [1448, 1086],
+        "alt": "Front view of the thorax with the heart between the lungs, ribs around them, and liver below the right diaphragm.",
+        "note": "The heart occupies the central mediastinum and projects to the left. The liver sits below the higher right diaphragm.",
+        "orientation": [
+          "Patient right",
+          "Patient left"
+        ],
+        "labels": [
+          {
+            "id": "trachea",
+            "name": "Trachea",
+            "side": "left",
+            "row": 10,
+            "target": [49.586, 6.722],
+            "description": "The trachea descends into the thorax and divides into the main bronchi."
+          },
+          {
+            "id": "right-lung",
+            "name": "Right lung",
+            "side": "left",
+            "row": 28,
+            "target": [30.663, 29.65],
+            "description": "The right lung sits above the liver and the right dome of the diaphragm."
+          },
+          {
+            "id": "cage",
+            "name": "Rib cage",
+            "side": "left",
+            "row": 47,
+            "target": [17.058, 52.67],
+            "description": "The ribs and the structures between them form a protective, mobile chest wall."
+          },
+          {
+            "id": "right-dome",
+            "name": "Right hemidiaphragm",
+            "side": "left",
+            "row": 67,
+            "target": [35.773, 65.378],
+            "description": "The right dome lies over the liver and normally sits higher than the left."
+          },
+          {
+            "id": "liver",
+            "name": "Liver",
+            "side": "left",
+            "row": 86,
+            "target": [29.696, 82.044],
+            "description": "The liver sits below the right diaphragm and contributes to its higher position."
+          },
+          {
+            "id": "left-lung",
+            "name": "Left lung",
+            "side": "right",
+            "row": 22,
+            "target": [69.406, 28.821],
+            "description": "The left lung is narrower and accommodates the position of the heart."
+          },
+          {
+            "id": "mediastinum",
+            "name": "Mediastinum",
+            "side": "right",
+            "row": 38,
+            "target": [52.831, 28.821],
+            "description": "This central compartment between the lungs contains the heart, great vessels, trachea, oesophagus and other structures."
+          },
+          {
+            "id": "heart",
+            "name": "Heart",
+            "side": "right",
+            "row": 53,
+            "target": [54.972, 48.803],
+            "description": "The heart lies in the mediastinum and projects mainly to the left."
+          },
+          {
+            "id": "left-dome",
+            "name": "Left hemidiaphragm",
+            "side": "right",
+            "row": 71,
+            "target": [64.986, 66.483],
+            "description": "The left dome forms the floor of the left half of the thorax."
+          },
+          {
+            "id": "diaphragm",
+            "name": "Diaphragm",
+            "side": "right",
+            "row": 89,
+            "target": [50.552, 67.219],
+            "description": "The diaphragm is the principal muscle of inspiration. Its detailed mechanics are covered in Chapter 3."
+          }
+        ]
+      }
+    ],
+    "lobes": {
+      "right-upper": [
+        "Right upper lobe",
+        "The right upper lobe occupies most of the upper anterior right chest and a smaller area at the top of the back."
+      ],
+      "right-middle": [
+        "Right middle lobe",
+        "This lobe lies between the right horizontal and oblique fissures, predominantly on the anterior and lateral chest."
+      ],
+      "right-lower": [
+        "Right lower lobe",
+        "This lobe lies below the right oblique fissure and occupies much of the posterior right chest."
+      ],
+      "left-upper": [
+        "Left upper lobe",
+        "The left upper lobe occupies much of the anterior left chest. Its lingula projects below the cardiac notch."
+      ],
+      "left-lower": [
+        "Left lower lobe",
+        "This lobe lies below the left oblique fissure and occupies much of the posterior left chest."
+      ]
+    }
+  }
+}

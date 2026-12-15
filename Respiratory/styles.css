@@ -246,6 +246,47 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .alveolar-image-error { position: absolute; inset: 0; display: grid; place-items: center; color: #e8f1fc; }
 .alveolar-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
 .alveolar-feature-grid .learning-feature { margin: 0; }
+.chapter-progress { margin: .15rem 0 .55rem; color: var(--nav-text); font-size: .82rem; }
+.thoracic-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.thoracic-comparison caption { text-align: start; color: var(--muted); font-weight: 650; }
+.thoracic-comparison :is(th, td) { padding: .55rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.thoracic-comparison :is(thead th, tbody th) { background: var(--wash); }
+.thoracic-comparison th:first-child { width: 26%; }
+.thoracic-note { margin: 0; }
+.thoracic-orientation { display: flex; justify-content: space-between; gap: .5rem; color: var(--muted); font-weight: 700; font-size: .85rem; }
+.thoracic-panel { overflow: hidden; background: #000; }
+.thoracic-panel > img { position: absolute; inset-block-start: 0; inset-inline-start: 14.5%; width: 71%; border-radius: 0; background: #000; }
+.thoracic-panel > svg { z-index: 1; }
+.thoracic-image-error { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #e8f1fc; }
+.thoracic-label rect { fill: #0a2035; stroke: #58dcff; stroke-width: 2.2; }
+.thoracic-label text { fill: #fff; font-size: 22px; font-weight: 650; }
+.thoracic-label :is(rect, text) { pointer-events: auto; cursor: pointer; }
+.thoracic-label.is-muted { opacity: .34; }
+.thoracic-label.is-muted:hover, .thoracic-label.is-selected { opacity: 1; }
+.thoracic-label.is-selected rect { fill: #164568; }
+.thoracic-leader-shadow, .thoracic-leader { vector-effect: non-scaling-stroke; }
+.thoracic-leader-shadow { stroke: #03121e; stroke-width: 3.2; }
+.thoracic-leader { stroke: #58dcff; stroke-width: 1.3; }
+.thoracic-lobe { fill: #63ddff; fill-opacity: 0; stroke: none; pointer-events: auto; cursor: pointer; }
+.thoracic-lobe.is-selected { fill-opacity: .22; stroke: #82efff; stroke-width: 2.5; }
+.thoracic-target { fill: #58dcff25; stroke: #81edff; stroke-width: 2; }
+.thoracic-detail p, .auscultation-feedback p { margin: .18rem 0; }
+.thoracic-clinical-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; }
+.thoracic-clinical-cards .learning-feature { margin: 0; }
+.auscultation-viewer > :is(h3, p) { margin: 0; }
+.auscultation-drawing { display: block; width: 100%; max-width: 34rem; margin-inline: auto; background: #000; border-radius: .65rem; }
+.auscultation-outline { fill: #102b49; stroke: #42779f; stroke-width: 1.8; stroke-linejoin: round; }
+.auscultation-landmarks { stroke: #8faeff; fill: none; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.auscultation-region { fill: #9669cf; fill-opacity: .55; stroke: #ce9aff; stroke-width: 1.5; }
+.auscultation-site { cursor: pointer; outline: none; }
+.auscultation-site circle { fill: #103d62; stroke: #64d9ff; stroke-width: 1.6; }
+.auscultation-site .auscultation-site-target { fill: transparent; stroke: none; }
+.auscultation-site:is(:hover, :focus-visible, .is-selected) circle:last-of-type { fill: #61dcff; stroke: #fff; stroke-width: 2; }
+.auscultation-site text, .auscultation-sides { fill: #fff; font-size: 12px; font-weight: 650; }
+.auscultation-site:is(:hover, :focus-visible, .is-selected) text { fill: #082035; }
+@media (max-width: 640px) {
+  .thoracic-comparison :is(th, td) { padding: .4rem .25rem; font-size: .88rem; }
+}
 .bronchial-detail p { margin: .25rem 0; }
 .bronchial-detail h4 { margin: .65rem 0 .2rem; }
 .bronchial-clinical-sequence {

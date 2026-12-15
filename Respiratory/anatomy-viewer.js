@@ -4,6 +4,7 @@ import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-controls';
 import { mountTracheaViewer } from './trachea-viewer.js?v=fixed-speed';
 import { mountBronchialViewer } from './bronchial-viewer.js?v=anatomy-modes';
 import { mountAlveolarViewer } from './alveolar-viewer.js?v=type1-label';
+import { mountThoracicViewer } from './thoracic-viewer.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
@@ -26,6 +27,10 @@ export async function mountAnatomyViewer(configPath, image, placeholder, caption
   const response = await fetch(configUrl);
   if (!response.ok) throw new Error('Anatomy configuration unavailable');
   const config = await response.json();
+  if (config.thoracic) {
+    if (placeholder.isConnected) mountThoracicViewer(config, configUrl, image, placeholder, caption, 'thoracic-' + ++viewerNumber);
+    return;
+  }
   if (config.magnification) {
     if (placeholder.isConnected) mountAlveolarViewer(config, configUrl, image, placeholder, caption, 'alveolar-' + ++viewerNumber);
     return;

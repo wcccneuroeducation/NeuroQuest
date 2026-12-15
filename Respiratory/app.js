@@ -1,7 +1,8 @@
-import { chapters } from './content.js?v=alveolar-sac';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=type1-label';
+import { chapters } from './content.js?v=thoracic-anatomy';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=thoracic-anatomy';
+import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js?v=copd-callout';
-import { introduction } from './introduction-content.js';
+import { introduction } from './introduction-content.js?v=thoracic-anatomy';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=alveolar-sac';
 import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
@@ -26,6 +27,7 @@ const article = document.querySelector('#section');
 const paging = document.querySelector('#paging');
 const progress = document.querySelector('#module-progress');
 const progressText = document.querySelector('#progress-text');
+const chapterProgress = element('p', undefined, 'chapter-progress');
 const narrowScreen = window.matchMedia('(max-width: 760px)');
 
 function loadState() {
@@ -162,6 +164,8 @@ function updateProgress(current) {
   progress.max = developed.length;
   progress.value = state.completed.size;
   progressText.textContent = state.completed.size + ' of ' + developed.length;
+  const firstChapter = developed.filter(lesson => lesson.chapter === chapters[0]);
+  chapterProgress.textContent = firstChapter.filter(lesson => state.completed.has(lesson.id)).length + ' of ' + firstChapter.length + ' sections complete';
   chapterList.querySelectorAll('a').forEach(link => {
     const lesson = lessons.find(item => item.id === link.dataset.lesson);
     const status = state.completed.has(lesson.id) ? ' · Complete' : '';
@@ -239,7 +243,16 @@ function renderLesson(lesson, illustrations, moveFocus) {
 }
 
 function renderChapterContent(lesson, illustrations) {
-  article.append(learningFeature(element, { kind: 'objective', title: 'Learning objective', paragraphs: [lesson.objective] }));
+  const objectives = learningFeature(element, {
+    kind: 'objective', title: lesson.objectives ? 'Learning objectives' : 'Learning objective',
+    paragraphs: lesson.objectives ? [] : [lesson.objective]
+  });
+  if (lesson.objectives) {
+    const list = element('ul');
+    list.append(...lesson.objectives.map(objective => element('li', objective)));
+    objectives.append(list);
+  }
+  article.append(objectives);
   if (lesson.guidance) article.append(learningFeature(element, {
     kind: 'guidance', title: 'A note before we begin', paragraphs: lesson.guidance
   }));
@@ -255,8 +268,11 @@ function renderChapterContent(lesson, illustrations) {
     article.append(element('h3', 'Planned content'), list);
   }
 
+  const isThoracic = lesson.id === thoracicLesson.id;
+  if (isThoracic) article.append(renderLungComparison(), element('h3', 'Explore the lungs'));
   if (lesson.bronchialTree) article.append(renderBronchialConcepts(), element('h3', 'Journey through the bronchial tree'));
   for (const id of lesson.images ?? []) {
+    if (isThoracic && id === 'pleural-anatomy') article.append(renderPleuralIntro());
     if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
     const notes = lesson.figureNotes?.[id];
     if (notes) {
@@ -286,6 +302,7 @@ function renderChapterContent(lesson, illustrations) {
       if (notes.takeaway) article.append(renderEssentialTakeaway(notes.takeaway));
     }
   }
+  if (isThoracic) article.append(renderThoracicApplications(learningFeature));
   if (!lesson.takeaway) {
     for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
@@ -350,7 +367,10 @@ function renderChapterContent(lesson, illustrations) {
     article.append(lab);
     loadPractice(lesson, lab, 'lab');
   }
-  if (lesson.check) article.append(knowledgeCheck(lesson.check));
+  if (lesson.checks) {
+    article.append(element('h3', 'Knowledge check'));
+    lesson.checks.forEach((check, index) => article.append(knowledgeCheck(check, 'Question ' + (index + 1))));
+  } else if (lesson.check) article.append(knowledgeCheck(lesson.check));
   if (lesson.formative) {
     const reflection = element('details', undefined, 'learning-feature feature-think');
     reflection.append(element('summary', 'Think It Through'), knowledgeCheck(lesson.formative, 'Try it'));
@@ -364,7 +384,9 @@ function renderChapterContent(lesson, illustrations) {
     article.append(activity);
   }
   if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
-    article.append(callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
+    const memoryAid = callout(lesson.chapter.memoryAidTitle ?? 'Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned');
+    if (lesson.chapter.memoryAidTitle) memoryAid.append(element('p', 'Planned', 'practice-meta'));
+    article.append(memoryAid);
   }
   if (lesson.transition && !lesson.practice) article.append(renderTransition(lesson.transition));
   if (lesson.topics) article.append(completionControl(lesson));
@@ -441,7 +463,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=type1-label');
+  const response = await fetch('./image-manifest.json?v=thoracic-anatomy');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
@@ -453,7 +475,9 @@ async function start() {
       list.append(item);
     });
     const heading = index ? index + '. ' + chapter.title + (index > 1 ? ' · Preview' : '') : chapter.title;
-    group.append(element('h2', heading), list);
+    group.append(element('h2', heading));
+    if (chapter === chapters[0]) group.append(chapterProgress);
+    group.append(list);
     chapterList.append(group);
   });
   toggle.addEventListener('click', () => setNavigation(nav.hidden));

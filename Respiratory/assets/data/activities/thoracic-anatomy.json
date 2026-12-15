@@ -1,0 +1,110 @@
+{
+  "intro": "Use the anatomy to explain chest examination findings.",
+  "activities": [
+    {
+      "id": "thoracic-matching",
+      "type": "matching",
+      "title": "Match thoracic structures",
+      "instructions": "Match each structure to its description.",
+      "prompts": [
+        {
+          "id": "visceral",
+          "label": "Visceral pleura"
+        },
+        {
+          "id": "parietal",
+          "label": "Parietal pleura"
+        },
+        {
+          "id": "horizontal",
+          "label": "Horizontal fissure"
+        },
+        {
+          "id": "notch",
+          "label": "Cardiac notch"
+        },
+        {
+          "id": "diaphragm",
+          "label": "Diaphragm"
+        },
+        {
+          "id": "mediastinum",
+          "label": "Mediastinum"
+        }
+      ],
+      "options": [
+        {
+          "id": "cover",
+          "label": "Covers the lung surface"
+        },
+        {
+          "id": "line",
+          "label": "Lines the thoracic cavity"
+        },
+        {
+          "id": "divide",
+          "label": "Separates the right upper and middle lobes"
+        },
+        {
+          "id": "heart",
+          "label": "Accommodates the position of the heart"
+        },
+        {
+          "id": "muscle",
+          "label": "Principal muscle of inspiration"
+        },
+        {
+          "id": "central",
+          "label": "Central thoracic compartment between the lungs"
+        }
+      ],
+      "answer": {
+        "visceral": "cover",
+        "parietal": "line",
+        "horizontal": "divide",
+        "notch": "heart",
+        "diaphragm": "muscle",
+        "mediastinum": "central"
+      },
+      "feedback": {
+        "correct": "All six structures are matched.",
+        "incorrect": "Review the highlighted matches and try again."
+      },
+      "explanations": [
+        "Follow the pleura from the lung surface to the chest wall. The diaphragm forms the muscular floor and the mediastinum is the central compartment. The horizontal fissure divides two right lobes, and the cardiac notch is an indentation on the left."
+      ]
+    },
+    {
+      "id": "suspected-pneumonia",
+      "type": "scenario",
+      "title": "Reason through a chest assessment",
+      "instructions": "Choose an explanation and check your reasoning.",
+      "scenario": "A nurse listens only to the anterior chest of a patient with suspected pneumonia.",
+      "prompt": "Why might this provide an incomplete respiratory assessment?",
+      "options": [
+        {
+          "id": "posterior",
+          "label": "It can miss abnormalities in posterior lower lobes and in lateral regions."
+        },
+        {
+          "id": "complete",
+          "label": "The anterior chest samples all lobes equally well.",
+          "feedback": "The lower lobes occupy much of the posterior lung surface. Some anterior and lateral structures are best sampled at different sites."
+        },
+        {
+          "id": "sound",
+          "label": "Breath sounds are heard only over the exact lobe directly below the stethoscope.",
+          "feedback": "Breath sounds can transmit between regions. Comparing multiple corresponding fields provides more information than relying on one site."
+        }
+      ],
+      "answer": "posterior",
+      "feedback": {
+        "correct": "A fuller assessment samples anterior, posterior and lateral regions.",
+        "incorrect": "Think about which lobes lie mostly behind the chest."
+      },
+      "explanations": [
+        "Much of the lower-lobe surface is posterior. Lateral and suitable anterior sites add information about the right middle lobe and lingula. Comparing corresponding regions helps detect asymmetric air entry."
+      ]
+    }
+  ]
+}

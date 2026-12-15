@@ -38,7 +38,7 @@ export const introduction = {
       "journey": [
         {
           "title": "The Journey of a Breath",
-          "question": "Where does the air go?"
+          "question": "Where does the air go, and how are the lungs organised within the thorax?"
         },
         {
           "title": "Gas Exchange",
