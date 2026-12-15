@@ -1,5 +1,6 @@
 import { turbinateContent } from './turbinate-content.js';
 import { airflowContent } from './airflow-content.js';
+import { pharynxContent } from './pharynx-content.js';
 
 export const chapters = [
   {
@@ -101,6 +102,7 @@ export const chapters = [
         clinical: 'Reduced alertness or impaired swallowing can disrupt closure or timing. Aspiration occurs when material passes below the vocal folds. Impaired airway sensation may leave aspiration without an obvious cough.',
         summary: 'The larynx protects a shared passage through coordinated closure and reopening.',
         images: ['pharynx-larynx'],
+        figureNotes: { 'pharynx-larynx': pharynxContent },
         check: {
           prompt: 'Why can aspiration occur without coughing in a patient with impaired airway sensation?',
           options: [

@@ -1,5 +1,5 @@
-import { chapters } from './content.js?v=respiratory-lab';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
+import { chapters } from './content.js?v=pharynx-larynx';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=pharynx-larynx';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
@@ -410,7 +410,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=airway-resistance');
+  const response = await fetch('./image-manifest.json?v=pharynx-larynx');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

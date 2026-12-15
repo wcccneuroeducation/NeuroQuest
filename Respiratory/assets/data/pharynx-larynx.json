@@ -1,0 +1,304 @@
+{
+  "id": "pharynx-larynx",
+  "src": "../images/pharynx-larynx.webp",
+  "alt": "Sagittal head and neck cutaway with the larynx and trachea in front of the oesophagus.",
+  "title": "Pharynx and larynx during breathing and swallowing",
+  "caption": "Simplified sagittal views and a superior view of the vocal folds. The swallowing sequence is slowed for teaching and uses two static anatomical images.",
+  "groups": {
+    "air": {
+      "border": "#36BFFF",
+      "arrow": "#36BFFF",
+      "from": "#103C68",
+      "to": "#071C35"
+    },
+    "tissue": {
+      "border": "#B66AFF",
+      "arrow": "#B66AFF",
+      "from": "#42176B",
+      "to": "#210D38"
+    },
+    "digestive": {
+      "border": "#FFB454",
+      "arrow": "#FFB454",
+      "from": "#643913",
+      "to": "#2B1809"
+    }
+  },
+  "structures": [
+    {
+      "id": "nasal-cavity",
+      "label": "Nasal cavity",
+      "group": "air",
+      "box": [6, 5, 28, 5.6],
+      "target": [28.08, 20.14],
+      "description": "Inspired air can enter and travel through the nasal cavity to reach the pharynx.",
+      "fontSize": 23
+    },
+    {
+      "id": "oral-cavity",
+      "label": "Oral cavity",
+      "group": "tissue",
+      "box": [2, 27, 28, 5.6],
+      "target": [34.78, 28.07],
+      "description": "The mouth receives food and fluid and can also provide an entry for inspired air.",
+      "fontSize": 23
+    },
+    {
+      "id": "tongue",
+      "label": "Tongue",
+      "group": "tissue",
+      "box": [3, 38, 22, 5.6],
+      "target": [37.95, 38.95],
+      "description": "The tongue helps collect material and propel it towards the pharynx.",
+      "fontSize": 23
+    },
+    {
+      "id": "soft-palate",
+      "label": "Soft palate",
+      "group": "tissue",
+      "box": [72, 32, 25, 5.6],
+      "target": [59.6, 32.91],
+      "description": "The mobile back portion of the palate helps separate the nasal passage from the path of swallowed material.",
+      "fontSize": 23
+    },
+    {
+      "id": "pharynx",
+      "label": "Pharynx",
+      "group": "air",
+      "box": [74, 40, 23, 5.6],
+      "target": [65.22, 36.91],
+      "description": "This shared passage carries air towards the larynx and swallowed material towards the oesophagus.",
+      "fontSize": 23
+    },
+    {
+      "id": "epiglottis",
+      "label": "Epiglottis",
+      "group": "tissue",
+      "box": [4, 47, 25, 5.6],
+      "target": [59.24, 41.05],
+      "description": "The epiglottis inverts during swallowing as part of a coordinated series of protective movements.",
+      "fontSize": 23
+    },
+    {
+      "id": "larynx",
+      "label": "Larynx",
+      "group": "air",
+      "box": [3, 62, 23, 5.6],
+      "target": [51.99, 64.77],
+      "description": "The larynx leads into the trachea. It contains the vocal folds and helps protect the airway.",
+      "fontSize": 23
+    },
+    {
+      "id": "vocal-folds",
+      "label": "Vocal folds",
+      "group": "tissue",
+      "box": [3, 55, 28, 5.6],
+      "target": [51.36, 59.3],
+      "description": "The vocal folds separate for breathing and close during swallowing. The inset looks down on these two folds.",
+      "fontSize": 23
+    },
+    {
+      "id": "trachea",
+      "label": "Trachea",
+      "group": "air",
+      "box": [6, 77, 24, 5.6],
+      "target": [60.69, 83.37],
+      "description": "The trachea carries air between the larynx and the lower respiratory tract.",
+      "fontSize": 23
+    },
+    {
+      "id": "oesophagus",
+      "label": "Oesophagus",
+      "group": "digestive",
+      "box": [71, 76, 27, 5.6],
+      "target": [74.46, 80.98],
+      "description": "The oesophagus lies behind the trachea and carries swallowed material towards the stomach.",
+      "fontSize": 23
+    }
+  ],
+  "larynx": {
+    "swallowImage": {
+      "src": "../images/pharynx-larynx-swallow.webp",
+      "width": 1088,
+      "height": 1446,
+      "alt": "Swallowing cutaway with the inverted epiglottis above the protected laryngeal inlet."
+    },
+    "folds": {
+      "open": 1,
+      "partial": 0.48,
+      "closed": 0
+    },
+    "airflow": {
+      "colour": "#52DCFF",
+      "cycle": 3.7,
+      "lanes": [
+        [
+          [6.61, 22.95],
+          [11.32, 22.81],
+          [20.02, 22.11],
+          [28.99, 21.61],
+          [40.94, 21.47],
+          [51.63, 21.89],
+          [56.52, 23.58],
+          [61.5, 26.81],
+          [64.67, 30.81],
+          [65.49, 36.14],
+          [66.39, 41.19],
+          [65.85, 45.12],
+          [63.68, 48.77],
+          [60.78, 51.86],
+          [59.51, 53.82],
+          [58.79, 56.07],
+          [57.7, 58.46],
+          [57.16, 60.56],
+          [56.61, 64],
+          [56.61, 68.7],
+          [57.7, 74.6],
+          [58.88, 80.28],
+          [60.87, 88.42],
+          [62.05, 97.54]
+        ],
+        [
+          [7.07, 23.72],
+          [13.04, 23.37],
+          [22.37, 22.6],
+          [31.25, 22.18],
+          [42.12, 21.96],
+          [51.63, 22.46],
+          [56.97, 24.56],
+          [62.23, 28.21],
+          [65.31, 32.21],
+          [66.3, 37.26],
+          [67.21, 41.61],
+          [66.76, 45.61],
+          [64.58, 49.19],
+          [61.59, 52.35],
+          [60.33, 54.32],
+          [59.6, 56.56],
+          [58.7, 58.81],
+          [58.24, 60.98],
+          [57.88, 64.28],
+          [57.97, 68.7],
+          [59.06, 74.6],
+          [60.14, 80.28],
+          [62.14, 88.42],
+          [63.22, 97.54]
+        ]
+      ],
+      "arrows": [
+        [41.03, 21.47],
+        [66.12, 41.4],
+        [59.06, 80.28]
+      ]
+    },
+    "bolus": {
+      "colour": "#FFB454",
+      "prepare": [
+        [29.26, 29.47],
+        [35.33, 28.42],
+        [41.21, 28.21],
+        [46.38, 29.4],
+        [50.36, 31.02],
+        [52.72, 32.63]
+      ],
+      "pass": [
+        [52.76, 32.64],
+        [55.88, 34.16],
+        [58.36, 36.45],
+        [60.75, 39.28],
+        [62.78, 42.12],
+        [64.98, 45.23],
+        [67.19, 48.69],
+        [68.93, 52.49],
+        [70.04, 56.64],
+        [70.59, 60.79],
+        [71.88, 65.42],
+        [73.44, 70.06],
+        [75.18, 75.38],
+        [77.02, 81.4],
+        [78.68, 87.9],
+        [80.42, 94.12],
+        [81.34, 99.31]
+      ]
+    },
+    "timing": {
+      "duration": 8,
+      "close": [1.05, 2.4],
+      "open": [5.35, 6.2],
+      "protected": [2.4, 5.35],
+      "airPause": [1, 1.65],
+      "airResume": [6.25, 6.9],
+      "prepare": [0.5, 2],
+      "pass": [3, 5.3]
+    },
+    "stages": [
+      {
+        "title": "Breathing pauses",
+        "at": 1.55
+      },
+      {
+        "title": "Airway closes",
+        "at": 2.65
+      },
+      {
+        "title": "Bolus passes",
+        "at": 4.15
+      },
+      {
+        "title": "Airway reopens",
+        "at": 5.8
+      }
+    ],
+    "status": [
+      {
+        "at": 0,
+        "text": "Preparing to swallow"
+      },
+      {
+        "at": 1,
+        "text": "Breathing briefly pauses"
+      },
+      {
+        "at": 2.4,
+        "text": "The airway is protected"
+      },
+      {
+        "at": 3,
+        "text": "Food or fluid enters the oesophagus"
+      },
+      {
+        "at": 5.35,
+        "text": "The airway reopens"
+      },
+      {
+        "at": 6.25,
+        "text": "Breathing resumes"
+      }
+    ],
+    "modes": [
+      {
+        "id": "anatomy",
+        "title": "Anatomy",
+        "paragraphs": [
+          "The pharynx provides a shared passage for air, food and fluid. The larynx leads into the trachea, while the oesophagus carries swallowed material towards the stomach."
+        ]
+      },
+      {
+        "id": "breathing",
+        "title": "Breathing",
+        "paragraphs": [
+          "During breathing, the vocal folds separate, allowing air to pass through the glottis and into the trachea. The epiglottis remains upright, leaving the entrance to the larynx open.",
+          "The pharynx is a shared passage, but air normally continues into the respiratory tract."
+        ]
+      },
+      {
+        "id": "swallowing",
+        "title": "Swallowing",
+        "paragraphs": [
+          "Breathing briefly pauses while several coordinated mechanisms protect the airway. The larynx elevates and moves forwards, the vocal folds close, the epiglottis inverts and the upper oesophageal sphincter opens.",
+          "These movements help direct food and fluid away from the respiratory tract and into the oesophagus. The airway then reopens and breathing resumes."
+        ]
+      }
+    ]
+  }
+}

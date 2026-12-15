@@ -1,5 +1,6 @@
 import { mountNasalViewer } from './nasal-viewer.js';
 import { mountTurbinateViewer } from './turbinate-viewer.js';
+import { mountPharynxViewer } from './pharynx-viewer.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
@@ -38,7 +39,7 @@ export async function mountAnatomyViewer(configPath, image, placeholder, caption
 
   image.addEventListener('load', () => {
     if (!image.isConnected) return;
-    const viewer = createViewer(config, image);
+    const viewer = createViewer(config, image, configUrl);
     image.replaceWith(viewer);
     viewer.querySelector('.anatomy-stage').prepend(image);
     image.hidden = false;
@@ -48,7 +49,7 @@ export async function mountAnatomyViewer(configPath, image, placeholder, caption
   image.src = new URL(config.src, configUrl).href;
 }
 
-function createViewer(config, image) {
+function createViewer(config, image, configUrl) {
   const prefix = 'anatomy-' + ++viewerNumber;
   const width = 1000;
   const height = width * image.naturalHeight / image.naturalWidth;
@@ -76,6 +77,10 @@ function createViewer(config, image) {
     });
     marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colors.arrow }));
     defs.append(gradient, marker);
+  }
+  if (config.larynx) {
+    mountPharynxViewer({ config, configUrl, viewer, stage, svg, prefix, width, height, point, svgElement, control, annotationLabel, curvedPath });
+    return viewer;
   }
   if (config.turbinateFlow) {
     mountTurbinateViewer({ config, point, viewer, stage, svg, defs, prefix, svgElement, control, annotationLabel, curvedPath });

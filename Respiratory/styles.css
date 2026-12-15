@@ -140,6 +140,30 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-stage { position: relative; isolation: isolate; border-radius: .65rem; background: var(--image); box-shadow: var(--shadow); }
 .anatomy-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .anatomy-stage .is-hidden { display: none; }
+.pharynx-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  border-radius: .65rem;
+  background: #000;
+  overflow: hidden;
+}
+.pharynx-main { width: 100%; }
+.pharynx-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.pharynx-main.show-swallow > img:first-child { visibility: hidden; }
+.pharynx-main > svg { z-index: 1; }
+.vocal-fold-inset { min-width: 0; padding: .65rem; text-align: center; color: #e2e9f5; }
+.vocal-fold-inset h4 { margin: 0; font-size: .95rem; }
+.vocal-fold-inset svg { display: block; width: min(100%, 14rem); margin: .3rem auto; }
+.vocal-fold-inset p { margin: .2rem 0; color: #bcdaff; font-size: .9rem; }
+.pharynx-sequence button[aria-current="step"] { background: var(--button); border-color: var(--button); color: var(--on-button); }
+.pharynx-viewer .pharynx-status { margin: 0; color: var(--link); font-weight: 700; }
+.pharynx-viewer .pharynx-flow-pulse { filter: drop-shadow(0 0 4px #52dcff); }
+.pharynx-viewer .anatomy-detail > p:last-child { margin-bottom: 0; }
+@media (max-width: 540px) {
+  .pharynx-layout { grid-template-columns: minmax(0, 1fr); }
+  .vocal-fold-inset svg { width: min(72%, 12rem); }
+}
 .anatomy-label text {
   fill: white;
   font-weight: 750;
