@@ -358,12 +358,13 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .resistance-table tbody th { font-weight: 550; }
 .resistance-graph { margin: .5rem 0 1rem; padding: .65rem; background: #0b1220; color: #e2e9f5; border-radius: .55rem; }
 .resistance-graph h4 { margin: 0 .3rem .45rem; }
+.resistance-graph .resistance-graph-subtitle { margin: .35rem; color: #a7e9ff; font-weight: 750; }
 .resistance-graph svg { display: block; width: 100%; height: auto; }
 .resistance-graph .practice-meta { margin: .35rem; color: #c0ccdf; }
 .resistance-pressure-fill { transform-box: fill-box; transform-origin: left center; }
-.resistance-pressure-fill, .resistance-graph-line { transition: transform .38s ease-out; }
+.resistance-pressure-fill { transition: transform .38s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .resistance-pressure-fill, .resistance-graph-line { transition: none; }
+  .resistance-pressure-fill { transition: none; }
 }
 .physics-viewer .physics-hidden { display: none; }
 .physics-wall { stroke-width: 4; filter: drop-shadow(0 0 5px #2689c5); }

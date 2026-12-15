@@ -5,7 +5,7 @@ import { learningFeature, renderIntroduction } from './introduction.js?v=laminar
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
 import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
 import { renderAirwayComparison } from './airway-comparison.js';
-import { renderAirwayResistance } from './airway-resistance.js';
+import { renderAirwayResistance } from './airway-resistance.js?v=pressure-graph';
 import { renderRespiratoryLab } from './respiratory-lab.js';
 
 const groups = [introduction, ...chapters];

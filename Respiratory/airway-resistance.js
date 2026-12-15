@@ -202,7 +202,7 @@ export function renderAirwayResistance(config, element, alt, laminarVelocity) {
       rows[i].airflow.textContent = 'Volumetric airflow ' + pct(flow);
     });
     description.textContent = mode.explanation;
-    graph.update(values);
+    graph.update(values, mode.id);
   }
 
   function draw(dt) {
@@ -237,7 +237,7 @@ export function renderAirwayResistance(config, element, alt, laminarVelocity) {
 
   root.append(modeControls, stage, error, controlBar, speedLabel,
     element('p', 'Animation is disabled while reduced motion is enabled.', 'anatomy-reduced-motion'),
-    element('p', config.assumptions, 'practice-meta'), table, description, graph.root);
+    graph.root, description, table, element('p', config.assumptions, 'practice-meta'));
   stop();
   update();
   draw(0);
@@ -246,43 +246,53 @@ export function renderAirwayResistance(config, element, alt, laminarVelocity) {
 
 function pressureGraph(element, cyan, amber) {
   const root = element('figure', undefined, 'resistance-graph');
-  const title = element('h4', 'Pressure change along the airway');
+  const title = element('h4', 'Pressure difference required to move gas through each airway');
+  const subtitle = element('p', undefined, 'resistance-graph-subtitle');
+  const caption = element('p', 'This graph shows how pressure decreases along the length of each airway as resistance is overcome.', 'practice-meta');
+  const scale = element('p', undefined, 'practice-meta');
+  scale.setAttribute('role', 'status');
   const chart = svg('svg', { viewBox: '0 0 620 240', role: 'img' });
   const label = (x, y, content, anchor = 'start') => {
     const node = svg('text', { x, y, 'text-anchor': anchor, fill: 'currentColor', 'font-size': 15 });
     node.textContent = content;
     chart.append(node);
+    return node;
   };
   const ground = 183;
   const start = 59;
   const end = 567;
-  const interval = 8.6;
-  for (const pressure of [0, 4, 8, 12, 16]) {
-    const y = ground - pressure * interval;
+  const axisHeight = 137.6;
+  const ticks = Array.from({ length: 5 }, (_, i) => {
+    const y = ground - i * axisHeight / 4;
     chart.append(svg('line', { x1: start, x2: end, y1: y, y2: y, stroke: 'currentColor', opacity: .22 }));
-    label(start - 9, y + 5, pressure, 'end');
-  }
-  chart.append(svg('line', { x1: start, x2: start, y1: ground - 16 * interval, y2: ground, stroke: 'currentColor', opacity: .4 }));
+    return label(start - 9, y + 5, '', 'end');
+  });
+  chart.append(svg('line', { x1: start, x2: start, y1: ground - axisHeight, y2: ground, stroke: 'currentColor', opacity: .4 }));
   label(start, 21, 'Relative pressure above outlet pressure');
   label(start, 207, 'Airway entrance');
   label(end, 207, 'Airway exit', 'end');
   label((start + end) / 2, 232, 'Distance along airway', 'middle');
   const lines = [cyan, amber].map(stroke => {
-    const node = svg('line', { x1: start, y1: ground - 16 * interval, x2: end, y2: ground,
-      stroke, 'stroke-width': 3.8, 'vector-effect': 'non-scaling-stroke', class: 'resistance-graph-line' });
-    node.style.transformOrigin = `0px ${ground}px`;
+    const node = svg('line', { x1: start, y1: ground, x2: end, y2: ground,
+      stroke, 'stroke-width': 3.8, 'vector-effect': 'non-scaling-stroke' });
     chart.append(node);
     return node;
   });
   const legend = element('p', 'Cyan: wider tube. Amber dashed: narrower tube.', 'practice-meta');
   lines[1].setAttribute('stroke-dasharray', '8 6');
-  root.append(title, chart, legend);
+  root.append(title, subtitle, caption, scale, chart, legend);
   return {
     root,
-    update(values) {
+    update(values, mode) {
       const [wide, narrow] = values;
-      lines.forEach((line, i) => { line.style.transform = `scaleY(${values[i].pressure / 16})`; });
-      chart.setAttribute('aria-label', `Pressure decreases linearly from ${wide.pressure} in the wider tube and ${narrow.pressure} in the narrower tube to zero at both outlets.`);
+      const maximum = Math.max(wide.pressure, narrow.pressure);
+      subtitle.textContent = mode === 'flow'
+        ? 'Same airflow – Different pressure requirements'
+        : 'Same pressure difference – Different airflow volumes';
+      scale.textContent = `Vertical scale for this mode: 0–${maximum} relative pressure units.`;
+      ticks.forEach((tick, i) => { tick.textContent = String(maximum * i / 4); });
+      lines.forEach((line, i) => line.setAttribute('y1', ground - axisHeight * values[i].pressure / maximum));
+      chart.setAttribute('aria-label', `Pressure decreases linearly from ${wide.pressure} in the wider tube and ${narrow.pressure} in the narrower tube to zero at both outlets. Vertical scale: 0 to ${maximum}.`);
     }
   };
 }
