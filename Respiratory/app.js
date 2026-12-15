@@ -1,5 +1,5 @@
 import { chapters } from './content.js?v=pharynx-larynx';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=swallow-transition';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=swallow-controls';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';

@@ -107,15 +107,6 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
   const note = el('p', 'Motion is disabled. Select a swallowing stage to inspect the coordinated changes.', 'anatomy-reduced-motion');
   const imageError = el('p', 'The swallowing image could not be loaded.', 'practice-meta');
   imageError.hidden = true;
-  const advanceSpeed = el('label', undefined, 'physics-slider');
-  const speed = el('input');
-  speed.type = 'range';
-  speed.min = 50;
-  speed.max = 125;
-  speed.value = 100;
-  const speedReadout = el('output', '100%');
-  advanceSpeed.append(el('span', 'Animation speed'), speed, speedReadout);
-  speed.addEventListener('input', () => { speedReadout.textContent = speed.value + '%'; });
 
   const airLayer = svgElement('g', { visibility: 'hidden' });
   const directions = svgElement('g', { class: 'anatomy-diffusion-arrows is-hidden' });
@@ -309,7 +300,7 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
   }
   function tick(now) {
     if (!viewer.isConnected || reduced.matches) { stop(); return; }
-    time += Math.min(.05, (now - (previous ?? now)) / 1000) * Number(speed.value) / 100;
+    time += Math.min(.05, (now - (previous ?? now)) / 1000);
     previous = now;
     const finished = mode.id === 'swallowing' && time >= model.timing.duration;
     if (finished) time = model.timing.duration;
@@ -351,7 +342,7 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
     const swallowingMode = option.id === 'swallowing';
     for (const button of [play, pause, restart, directionToggle]) button.hidden = anatomy;
     calloutToggle.hidden = labelToggle.hidden = choices.hidden = !anatomy;
-    advanceSpeed.hidden = note.hidden = anatomy;
+    note.hidden = anatomy;
     replay.hidden = status.hidden = sequence.hidden = !swallowingMode;
     info.replaceChildren(...option.paragraphs.map(text => el('p', text)));
     updateAnatomy();
@@ -387,7 +378,7 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
   for (const button of [play, pause, restart, replay]) button.classList.add('anatomy-motion-control');
   controls.append(play, pause, restart, replay, labelToggle, directionToggle, calloutToggle);
   viewer.classList.add('pharynx-viewer');
-  viewer.append(tabs, layout, status, sequence, controls, advanceSpeed, choices, selection, info, note, imageError);
+  viewer.append(tabs, layout, status, sequence, controls, choices, selection, info, note, imageError);
   mode = model.modes[0];
   setMode(mode);
   swallowing.addEventListener('load', () => { swimReady = true; updateControls(); }, { once: true });
