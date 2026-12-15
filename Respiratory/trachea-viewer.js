@@ -188,15 +188,6 @@ function renderEscalator({ model, image, groups, prefix, svgElement: svg, contro
   const restart = control('Restart');
   const labelToggle = control('Hide labels');
   const directionToggle = control('Hide directional arrow');
-  const speed = el('input');
-  speed.type = 'range';
-  speed.min = '50';
-  speed.max = '150';
-  speed.value = '100';
-  const output = el('output', '100%');
-  const speedLabel = el('label', undefined, 'physics-slider anatomy-motion-control');
-  speedLabel.append(el('span', 'Animation speed'), speed, output);
-  speed.addEventListener('input', () => { output.textContent = speed.value + '%'; });
   const statusPanel = instrumentPanel('Mucociliary clearance · illustrative status');
   const statuses = el('div', undefined, 'mucociliary-statuses');
   const statusFields = ['Ciliary activity', 'Airway surface hydration', 'Mucus viscosity', 'Mucus clearance effectiveness'].map(title => {
@@ -339,7 +330,7 @@ function renderEscalator({ model, image, groups, prefix, svgElement: svg, contro
   }
   function tick(now) {
     if (!root.isConnected || reduced.matches) { stop(); return; }
-    const dt = Math.min(.05, (now - (previous ?? now)) / 1000) * Number(speed.value) / 100;
+    const dt = Math.min(.05, (now - (previous ?? now)) / 1000);
     previous = now;
     advance(dt);
     draw();
@@ -392,7 +383,7 @@ function renderEscalator({ model, image, groups, prefix, svgElement: svg, contro
   });
   for (const button of [play, pause, restart]) button.classList.add('anatomy-motion-control');
   controls.append(play, pause, restart, labelToggle, directionToggle);
-  root.append(modeControls, panel, statusPanel, controls, speedLabel, choices, detail, heading, explanation, reducedNote);
+  root.append(modeControls, panel, statusPanel, controls, choices, detail, heading, explanation, reducedNote);
   updateMode();
   return root;
 }

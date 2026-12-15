@@ -1,7 +1,7 @@
 import { mountNasalViewer } from './nasal-viewer.js';
 import { mountTurbinateViewer } from './turbinate-viewer.js';
 import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-controls';
-import { mountTracheaViewer } from './trachea-viewer.js';
+import { mountTracheaViewer } from './trachea-viewer.js?v=fixed-speed';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
