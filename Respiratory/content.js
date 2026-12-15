@@ -4,12 +4,12 @@ import { pharynxContent } from './pharynx-content.js';
 import { tracheaContent } from './trachea-content.js';
 import { alveolarContent } from './alveolar-content.js';
 import { thoracicLesson } from './thoracic-lesson.js';
+import { chapter01 } from './resources/chapter-01.js';
 
 export const chapters = [
   {
     title: 'The Journey of a Breath',
-    memoryAidTitle: 'Downloadable memory aid – The Journey of a Breath',
-    memoryAid: 'A printable revision guide covering the respiratory tract, airway functions, alveolar anatomy, lung lobes and the key principles introduced throughout Chapter 1.',
+    resources: chapter01,
     sections: [
       {
         id: 'nose', title: 'Nose and nasal cavity', minutes: 9,

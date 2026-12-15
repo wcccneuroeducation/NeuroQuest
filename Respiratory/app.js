@@ -1,4 +1,5 @@
-import { chapters } from './content.js?v=thoracic-anatomy';
+import { chapters } from './content.js?v=chapter-resources';
+import { renderChapterResources } from './chapter-resources.js';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=thoracic-anatomy';
 import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js?v=copd-callout';
@@ -384,9 +385,9 @@ function renderChapterContent(lesson, illustrations) {
     article.append(activity);
   }
   if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
-    const memoryAid = callout(lesson.chapter.memoryAidTitle ?? 'Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned');
-    if (lesson.chapter.memoryAidTitle) memoryAid.append(element('p', 'Planned', 'practice-meta'));
-    article.append(memoryAid);
+    article.append(lesson.chapter.resources
+      ? renderChapterResources(element, lesson.chapter.resources)
+      : callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
   }
   if (lesson.transition && !lesson.practice) article.append(renderTransition(lesson.transition));
   if (lesson.topics) article.append(completionControl(lesson));
