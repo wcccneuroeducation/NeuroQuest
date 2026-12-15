@@ -65,7 +65,7 @@ function zoomHotspot(coords, point, height, activate, description) {
   return spot;
 }
 
-export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, caption, prefix) {
+export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, caption, prefix, renderFinalLevel) {
   const { levels, physiology } = config.magnification;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewer = node('section', undefined, 'anatomy-viewer alveolar-viewer');
@@ -91,8 +91,14 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
   let selected;
   let showLabels = true;
   let simulation;
+  let finalLevel;
 
   const plates = levels.map((entry, i) => {
+    if (renderFinalLevel && i === levels.length - 1) {
+      finalLevel = renderFinalLevel({ entry, prefix, annotation, group, button });
+      stage.append(finalLevel.panel);
+      return finalLevel;
+    }
     const [w, h] = entry.size;
     const height = artWidth * h / w;
     const point = ([x, y]) => [gutter + artWidth * x / 100, height * y / 100];
@@ -120,10 +126,11 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
     });
     callouts.append(...calloutNodes);
     if (entry.outline) outlines.append(svg('path', { d: polygonPath(entry.outline.map(point)), class: 'alveolar-cluster-outline' }));
-    if (i === 2) {
+    if (i === 2 && physiology) {
       simulation = createAlveolarPhysiology({ config: physiology, point, width: artWidth, prefix, defs, drawing, control: button });
       outlines.append(svg('polyline', { points: physiology.geometry.barrier.map(point).join(' '), class: 'alveolar-barrier' }));
     }
+    if (entry.bracket) outlines.append(svg('polyline', { points: entry.bracket.map(point).join(' '), class: 'alveolar-barrier' }));
     drawing.append(outlines, highlight, callouts);
     if (entry.hotspot) drawing.append(zoomHotspot(entry.hotspot, point, height, () => {
       selectLevel(i + 1);
@@ -180,14 +187,25 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
   function update() {
     const entry = levels[index];
     const plate = plates[index];
-    const cells = index === 2 && currentMode === 'cells';
-    const flow = index === 2 && currentMode === 'flow';
+    const isFinal = Boolean(finalLevel && plate === finalLevel);
+    const hasAlveolarModes = Boolean(simulation && index === 2);
+    const cells = hasAlveolarModes && currentMode === 'cells';
+    const flow = hasAlveolarModes && currentMode === 'flow';
     tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
     modeButtons.forEach(([id, control]) => control.setAttribute('aria-pressed', String(currentMode === id)));
-    modes.hidden = index !== 2;
+    modes.hidden = !hasAlveolarModes;
     previous.disabled = overview.disabled = index === 0;
     magnify.disabled = index === levels.length - 1;
     toggle.disabled = flow;
+    toggle.hidden = isFinal;
+    if (finalLevel) finalLevel.setActive(isFinal);
+    intro.textContent = entry.intro;
+    instruction.hidden = !entry.instruction;
+    instruction.textContent = entry.instruction ?? '';
+    if (isFinal) {
+      keys.hidden = detail.hidden = motion.hidden = true;
+      return;
+    }
     toggle.textContent = showLabels ? 'Hide anatomical labels' : 'Show anatomical labels';
     plate.callouts.classList.toggle('is-hidden', !showLabels || flow);
     plate.outlines.classList.toggle('is-hidden', !showLabels || flow || cells);
@@ -196,9 +214,6 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
       callout.classList.toggle('is-selected', selected === entry.labels[i]);
     });
     showHighlight(plate);
-    intro.textContent = entry.intro;
-    instruction.hidden = !entry.instruction;
-    instruction.textContent = entry.instruction ?? '';
     keys.hidden = flow || (!showLabels && !cells);
     keys.replaceChildren();
     if (!keys.hidden) {
@@ -215,9 +230,11 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
     }
     detail.hidden = !flow && !selected;
     detail.textContent = flow ? flowExplanation : selected?.description ?? '';
-    simulation.controls.hidden = !flow;
+    if (simulation) {
+      simulation.controls.hidden = !flow;
+      simulation.setActive(flow);
+    }
     motion.hidden = !flow;
-    simulation.setActive(flow);
   }
 
   function selectLevel(next) {
@@ -235,7 +252,9 @@ export function mountAlveolarViewer(config, configUrl, firstImage, placeholder, 
   magnify.addEventListener('click', () => selectLevel(index + 1));
   overview.addEventListener('click', () => selectLevel(0));
   toggle.addEventListener('click', () => { showLabels = !showLabels; update(); });
-  viewer.append(navigation, intro, modes, instruction, stage, actions, keys, simulation.controls, detail, motion);
+  viewer.append(navigation, intro, modes, instruction, stage, actions, keys);
+  if (simulation) viewer.append(simulation.controls);
+  viewer.append(detail, motion);
   placeholder.replaceWith(viewer);
   caption.textContent = config.caption;
   plates.forEach((plate, i) => { plate.panel.hidden = i !== 0; });

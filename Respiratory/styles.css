@@ -246,6 +246,31 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .alveolar-image-error { position: absolute; inset: 0; display: grid; place-items: center; color: #e8f1fc; }
 .alveolar-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
 .alveolar-feature-grid .learning-feature { margin: 0; }
+.membrane-panel { display: grid; gap: .6rem; min-width: 0; }
+.membrane-panel > p { margin: 0; }
+.membrane-stage .alveolar-callout text { font-size: 23px; }
+.membrane-layer-highlight { fill: #67dfff36; stroke: #aaf1ff; stroke-width: 2.6; }
+.membrane-measurement { fill: #ecfbff; stroke: #051321; stroke-width: 5; paint-order: stroke; font-size: 20px; font-weight: 700; }
+.membrane-particle { filter: drop-shadow(0 0 3px currentColor); }
+.membrane-detail p { margin: .2rem 0 0; }
+.membrane-panel button[aria-current="step"] { background: var(--button); color: var(--on-button); border-color: var(--button); }
+.membrane-scale { color: var(--muted); font-size: .9rem; }
+.membrane-legend { display: flex; flex-wrap: wrap; gap: .2rem .75rem; list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.membrane-legend li::before {
+  content: '';
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline-end: .35em;
+  width: .68em;
+  height: .68em;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  background: var(--particle-colour);
+}
+.membrane-legend-oxygen { --particle-colour: #83f1a3; }
+.membrane-legend-carbon { --particle-colour: #ffbc62; }
+.membrane-legend-venous { --particle-colour: #842039; }
+.membrane-legend-oxygenating { --particle-colour: #e64c54; }
 .chapter-progress { margin: .15rem 0 .55rem; color: var(--nav-text); font-size: .82rem; }
 .chapter-resources { margin-block: 1.5rem; }
 .chapter-resource-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.75rem), 1fr)); gap: .65rem; }

@@ -94,7 +94,7 @@
     "title": "Alveolar sac",
     "description": "Trace an alveolar duct into the shared space of a sac and label individual alveoli.",
     "filename": "respiratory-unit.webp",
-    "viewer": "./assets/data/alveolar-sac.json?v=type1-label",
+    "viewer": "./assets/data/alveolar-sac.json?v=barrier-label",
     "aspectRatio": "1672:941",
     "caption": "Alveoli open into shared spaces at the ends of ducts.",
     "alt": "Distal airways leading into multiple alveolar sacs."
@@ -122,11 +122,12 @@
   {
     "id": "exchange-membrane",
     "title": "Alveolar-capillary membrane",
-    "description": "Label type I and II cells, a macrophage, interstitial layer, capillary endothelium and a red cell.",
-    "filename": "exchange-membrane.webp",
-    "aspectRatio": "4:3",
+    "description": "Magnify the thin exchange barrier and explore anatomy, perfusion and gas exchange.",
+    "filename": "alveolar-sac.webp",
+    "viewer": "./assets/data/alveolar-capillary-membrane.json",
+    "aspectRatio": "1199:1312",
     "caption": "Oxygen crosses the thin interface between alveolar gas and capillary blood.",
-    "alt": "Magnified section showing the alveolar lining, thin exchange barrier and a capillary."
+    "alt": "Cutaway alveolar sac leading to a closer view of the alveolar lining and capillary."
   },
   {
     "id": "gas-diffusion",

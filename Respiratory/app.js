@@ -1,9 +1,9 @@
-import { chapters } from './content.js?v=chapter-resources';
+import { chapters } from './content.js?v=exchange-membrane';
 import { renderChapterResources } from './chapter-resources.js';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=thoracic-anatomy';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=exchange-membrane';
 import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js?v=copd-callout';
-import { introduction } from './introduction-content.js?v=thoracic-anatomy';
+import { introduction } from './introduction-content.js?v=exchange-membrane';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=alveolar-sac';
 import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
@@ -18,7 +18,7 @@ const lessons = groups.flatMap((chapter, chapterIndex) =>
   }))
 );
 const developed = lessons.filter(lesson => lesson.chapterIndex === 0 || lesson.topics);
-const availableMinutes = developed.reduce((total, lesson) => total + lesson.minutes, 0);
+const availableMinutes = developed.filter(lesson => lesson.chapterIndex < 2).reduce((total, lesson) => total + lesson.minutes, 0);
 const storageKey = 'neuroquest.respiratory.foundations.v1';
 const state = loadState();
 const nav = document.querySelector('#course-nav');
@@ -270,6 +270,14 @@ function renderChapterContent(lesson, illustrations) {
   }
 
   const isThoracic = lesson.id === thoracicLesson.id;
+  if (lesson.revisit) {
+    const previous = lessons.find(section => section.id === lesson.revisit.id);
+    if (previous) {
+      const link = element('p');
+      link.append(lessonLink(previous, lesson.revisit.text));
+      article.append(link);
+    }
+  }
   if (isThoracic) article.append(renderLungComparison(), element('h3', 'Explore the lungs'));
   if (lesson.bronchialTree) article.append(renderBronchialConcepts(), element('h3', 'Journey through the bronchial tree'));
   for (const id of lesson.images ?? []) {
@@ -334,7 +342,7 @@ function renderChapterContent(lesson, illustrations) {
     article.append(details);
   }
   if (lesson.takeaway) {
-    article.append(renderEssentialTakeaway(lesson.takeaway));
+    if (!lesson.takeawayAfterPractice) article.append(renderEssentialTakeaway(lesson.takeaway));
     for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
   if (lesson.bronchialTree) {
@@ -368,6 +376,7 @@ function renderChapterContent(lesson, illustrations) {
     article.append(lab);
     loadPractice(lesson, lab, 'lab');
   }
+  if (lesson.takeawayAfterPractice) article.append(renderEssentialTakeaway(lesson.takeaway));
   if (lesson.checks) {
     article.append(element('h3', 'Knowledge check'));
     lesson.checks.forEach((check, index) => article.append(knowledgeCheck(check, 'Question ' + (index + 1))));
@@ -384,7 +393,7 @@ function renderChapterContent(lesson, illustrations) {
     activity.append(element('h3', 'Planned interactive activities'), list);
     article.append(activity);
   }
-  if (lesson.sectionIndex === lesson.chapter.sections.length - 1) {
+  if (lesson.sectionIndex === lesson.chapter.sections.length - 1 && (lesson.chapter.resources || lesson.chapter.memoryAid)) {
     article.append(lesson.chapter.resources
       ? renderChapterResources(element, lesson.chapter.resources)
       : callout('Downloadable memory aid · Planned', lesson.chapter.memoryAid, 'planned'));
@@ -464,7 +473,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=thoracic-anatomy');
+  const response = await fetch('./image-manifest.json?v=barrier-label');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
@@ -475,7 +484,7 @@ async function start() {
       item.append(lessonLink(lesson));
       list.append(item);
     });
-    const heading = index ? index + '. ' + chapter.title + (index > 1 ? ' · Preview' : '') : chapter.title;
+    const heading = index ? index + '. ' + chapter.title + (chapter.sections.every(section => section.plan) ? ' · Preview' : '') : chapter.title;
     group.append(element('h2', heading));
     if (chapter === chapters[0]) group.append(chapterProgress);
     group.append(list);

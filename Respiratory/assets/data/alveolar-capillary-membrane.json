@@ -1,0 +1,306 @@
+{
+  "id": "exchange-membrane",
+  "title": "Explore the alveolar-capillary membrane",
+  "src": "../images/alveolar-sac.webp",
+  "alt": "Cutaway alveolar sac showing individual alveoli opening into a shared airspace.",
+  "caption": "The membrane illustration exaggerates the thickness and separation of layers. The bracket represents the thin anatomical exchange barrier and is not to scale.",
+  "exchangeJourney": {
+    "overview": "./alveolar-sac.json",
+    "wallHotspot": [
+      39.388,
+      87.695,
+      7.031,
+      2.734
+    ],
+    "membrane": {
+      "title": "Alveolar-capillary membrane",
+      "src": "../images/alveolar-capillary-membrane.webp",
+      "size": [1536, 1024],
+      "alt": "Schematic cross-section with alveolar airspace above, epithelial and endothelial layers in the centre, and a curved capillary below.",
+      "intro": "Explore the thin central exchange region, then follow blood flow and the net movement of each gas.",
+      "labels": [
+        {
+          "id": "air",
+          "lines": [
+            "Alveolar airspace"
+          ],
+          "side": "left",
+          "row": 11,
+          "target": [30.469, 18.652],
+          "description": "Ventilation supplies oxygen to this airspace and removes carbon dioxide during expiration."
+        },
+        {
+          "id": "liquid",
+          "lines": [
+            "Surface liquid",
+            "and surfactant"
+          ],
+          "side": "left",
+          "row": 29,
+          "target": [30.404, 34.961],
+          "description": "Oxygen first dissolves in the thin surface liquid. Surfactant reduces surface tension at the air–liquid interface."
+        },
+        {
+          "id": "type1",
+          "lines": [
+            "Type I pneumocyte"
+          ],
+          "side": "left",
+          "row": 44,
+          "target": [34.896, 42.48],
+          "description": "The nucleus bulges into this schematic cell. Its flattened extensions form the thin epithelium that covers most of the alveolar surface."
+        },
+        {
+          "id": "basement",
+          "lines": [
+            "Basement membrane",
+            "region"
+          ],
+          "side": "left",
+          "row": 58,
+          "target": [47.852, 50.684],
+          "description": "The epithelial and endothelial basement membranes lie close together and are frequently fused in the thinnest regions. The illustration does not resolve separate basement membranes."
+        },
+        {
+          "id": "lumen",
+          "lines": [
+            "Capillary lumen"
+          ],
+          "side": "left",
+          "row": 79,
+          "target": [29.688, 76.27],
+          "description": "The lumen is the space inside the capillary through which blood flows."
+        },
+        {
+          "id": "type2",
+          "lines": [
+            "Type II",
+            "pneumocyte"
+          ],
+          "side": "right",
+          "row": 25,
+          "target": [72.266, 29.688],
+          "description": "This rounded cell sits within the epithelial lining. Type II cells produce surfactant and contribute to epithelial repair."
+        },
+        {
+          "id": "endothelium",
+          "lines": [
+            "Capillary",
+            "endothelium"
+          ],
+          "side": "right",
+          "row": 52,
+          "target": [64.258, 56.152],
+          "description": "This flattened cell layer lines the capillary and is the final cellular layer of the anatomical barrier."
+        },
+        {
+          "id": "plasma",
+          "lines": [
+            "Blood plasma"
+          ],
+          "side": "right",
+          "row": 68,
+          "target": [73.112, 68.75],
+          "description": "Plasma is the liquid part of the blood surrounding the red blood cells. Oxygen crosses it after leaving the anatomical barrier."
+        },
+        {
+          "id": "cell",
+          "lines": [
+            "Red blood cell"
+          ],
+          "side": "right",
+          "row": 90,
+          "target": [54.362, 71.68],
+          "description": "Oxygen crosses the red blood cell membrane and cytoplasm, then binds reversibly to haemoglobin."
+        }
+      ],
+      "steps": [
+        {
+          "id": "liquid",
+          "title": "Surface liquid and surfactant",
+          "description": "Oxygen dissolves in the thin alveolar liquid lining before crossing the epithelium.",
+          "shape": [
+            [48.958, 37.695],
+            [57.096, 37.5],
+            [57.161, 40.625],
+            [48.763, 41.406]
+          ]
+        },
+        {
+          "id": "type1",
+          "title": "Type I alveolar epithelium",
+          "description": "Oxygen passes through the flattened cytoplasm of a Type I cell, away from the thicker region containing its nucleus.",
+          "shape": [
+            [48.763, 41.602],
+            [57.161, 40.82],
+            [57.357, 45.605],
+            [48.763, 46.289]
+          ]
+        },
+        {
+          "id": "basement",
+          "title": "Basement membrane region",
+          "description": "The epithelial and endothelial basement membranes are closely associated and frequently fused in thin exchange regions.",
+          "shape": [
+            [48.698, 46.387],
+            [57.227, 45.996],
+            [57.292, 53.125],
+            [48.828, 53.32]
+          ]
+        },
+        {
+          "id": "endothelium",
+          "title": "Capillary endothelium",
+          "description": "Oxygen crosses the thin endothelial cell into the capillary. This marks the blood side of the anatomical barrier.",
+          "shape": [
+            [48.828, 53.516],
+            [57.292, 53.32],
+            [57.161, 56.836],
+            [48.828, 57.031]
+          ]
+        },
+        {
+          "id": "plasma",
+          "title": "Blood plasma",
+          "description": "Once through the barrier, oxygen travels through plasma to the surface of a red blood cell.",
+          "shape": [
+            [51.693, 57.813],
+            [56.12, 57.813],
+            [56.966, 68.359],
+            [52.083, 68.555]
+          ]
+        },
+        {
+          "id": "cell",
+          "title": "Red blood cell membrane and cytoplasm",
+          "description": "Oxygen enters the red blood cell and subsequently binds reversibly to haemoglobin. Plasma and the red blood cell are part of the full route to haemoglobin beyond the anatomical barrier."
+        }
+      ],
+      "barrier": {
+        "line": [
+          [46.875, 39.551],
+          [48.372, 39.551],
+          [48.372, 56.348],
+          [46.875, 56.348]
+        ],
+        "label": [46.68, 48.242],
+        "text": "≈ 0.2–0.6 µm"
+      },
+      "anatomyCell": [54.362, 71.68],
+      "blood": {
+        "top": [
+          [0, 100],
+          [4.232, 92.578],
+          [7.552, 85.059],
+          [11.068, 78.809],
+          [15.43, 71.973],
+          [20.052, 66.895],
+          [24.414, 63.672],
+          [28.776, 62.5],
+          [33.203, 62.402],
+          [38.216, 61.523],
+          [43.424, 59.082],
+          [48.372, 58.008],
+          [52.93, 57.715],
+          [57.357, 57.813],
+          [62.24, 58.789],
+          [66.471, 60.547],
+          [70.443, 60.938],
+          [74.089, 59.961],
+          [77.604, 60.547],
+          [81.38, 62.988],
+          [85.286, 66.113],
+          [89.648, 71.582],
+          [93.75, 75.684],
+          [100, 81.445]
+        ],
+        "bottom": [
+          [0, 100],
+          [4.297, 100],
+          [9.961, 98.535],
+          [14.909, 97.949],
+          [19.401, 99.219],
+          [23.828, 95.703],
+          [28.32, 92.969],
+          [32.617, 90.82],
+          [37.109, 89.844],
+          [42.773, 89.16],
+          [48.372, 88.281],
+          [53.906, 86.523],
+          [58.724, 85.84],
+          [63.281, 86.328],
+          [68.424, 88.281],
+          [73.698, 90.039],
+          [78.581, 90.723],
+          [82.943, 89.648],
+          [87.24, 87.5],
+          [91.406, 86.035],
+          [95.508, 85.84],
+          [100, 87.305]
+        ],
+        "path": [
+          [-3.255, 106.445],
+          [1.302, 98.828],
+          [5.208, 92.871],
+          [9.44, 87.402],
+          [14.453, 82.227],
+          [20.768, 78.125],
+          [27.734, 75.977],
+          [35.221, 75],
+          [42.122, 72.852],
+          [48.307, 71.094],
+          [54.688, 70.605],
+          [60.938, 70.703],
+          [67.578, 73.535],
+          [73.958, 74.219],
+          [80.013, 75.586],
+          [86.003, 78.418],
+          [91.536, 81.836],
+          [96.419, 83.887],
+          [101.563, 85.156]
+        ],
+        "cellCount": 7,
+        "seconds": 10,
+        "cellSize": 6.4,
+        "transfer": [0.405, 0.65]
+      },
+      "gas": {
+        "oxygen": [
+          [51.563, 23.73],
+          [51.823, 34.277],
+          [51.823, 38.965],
+          [52.148, 46.094],
+          [52.865, 50.879],
+          [53.32, 55.078],
+          [54.036, 60.938]
+        ],
+        "carbon": [
+          [58.984, 65.82],
+          [58.594, 58.203],
+          [58.529, 54.785],
+          [58.464, 50.586],
+          [58.138, 45.215],
+          [57.747, 39.16],
+          [58.333, 31.445],
+          [59.245, 26.465]
+        ],
+        "airParticles": [
+          [30.599, 15.332],
+          [34.57, 23.047],
+          [42.318, 17.871],
+          [50.716, 16.699],
+          [58.138, 21.387],
+          [47.852, 27.246],
+          [60.938, 14.355]
+        ],
+        "plasmaParticles": [
+          [27.214, 79.004],
+          [35.677, 66.406],
+          [64.388, 79.785],
+          [77.474, 66.699],
+          [83.398, 83.887]
+        ]
+      }
+    }
+  }
+}

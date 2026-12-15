@@ -43,7 +43,7 @@ export const introduction = {
         {
           "title": "Gas Exchange",
           "question": "What happens when it gets there?",
-          "status": "Preview"
+          "status": "First lesson available"
         },
         {
           "title": "The Mechanics of Breathing",

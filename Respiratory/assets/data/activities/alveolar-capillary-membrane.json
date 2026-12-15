@@ -1,0 +1,153 @@
+{
+  "intro": "Trace oxygen from the alveolar airspace to haemoglobin, then apply the same anatomy to pulmonary fibrosis.",
+  "activities": [
+    {
+      "id": "oxygen-sequence",
+      "type": "sequencing",
+      "title": "Sequence the journey of oxygen",
+      "instructions": "Arrange the structures oxygen encounters, starting from alveolar gas and ending at haemoglobin.",
+      "options": [
+        {
+          "id": "liquid",
+          "label": "Alveolar surface liquid and surfactant"
+        },
+        {
+          "id": "epithelium",
+          "label": "Type I alveolar epithelial cell"
+        },
+        {
+          "id": "basement",
+          "label": "Basement membrane region"
+        },
+        {
+          "id": "endothelium",
+          "label": "Capillary endothelial cell"
+        },
+        {
+          "id": "plasma",
+          "label": "Blood plasma"
+        },
+        {
+          "id": "cell",
+          "label": "Red blood cell membrane and cytoplasm"
+        },
+        {
+          "id": "hb",
+          "label": "Haemoglobin"
+        }
+      ],
+      "answer": [
+        "liquid",
+        "epithelium",
+        "basement",
+        "endothelium",
+        "plasma",
+        "cell",
+        "hb"
+      ],
+      "feedback": {
+        "correct": "You traced oxygen from alveolar gas to haemoglobin.",
+        "incorrect": "Check where the anatomical barrier ends and the route through blood begins."
+      },
+      "explanations": [
+        "Oxygen dissolves in the surface liquid and crosses the Type I epithelium, basement membrane region and capillary endothelium. It then crosses plasma and the red blood cell membrane, travels through the cytoplasm and binds reversibly to haemoglobin."
+      ]
+    },
+    {
+      "id": "barrier-matching",
+      "type": "matching",
+      "title": "Match the structure to its function",
+      "instructions": "Match each structure with its role in the alveolus or the pulmonary capillary.",
+      "prompts": [
+        {
+          "id": "type1",
+          "label": "Type I pneumocyte"
+        },
+        {
+          "id": "type2",
+          "label": "Type II pneumocyte"
+        },
+        {
+          "id": "capillary",
+          "label": "Capillary endothelium"
+        },
+        {
+          "id": "haemoglobin",
+          "label": "Haemoglobin"
+        },
+        {
+          "id": "membrane",
+          "label": "Basement membrane region"
+        }
+      ],
+      "options": [
+        {
+          "id": "thin",
+          "label": "Provides a thin alveolar epithelial surface."
+        },
+        {
+          "id": "surfactant",
+          "label": "Produces surfactant and helps repair the alveolar epithelium."
+        },
+        {
+          "id": "lining",
+          "label": "Forms the thin cellular lining of the capillary."
+        },
+        {
+          "id": "bind",
+          "label": "Binds oxygen reversibly inside red blood cells."
+        },
+        {
+          "id": "support",
+          "label": "Supports the closely associated epithelial and endothelial layers at the interface."
+        }
+      ],
+      "answer": {
+        "type1": "thin",
+        "type2": "surfactant",
+        "capillary": "lining",
+        "haemoglobin": "bind",
+        "membrane": "support"
+      },
+      "feedback": {
+        "correct": "All five structures are matched.",
+        "incorrect": "Review the highlighted matches and try again."
+      },
+      "explanations": [
+        "Type I cells provide the thin epithelial surface. Type II cells produce surfactant and help repair the epithelium. The basement membrane region and endothelium complete the anatomical interface. Haemoglobin binds oxygen inside red blood cells."
+      ]
+    },
+    {
+      "id": "fibrosis-reasoning",
+      "type": "scenario",
+      "title": "Apply your understanding to pulmonary fibrosis",
+      "instructions": "Choose the explanation that best accounts for the finding.",
+      "scenario": "A patient with pulmonary fibrosis has impaired oxygen transfer even though air reaches the alveoli.",
+      "prompt": "How can fibrosis impair oxygen transfer in this situation?",
+      "options": [
+        {
+          "id": "distance",
+          "label": "Thickened tissue increases the distance oxygen must diffuse."
+        },
+        {
+          "id": "pressure",
+          "label": "Oxygen flows through the membrane as part of the same bulk airflow that ventilates the alveolus.",
+          "feedback": "Ventilation moves gas into the alveolus. Oxygen crosses the exchange interface by diffusion."
+        },
+        {
+          "id": "haemoglobin",
+          "label": "Oxygen binds to haemoglobin while it is still in the alveolar airspace.",
+          "feedback": "Haemoglobin is inside red blood cells. Oxygen must cross the barrier and enter blood before binding."
+        }
+      ],
+      "answer": "distance",
+      "feedback": {
+        "correct": "A thicker barrier lengthens the diffusion path.",
+        "incorrect": "Distinguish delivery of gas to the alveolus from transfer into the blood."
+      },
+      "explanations": [
+        "Fibrotic changes can lengthen the path from alveolar gas to capillary blood. This can limit oxygen transfer even when air reaches the alveoli. Other mechanisms, including uneven ventilation and perfusion, can also affect oxygenation in fibrosis."
+      ]
+    }
+  ]
+}

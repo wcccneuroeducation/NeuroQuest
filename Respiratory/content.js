@@ -5,6 +5,7 @@ import { tracheaContent } from './trachea-content.js';
 import { alveolarContent } from './alveolar-content.js';
 import { thoracicLesson } from './thoracic-lesson.js';
 import { chapter01 } from './resources/chapter-01.js';
+import { membraneLesson } from './membrane-content.js';
 
 export const chapters = [
   {
@@ -174,15 +175,14 @@ export const chapters = [
   },
   {
     title: 'Gas Exchange',
-    memoryAid: 'Recall the factors governing diffusion and alveolar stability.',
     sections: [
+      membraneLesson,
       {
-        id: 'exchange-surface', title: 'The alveolar-capillary membrane',
-        objective: 'Relate the structure of the alveolar-capillary interface to efficient gas transfer.',
-        plan: ['Alveolar wall, type I pneumocytes and the thin exchange barrier', 'Type II pneumocytes and alveolar macrophages', 'Pulmonary capillaries and pulmonary circulation', 'Fick’s law and the effects of surface area, diffusion distance and partial pressure gradients', 'Oxygen and carbon dioxide diffusion, partial pressures in kPa and haemoglobin-bound oxygen'],
-        clinical: 'Compare how pulmonary oedema, pneumonia and ARDS can alter the available exchange surface, diffusion distance or matching of ventilation to perfusion.',
-        images: ['exchange-membrane', 'gas-diffusion', 'pulmonary-circulation'],
-        activities: ['Alveolar gas exchange animation']
+        id: 'science-of-diffusion', title: 'The science of diffusion',
+        objective: 'Relate diffusion distance, exchange surface and partial pressure gradients to gas transfer.',
+        plan: ['Partial pressures and Dalton’s law', 'Fick’s law and the factors that influence diffusion', 'Oxygen and carbon dioxide gradients in the lungs'],
+        clinical: 'Explore how fibrosis, oedema and emphysema can affect the exchange surface or diffusion distance.',
+        images: ['gas-diffusion']
       },
       {
         id: 'surfactant', title: 'Surfactant and alveolar stability',
@@ -190,6 +190,25 @@ export const chapters = [
         plan: ['Type II pneumocytes as the source of surfactant', 'Surface tension at the air–liquid interface', 'Laplace’s law as a simplified spherical model and the limits of applying it to interconnected alveoli', 'Alveolar stability and the effects of losing aerated units'],
         clinical: 'Connect impaired alveolar stability to atelectasis and surfactant dysfunction in ARDS.',
         images: ['surfactant'], activities: ['Surfactant and alveolar stability demonstration']
+      },
+      {
+        id: 'pulmonary-circulation', title: 'Pulmonary circulation',
+        objective: 'Trace pulmonary blood flow from the right ventricle to the left atrium.',
+        plan: ['Pulmonary arteries, capillaries and veins', 'Perfusion of the exchange surface'],
+        clinical: 'Consider how interrupted pulmonary blood flow reduces the blood available for gas exchange.',
+        images: ['pulmonary-circulation']
+      },
+      {
+        id: 'ventilation-and-perfusion', title: 'Ventilation and perfusion',
+        objective: 'Relate regional delivery of gas and blood to effective exchange.',
+        plan: ['Matching alveolar ventilation and capillary perfusion', 'Low and high ventilation–perfusion relationships', 'Shunt and dead space'],
+        clinical: 'Explore how uneven ventilation or perfusion can impair oxygenation.'
+      },
+      {
+        id: 'gas-transport', title: 'Gas transport in the blood',
+        objective: 'Describe how blood carries oxygen and carbon dioxide.',
+        plan: ['Dissolved oxygen and haemoglobin-bound oxygen', 'Oxygen saturation and oxygen content', 'Forms of carbon dioxide transport'],
+        clinical: 'Distinguish oxygen saturation from the amount of oxygen carried in blood.'
       }
     ]
   },

@@ -296,7 +296,7 @@
               "barrier"
             ],
             "side": "right",
-            "row": 96,
+            "row": 93,
             "target": [43.153, 80.036],
             "description": "Gases cross the alveolar epithelium, basement membrane region and capillary endothelium. The bracket marks the combined barrier because these layers are not individually resolved in this artwork.",
             "kind": "cells"
