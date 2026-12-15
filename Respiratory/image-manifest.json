@@ -84,7 +84,7 @@
     "title": "Bronchial tree",
     "description": "Explore a representative branching pathway from the trachea to the terminal bronchioles.",
     "filename": "bronchial-tree.webp",
-    "viewer": "./assets/data/bronchial-tree.json",
+    "viewer": "./assets/data/bronchial-tree.json?v=anatomy-modes",
     "aspectRatio": "1179:1334",
     "caption": "The conducting zone ends at the terminal bronchioles.",
     "alt": "A cutaway trachea dividing into two main bronchi and progressively finer branches across both lungs."

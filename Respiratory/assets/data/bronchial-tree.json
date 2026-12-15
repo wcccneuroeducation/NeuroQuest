@@ -4,6 +4,20 @@
   "src": "../images/bronchial-tree.webp",
   "alt": "A cutaway trachea dividing into two main bronchi and progressively finer branches across both lungs.",
   "caption": "Follow one representative pathway through the branching network. The schematic shows selected branches and compresses many intermediate generations.",
+  "anatomy": {
+    "note": "The schematic compresses many intermediate generations. The labels identify representative branch regions and distal tips.",
+    "labels": [
+      {"lines":["Trachea"],"box":[4,13,24,5],"target":[41.985,14.093]},
+      {"lines":["Carina"],"box":[44,51,14,4.5],"target":[51.06,42.954]},
+      {"lines":["Right main","bronchus"],"box":[2,29,27,7],"target":[40.712,46.177]},
+      {"lines":["Left main","bronchus"],"box":[62,21,27,7],"target":[60.051,45.652]},
+      {"lines":["Lobar bronchi"],"box":[73,33,25,5],"target":[70.144,48.651]},
+      {"lines":["Segmental","bronchi"],"box":[1,39,20,7],"target":[25.7,50.975]},
+      {"lines":["Smaller bronchi"],"box":[40.5,82,23,5],"target":[63.444,73.838]},
+      {"lines":["Bronchioles"],"box":[39,88,21,5],"target":[34.606,84.858]},
+      {"lines":["Representative","terminal bronchioles"],"box":[35,94,32,5.5],"target":[81.425,94.828]}
+    ]
+  },
   "bronchialJourney": {
     "secondsPerStage": 4,
     "travelSeconds": 2.7,
@@ -24,7 +38,7 @@
         "diameter": 20,
         "wall": "c-ring",
         "width": 8,
-        "labelAt": [4, 19],
+        "callout": {"lines":["Trachea"],"box":[4,19,24,5],"alongPath":0.31},
         "description": "The trachea provides a large conducting airway supported by C-shaped cartilage. The posterior membranous wall closes the gap behind the rings, and respiratory epithelium lines the lumen.",
         "path": [
           [47.328, 8.396],
@@ -45,7 +59,7 @@
         "diameter": 12,
         "wall": "support",
         "width": 8,
-        "labelAt": [65, 25],
+        "callout": {"lines":["Main bronchi"],"box":[70,28,26,5],"alongPath":0.53},
         "description": "The trachea divides into two main bronchi, distributing air to both lungs. The right main bronchus is generally wider, shorter and more vertical than the left. Cartilage supports the walls, which also contain smooth muscle.",
         "path": [
           [50.975, 44.003],
@@ -62,7 +76,7 @@
         "diameter": 6,
         "wall": "plates",
         "width": 6,
-        "labelAt": [3, 28],
+        "callout": {"lines":["Lobar and","segmental bronchi"],"box":[40,51,25,6],"alongPath":0.24},
         "description": "The bronchi repeatedly divide to distribute air to individual lobes and bronchopulmonary segments. Airway numbers increase, individual diameters decrease, and cartilage support transitions towards irregular plates.",
         "path": [
           [68.278, 52.774],
@@ -77,7 +91,7 @@
         "diameter": 3,
         "wall": "small-plates",
         "width": 5,
-        "labelAt": [65, 34],
+        "callout": {"lines":["Smaller bronchi"],"box":[43,69,22,5],"alongPath":0.45},
         "description": "Cartilage plates become smaller and less prominent. Smooth muscle still helps regulate airway diameter.",
         "path": [
           [74.64, 61.469],
@@ -92,7 +106,7 @@
         "diameter": 1.5,
         "wall": "muscle",
         "width": 3,
-        "labelAt": [4, 9],
+        "callout": {"lines":["Bronchioles"],"box":[46,81,20,5],"alongPath":0.52},
         "description": "Bronchioles lack cartilage. Their calibre depends on smooth muscle tone, support from surrounding lung tissue and lung volume.",
         "path": [
           [80.237, 70.765],
@@ -108,7 +122,7 @@
         "diameter": 0.5,
         "wall": "muscle",
         "width": 2,
-        "labelAt": [65, 12],
+        "callout": {"lines":["Terminal","bronchioles"],"box":[43,94,22,5.5],"alongPath":0.97},
         "description": "Terminal bronchioles mark the end of the conducting zone. They deliver gas towards the respiratory bronchioles, where gas exchange begins.",
         "path": [
           [83.63, 81.109],

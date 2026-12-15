@@ -39,6 +39,39 @@ function arc(radius, start, end) {
   return `M${point(start)} A${radius},${radius} 0 ${end - start > 180 ? 1 : 0} 1 ${point(end)}`;
 }
 
+function airwayAnnotation(point, arrowId) {
+  const leaderShadow = svg('line', { class: 'bronchial-leader-shadow' });
+  const leader = svg('line', { class: 'bronchial-leader', 'marker-end': `url(#${arrowId})` });
+  const rect = svg('rect', { rx: 9, class: 'bronchial-callout-box' });
+  const text = svg('text', { class: 'bronchial-callout-text' });
+  const group = svg('g');
+  group.append(leaderShadow, leader, rect, text);
+  return {
+    group,
+    place({ box, lines }, [targetX, targetY]) {
+      const [x, y] = point(box);
+      const [width, height] = point(box.slice(2));
+      const cx = x + width / 2;
+      const cy = y + height / 2;
+      const dx = targetX - cx;
+      const dy = targetY - cy;
+      const edge = 1 / Math.max(1, Math.abs(dx) / (width / 2), Math.abs(dy) / (height / 2));
+      for (const line of [leaderShadow, leader]) {
+        line.setAttribute('x1', cx + dx * edge);
+        line.setAttribute('y1', cy + dy * edge);
+        line.setAttribute('x2', targetX);
+        line.setAttribute('y2', targetY);
+      }
+      for (const [key, value] of Object.entries({ x, y, width, height })) rect.setAttribute(key, value);
+      text.replaceChildren(...lines.map((line, index) => {
+        const span = svg('tspan', { x: cx, y: cy + (index - (lines.length - 1) / 2) * 29 });
+        span.textContent = line;
+        return span;
+      }));
+    }
+  };
+}
+
 function createCrossSection() {
   const drawing = svg('svg', { viewBox: '0 0 200 200', 'aria-hidden': 'true' });
   const crossSection = svg('g', { transform: 'translate(100 100)' });
@@ -75,7 +108,7 @@ function createCrossSection() {
   };
 }
 
-export function mountBronchialViewer({ config, viewer, stage, svg: overlay, point, control }) {
+export function mountBronchialViewer({ config, viewer, stage, svg: overlay, point, control, prefix }) {
   const { stages, secondsPerStage, travelSeconds, secondaryMainPath } = config.bronchialJourney;
   const totalTime = stages.length * secondsPerStage;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,11 +126,22 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
   inset.append(crossSection.drawing, airwayTitle, diameter, scaleText, wallKey, magnify);
   layout.append(stage, inset);
 
+  const arrowId = prefix + '-bronchial-arrow';
+  const defs = svg('defs');
+  const arrow = svg('marker', {
+    id: arrowId, viewBox: '0 0 14 12', refX: 13, refY: 6,
+    markerWidth: 14, markerHeight: 12, markerUnits: 'userSpaceOnUse', orient: 'auto'
+  });
+  arrow.append(svg('path', { d: 'M1 1 L13 6 L1 11 Z', fill: cyan, stroke: '#03101b', 'stroke-width': 1 }));
+  defs.append(arrow);
+  const anatomyLabels = svg('g');
+  for (const annotation of config.anatomy.labels) {
+    const item = airwayAnnotation(point, arrowId);
+    item.place(annotation, point(annotation.target));
+    anatomyLabels.append(item.group);
+  }
   const routes = svg('g');
-  const routeLabel = svg('g', { class: 'bronchial-route-label' });
-  const labelBox = svg('rect', { rx: 8, width: 280, height: 42, fill: '#071d31', stroke: cyan, 'stroke-width': 2 });
-  const labelText = svg('text', { x: 140, y: 27, 'text-anchor': 'middle', 'font-size': 19, fill: '#fff' });
-  routeLabel.append(labelBox, labelText);
+  const routeLabel = airwayAnnotation(point, arrowId);
   const pulse = svg('circle', { fill: '#d9fcff', class: 'bronchial-pulse' });
   const path = points => 'M' + points.join(' L');
   const stageRoutes = stages.map(entry => {
@@ -108,8 +152,17 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
   const secondary = svg('path', { d: path(secondaryMainPath.map(point)), fill: 'none', stroke: cyan, 'stroke-width': 5,
     'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .62 });
   routes.append(activePath, secondary, pulse);
-  overlay.append(routes, routeLabel);
+  overlay.append(defs, routes, routeLabel.group, anatomyLabels);
 
+  const modeControls = node('div', undefined, 'anatomy-controls');
+  modeControls.setAttribute('role', 'group');
+  modeControls.setAttribute('aria-label', 'Bronchial tree viewing mode');
+  const anatomyButton = control('Anatomy');
+  const journeyButton = control('Journey of a breath');
+  modeControls.append(anatomyButton, journeyButton);
+  const anatomyNote = node('p', config.anatomy.note);
+  const anatomyKey = node('ul', undefined, 'bronchial-accessible-key');
+  for (const { lines } of config.anatomy.labels) anatomyKey.append(node('li', lines.join(' ')));
   const selector = node('div', undefined, 'anatomy-controls bronchial-stage-selector');
   selector.setAttribute('role', 'group');
   selector.setAttribute('aria-label', 'Bronchial tree stages');
@@ -141,6 +194,7 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
   let lastTime;
   let magnified = false;
   let showLabels = true;
+  let journey = false;
   let renderedIndex = -1;
   let displayedDiameter = stages[0].diameter;
   let displayedReveal = 1;
@@ -168,6 +222,19 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
       : 'Relative-size view · dashed line shows the tracheal lumen diameter';
   }
 
+  function setMode(isJourney) {
+    if (journey && !isJourney) stop();
+    journey = isJourney;
+    anatomyButton.setAttribute('aria-pressed', String(!journey));
+    journeyButton.setAttribute('aria-pressed', String(journey));
+    layout.classList.toggle('bronchial-anatomy-layout', !journey);
+    for (const element of [direction, selector, inset, controls, speedControl, detail, motionNote]) element.hidden = !journey;
+    anatomyNote.hidden = anatomyKey.hidden = journey;
+    routes.classList.toggle('is-hidden', !journey);
+    anatomyLabels.classList.toggle('is-hidden', journey);
+    routeLabel.group.classList.toggle('is-hidden', !journey || !showLabels);
+  }
+
   function draw(stageTime, transitional) {
     const entry = stages[index];
     if (renderedIndex !== index) {
@@ -176,8 +243,7 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
       activePath.setAttribute('stroke-width', entry.width);
       pulse.setAttribute('r', Math.max(1.35, entry.width * .55));
       secondary.classList.toggle('is-hidden', index !== 1);
-      routeLabel.setAttribute('transform', `translate(${point(entry.labelAt).join(' ')})`);
-      labelText.textContent = entry.label;
+      routeLabel.place(entry.callout, stageRoutes[index].position(entry.callout.alongPath));
       airwayTitle.textContent = entry.label;
       diameter.textContent = `Approximately ${entry.diameter} mm internal diameter`;
       cartilageKey.hidden = entry.wall === 'muscle';
@@ -222,7 +288,7 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
   }
 
   function start() {
-    if (frame !== undefined || reduced.matches) return;
+    if (!journey || frame !== undefined || reduced.matches) return;
     if (elapsed >= totalTime) select(0);
     frame = requestAnimationFrame(tick);
     updateControls();
@@ -240,11 +306,14 @@ export function mountBronchialViewer({ config, viewer, stage, svg: overlay, poin
   });
   toggleLabels.addEventListener('click', () => {
     showLabels = !showLabels;
-    routeLabel.classList.toggle('is-hidden', !showLabels);
+    routeLabel.group.classList.toggle('is-hidden', !journey || !showLabels);
     toggleLabels.textContent = showLabels ? 'Hide anatomical labels' : 'Show anatomical labels';
   });
+  anatomyButton.addEventListener('click', () => setMode(false));
+  journeyButton.addEventListener('click', () => setMode(true));
   for (const button of [play, pause]) button.classList.add('anatomy-motion-control');
   controls.append(play, pause, restart, previous, next, toggleLabels);
-  viewer.append(direction, selector, layout, controls, speedControl, detail, motionNote);
+  viewer.append(modeControls, direction, selector, layout, anatomyNote, anatomyKey, controls, speedControl, detail, motionNote);
   draw(0, false);
+  setMode(false);
 }

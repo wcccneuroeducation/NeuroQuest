@@ -1,5 +1,5 @@
 import { chapters } from './content.js?v=bronchial-tree';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=bronchial-tree';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=anatomy-modes';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
@@ -436,7 +436,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=bronchial-tree');
+  const response = await fetch('./image-manifest.json?v=bronchial-anatomy');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

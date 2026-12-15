@@ -190,7 +190,17 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .bronchial-legend-area { color: #56dcff; }
 .bronchial-legend-velocity { color: #ffbf69; }
 .bronchial-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: start; gap: .6rem; }
+.bronchial-anatomy-layout { grid-template-columns: minmax(0, 1fr); }
 .bronchial-stage, .bronchial-stage > img { background: #000; }
+.bronchial-accessible-key {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .bronchial-inset { display: grid; padding: .65rem; gap: .4rem; text-align: center; }
 .bronchial-inset svg { display: block; width: 100%; max-width: 13rem; margin-inline: auto; }
 .bronchial-inset h4, .bronchial-inset p { margin: 0; }
@@ -201,7 +211,18 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .bronchial-wall-lining { color: #d19dff; }
 .bronchial-wall-muscle { color: #ff99bb; }
 .bronchial-stage-selector button[aria-current="step"] { background: var(--button); border-color: var(--button); color: var(--on-button); }
-.bronchial-route-label, .bronchial-pulse { filter: drop-shadow(0 0 4px #55ddff); }
+.bronchial-callout-box { fill: #071d31; stroke: #55ddff; stroke-width: 2.5; }
+.bronchial-callout-text {
+  fill: #fff;
+  font-size: 28px;
+  font-weight: 650;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.bronchial-leader, .bronchial-leader-shadow { stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bronchial-leader { stroke: #55ddff; stroke-width: 1.6; }
+.bronchial-leader-shadow { stroke: #06101c; stroke-width: 3.5; }
+.bronchial-pulse { filter: drop-shadow(0 0 4px #55ddff); }
 .bronchial-detail p { margin: .25rem 0; }
 .bronchial-detail h4 { margin: .65rem 0 .2rem; }
 .bronchial-clinical-sequence { display: flex; flex-wrap: wrap; gap: .4rem .75rem; padding-inline-start: 1.35rem; }
