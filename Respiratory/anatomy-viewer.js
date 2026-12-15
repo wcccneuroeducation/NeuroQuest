@@ -1,6 +1,7 @@
 import { mountNasalViewer } from './nasal-viewer.js';
 import { mountTurbinateViewer } from './turbinate-viewer.js';
 import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-controls';
+import { mountTracheaViewer } from './trachea-viewer.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
@@ -77,6 +78,10 @@ function createViewer(config, image, configUrl) {
     });
     marker.append(svgElement('path', { d: 'M0 0 L10 5 L0 10 Z', fill: colors.arrow }));
     defs.append(gradient, marker);
+  }
+  if (config.mucociliary) {
+    mountTracheaViewer({ config, configUrl, viewer, stage, svg, prefix, point, svgElement, control, annotationLabel });
+    return viewer;
   }
   if (config.larynx) {
     mountPharynxViewer({ config, configUrl, viewer, stage, svg, prefix, width, height, point, svgElement, control, annotationLabel, curvedPath });

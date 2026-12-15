@@ -140,6 +140,24 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .anatomy-stage { position: relative; isolation: isolate; border-radius: .65rem; background: var(--image); box-shadow: var(--shadow); }
 .anatomy-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .anatomy-stage .is-hidden { display: none; }
+.mucociliary-viewer { min-width: 0; }
+.mucociliary-viewer > h4 { scroll-margin-top: 1rem; }
+.mucociliary-viewer > h4:focus { outline: 2px solid var(--link); outline-offset: .2rem; }
+.mucociliary-figure { display: grid; gap: .65rem; }
+.mucociliary-figure > :is(h4, p) { margin: 0; }
+.trachea-stage { width: min(100%, 40rem); margin-inline: auto; }
+.trachea-stage, .mucociliary-stage { background: #000; overflow: hidden; }
+.mucociliary-stage > img { display: block; width: 100%; height: auto; border-radius: 0; }
+.mucociliary-zoom { pointer-events: auto; cursor: pointer; fill: #171226; }
+.mucociliary-statuses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .5rem;
+  padding-top: .6rem;
+}
+.mucociliary-statuses .lab-display { padding: .55rem .65rem; }
+.mucociliary-statuses span { color: var(--lab-muted); font-size: .85rem; }
+.mucociliary-value { color: var(--lab-cyan); }
 .pharynx-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

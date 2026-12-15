@@ -1,5 +1,5 @@
-import { chapters } from './content.js?v=pharynx-larynx';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=swallow-controls';
+import { chapters } from './content.js?v=mucociliary';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=mucociliary';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
@@ -267,6 +267,14 @@ function renderChapterContent(lesson, illustrations) {
         article.append(details);
       }
       for (const feature of notes.features ?? []) article.append(learningFeature(element, feature));
+      if (notes.previous) {
+        const previous = lessons.find(section => section.id === notes.previous.id);
+        if (previous) {
+          const link = element('p');
+          link.append(lessonLink(previous, notes.previous.text));
+          article.append(link);
+        }
+      }
       if (notes.reflection) article.append(renderReflection(notes.reflection));
       if (notes.takeaway) article.append(renderEssentialTakeaway(notes.takeaway));
     }
@@ -410,7 +418,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=matched-pharynx-frames');
+  const response = await fetch('./image-manifest.json?v=trachea-remap');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

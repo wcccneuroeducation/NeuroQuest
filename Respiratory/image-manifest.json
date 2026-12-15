@@ -72,11 +72,12 @@
   {
     "id": "trachea",
     "title": "Trachea and mucociliary escalator",
-    "description": "Label cartilage, posterior wall and carina, with a magnified inset showing cilia moving mucus upwards.",
+    "description": "Explore the tracheal structures and compare how four physiological conditions affect mucociliary clearance.",
     "filename": "trachea.webp",
-    "aspectRatio": "4:3",
+    "viewer": "./assets/data/trachea.json?v=trachea-remap",
+    "aspectRatio": "1179:1334",
     "caption": "Cilia move mucus towards the pharynx.",
-    "alt": "Tracheal rings and carina with an inset showing cilia carrying mucus upwards."
+    "alt": "Cutaway trachea with blue cartilage rings, a purple lining and a pink posterior wall. The patient's right main bronchus is on the left of the image."
   },
   {
     "id": "bronchial-tree",

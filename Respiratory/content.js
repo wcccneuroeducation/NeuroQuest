@@ -1,6 +1,7 @@
 import { turbinateContent } from './turbinate-content.js';
 import { airflowContent } from './airflow-content.js';
 import { pharynxContent } from './pharynx-content.js';
+import { tracheaContent } from './trachea-content.js';
 
 export const chapters = [
   {
@@ -112,7 +113,7 @@ export const chapters = [
         }
       },
       {
-        id: 'trachea', title: 'Trachea', minutes: 4,
+        id: 'trachea', title: 'Trachea', minutes: 6,
         objective: 'Connect tracheal support and mucus clearance to the effects of an artificial airway.',
         topics: [
           ['A supported airway', 'The trachea extends from the larynx to the carina, where it divides into the main bronchi. C-shaped cartilage rings help keep the lumen open. The membranous posterior wall lies next to the oesophagus and contains trachealis smooth muscle, which can narrow the lumen during cough.'],
@@ -122,6 +123,7 @@ export const chapters = [
         clinical: 'An endotracheal tube changes glottic closure and can impair effective cough and secretion clearance. Suction can remove retained secretions from the artificial airway. Contact near the carina can provoke coughing.',
         summary: 'Cartilage maintains patency while cilia and cough move material out of the trachea.',
         images: ['trachea'],
+        figureNotes: { trachea: tracheaContent },
         check: {
           prompt: 'Why can secretions accumulate despite a patent endotracheal tube?',
           options: [
