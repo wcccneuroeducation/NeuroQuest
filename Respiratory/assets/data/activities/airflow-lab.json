@@ -1,0 +1,347 @@
+{
+  "intro": [
+    "You have explored the scientific principles that influence airflow through the respiratory system.",
+    "Now it is your opportunity to put these principles into practice.",
+    "Enter the Respiratory Lab to investigate airflow patterns, experiment with pressure and resistance, and apply your understanding to clinical situations."
+  ],
+  "activities": [
+    {
+      "id": "investigator",
+      "title": "Airflow Investigator",
+      "subtitle": "Predict where airflow may become disturbed",
+      "card": "Predict where disturbed airflow may develop."
+    },
+    {
+      "id": "pressure",
+      "title": "The Pressure Challenge",
+      "subtitle": "Can you restore airflow?",
+      "card": "Experiment with the relationship between pressure, resistance and airflow."
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical Detective",
+      "subtitle": "Apply your understanding",
+      "card": "Apply your understanding to clinical situations."
+    }
+  ],
+  "investigator": {
+    "prompt": "Where would you expect disturbed airflow or recirculation to develop under suitable flow conditions?",
+    "note": "The development of turbulence depends on airflow rate, airway geometry and gas properties. These illustrations show possible patterns.",
+    "cases": [
+      {
+        "title": "Straight, unobstructed airway",
+        "shape": "M30 45H570V135H30Z",
+        "answer": "none",
+        "explanation": "In the stated laminar conditions, the straight tube has no feature that would cause a local region of separation or recirculation.",
+        "eddy": null,
+        "options": [
+          {
+            "id": "upstream",
+            "label": "Near the inlet",
+            "x": 16,
+            "y": 50
+          },
+          {
+            "id": "centre",
+            "label": "In the middle",
+            "x": 49,
+            "y": 50
+          },
+          {
+            "id": "downstream",
+            "label": "Near the outlet",
+            "x": 73,
+            "y": 57
+          },
+          {
+            "id": "none",
+            "label": "No localised disturbance"
+          }
+        ]
+      },
+      {
+        "title": "Localised constriction",
+        "shape": "M30 45H215Q260 45 280 73H310Q334 45 380 45H570V135H380Q334 135 310 107H280Q260 135 215 135H30Z",
+        "answer": "downstream",
+        "explanation": "Gas accelerates through the narrowing. As it enters the wider region downstream, the jet may separate from the walls and leave regions of recirculation.",
+        "eddy": [
+          388,
+          108
+        ],
+        "options": [
+          {
+            "id": "upstream",
+            "label": "Before the change",
+            "x": 16,
+            "y": 50
+          },
+          {
+            "id": "centre",
+            "label": "At the centre",
+            "x": 49,
+            "y": 50
+          },
+          {
+            "id": "downstream",
+            "label": "Beyond the change",
+            "x": 73,
+            "y": 57
+          },
+          {
+            "id": "none",
+            "label": "No localised disturbance"
+          }
+        ]
+      },
+      {
+        "title": "Sudden increase in diameter",
+        "shape": "M30 68H290V35H570V145H290V112H30Z",
+        "answer": "downstream",
+        "explanation": "An abrupt expansion can separate the flow from the wall. Under suitable flow conditions, eddies may develop just beyond the step.",
+        "eddy": [
+          342,
+          118
+        ],
+        "options": [
+          {
+            "id": "upstream",
+            "label": "Before the change",
+            "x": 16,
+            "y": 50
+          },
+          {
+            "id": "centre",
+            "label": "At the centre",
+            "x": 49,
+            "y": 50
+          },
+          {
+            "id": "downstream",
+            "label": "Beyond the change",
+            "x": 73,
+            "y": 57
+          },
+          {
+            "id": "none",
+            "label": "No localised disturbance"
+          }
+        ]
+      },
+      {
+        "title": "Irregular secretion deposit",
+        "shape": "M30 45H220Q237 57 247 54L269 72L286 66L315 84L332 60L355 45H570V135H30Z",
+        "answer": "downstream",
+        "explanation": "Flow deflected around the irregular deposit can leave a wake downstream. Mixing and recirculation may develop there.",
+        "eddy": [
+          408,
+          72
+        ],
+        "options": [
+          {
+            "id": "upstream",
+            "label": "Before the change",
+            "x": 16,
+            "y": 50
+          },
+          {
+            "id": "centre",
+            "label": "At the centre",
+            "x": 49,
+            "y": 50
+          },
+          {
+            "id": "downstream",
+            "label": "Beyond the change",
+            "x": 73,
+            "y": 57
+          },
+          {
+            "id": "none",
+            "label": "No localised disturbance"
+          }
+        ]
+      }
+    ]
+  },
+  "pressure": {
+    "referenceDiameter": 8,
+    "target": 100,
+    "tolerance": 5,
+    "gauge": {
+      "min": 0,
+      "max": 18,
+      "major": 3,
+      "minor": 1,
+      "decimals": 2,
+      "title": "Driving pressure",
+      "units": "relative pressure",
+      "colour": "#FFB454"
+    },
+    "pressureControl": {
+      "min": 0,
+      "max": 18,
+      "step": 0.05,
+      "decimals": 2,
+      "title": "Adjust driving pressure",
+      "units": "relative pressure"
+    },
+    "diameterControl": {
+      "min": 4,
+      "max": 8,
+      "step": 0.25,
+      "decimals": 2,
+      "title": "Available airway diameter",
+      "units": "mm"
+    },
+    "displays": {
+      "flow": {
+        "title": "Volumetric airflow",
+        "units": "%",
+        "decimals": 2,
+        "reference": "Original airflow 100%",
+        "colour": "#43DCFF"
+      },
+      "resistance": {
+        "title": "Resistance",
+        "units": "× original",
+        "decimals": 2,
+        "reference": "Original resistance 1×",
+        "colour": "#E5EDF5"
+      }
+    },
+    "levels": [
+      {
+        "title": "Restore airflow",
+        "scenario": "The original internal diameter was 8 mm. The airway has narrowed to 6 mm and the driving pressure is unchanged. Adjust the pressure to restore the original airflow.",
+        "diameter": 6,
+        "pressure": 1,
+        "success": "You have restored airflow by increasing the pressure difference. The airway remains narrowed, so the extra pressure is overcoming increased resistance."
+      },
+      {
+        "title": "When pressure cannot increase",
+        "scenario": "The available diameter has fallen from 8 mm to 4 mm. Driving pressure stays at its original value.",
+        "prompt": "What will happen to volumetric airflow?",
+        "options": [
+          {
+            "id": "0",
+            "label": "Airflow increases."
+          },
+          {
+            "id": "1",
+            "label": "Airflow remains unchanged."
+          },
+          {
+            "id": "2",
+            "label": "Airflow decreases slightly."
+          },
+          {
+            "id": "3",
+            "label": "Airflow decreases substantially."
+          }
+        ],
+        "answer": "3",
+        "explanation": "When pressure stays the same, increased resistance reduces the volume of gas passing through the airway. Narrowing also reduces mean gas velocity in this experiment.",
+        "diameter": 4,
+        "pressure": 1
+      },
+      {
+        "title": "Addressing the resistance",
+        "scenario": "The airway is 4 mm wide and relative driving pressure is 16, giving the original airflow. First restore the available airway diameter while pressure stays fixed. Then restore the original airflow by adjusting pressure.",
+        "diameter": 4,
+        "pressure": 16,
+        "success": "Increasing pressure is one way to overcome reduced airflow. Restoring airway patency reduces resistance and therefore reduces the pressure difference required to maintain airflow. We will revisit this in respiratory care and mechanical ventilation."
+      }
+    ],
+    "summary": [
+      "Increased resistance requires a greater pressure difference to maintain airflow.",
+      "If pressure difference remains unchanged, increased resistance reduces airflow.",
+      "Reducing resistance decreases the pressure required to maintain airflow."
+    ]
+  },
+  "clinical": [
+    {
+      "title": "Secretions",
+      "scenario": "A mechanically ventilated patient develops an accumulation of secretions within their endotracheal tube.",
+      "prompt": "Which physiological change would you expect?",
+      "options": [
+        {
+          "id": "0",
+          "label": "Increased resistance to airflow."
+        },
+        {
+          "id": "1",
+          "label": "Reduced resistance to airflow."
+        },
+        {
+          "id": "2",
+          "label": "Increased pulmonary perfusion."
+        }
+      ],
+      "answer": "0",
+      "explanation": "Secretions reduce the available internal diameter of the endotracheal tube. This increases resistance and may increase the pressure difference required to maintain airflow."
+    },
+    {
+      "title": "Bronchoconstriction",
+      "scenario": "A patient develops bronchoconstriction during an acute asthma exacerbation.",
+      "prompt": "Why might the patient need to work harder to breathe?",
+      "options": [
+        {
+          "id": "0",
+          "label": "A smaller pressure difference maintains the same airflow."
+        },
+        {
+          "id": "1",
+          "label": "A greater pressure difference is required to overcome increased airway resistance."
+        },
+        {
+          "id": "2",
+          "label": "Airway narrowing reduces resistance."
+        }
+      ],
+      "answer": "1",
+      "explanation": "Bronchoconstriction reduces airway diameter, increasing resistance. The respiratory muscles may need to generate a greater pressure difference to maintain airflow."
+    },
+    {
+      "title": "Limited driving pressure",
+      "scenario": "An airway becomes narrower, but the available driving pressure remains unchanged.",
+      "prompt": "What happens to volumetric airflow?",
+      "options": [
+        {
+          "id": "0",
+          "label": "Volumetric airflow stays the same."
+        },
+        {
+          "id": "1",
+          "label": "Volumetric airflow increases."
+        },
+        {
+          "id": "2",
+          "label": "Volumetric airflow decreases."
+        }
+      ],
+      "answer": "2",
+      "explanation": "The available pressure difference has not increased sufficiently to overcome the additional resistance."
+    },
+    {
+      "title": "Artificial airway obstruction",
+      "scenario": "A mechanically ventilated patient requires progressively higher inspiratory pressures to achieve the same tidal volume.",
+      "prompt": "Could increased resistance within the artificial airway contribute to this change?",
+      "options": [
+        {
+          "id": "0",
+          "label": "Yes. It is one possible contributor."
+        },
+        {
+          "id": "1",
+          "label": "Yes. This pressure change confirms obstruction."
+        },
+        {
+          "id": "2",
+          "label": "No. Resistance cannot affect the pressure required."
+        }
+      ],
+      "answer": "0",
+      "explanation": "Secretions or another obstruction may increase resistance within the artificial airway. Increased inspiratory pressure may also reflect changes in respiratory system compliance, patient effort or other factors. We will explore how to distinguish these possibilities later in the programme."
+    }
+  ]
+}

@@ -1,4 +1,34 @@
 export const airflowContent = {
+  narrowing: {
+    topics: [
+      ['What happens when an airway becomes narrower?', 'Narrowing increases resistance. At the same volumetric airflow, the narrower tube needs a greater pressure difference. At the same pressure difference, it delivers less airflow.'],
+    ],
+    science: [
+      'Resistance = pressure difference ÷ volumetric flow.',
+      'Volumetric flow = pressure difference ÷ resistance.',
+      'Mean airflow velocity = volumetric flow ÷ cross-sectional area.',
+      'Under ideal laminar flow conditions, resistance is inversely proportional to the fourth power of the internal radius. Halving the internal diameter increases theoretical resistance sixteenfold. At the same flow, the pressure difference increases sixteenfold. At the same pressure difference, flow falls to one sixteenth.',
+      'Actual airways and artificial tubes may behave differently because of branching, changing geometry, disturbed airflow and other physiological factors.'
+    ],
+    features: [{
+      kind: 'bedside',
+      title: 'Why might a patient need more pressure to breathe?',
+      paragraphs: [
+        'Imagine a patient whose airways have narrowed because of bronchoconstriction, swelling or secretions. If they try to maintain the same airflow, they must generate a greater pressure difference. If they cannot, airflow may decrease.',
+        'The same relationship applies during mechanical ventilation. Depending on how ventilation is delivered, increased resistance may require higher pressures or reduce airflow and delivered tidal volume. We will return to these principles in respiratory mechanics and mechanical ventilation.'
+      ]
+    }],
+    takeaway: {
+      principle: 'Narrower airways make it more difficult to move gas.',
+      implications: [
+        'When an airway becomes narrower, resistance to airflow increases.',
+        'To maintain the same airflow, a greater pressure difference is required.',
+        'If the pressure difference cannot increase, airflow decreases.',
+        'This helps explain why airway narrowing can increase the work of breathing and affect the pressures or volumes required during mechanical ventilation.',
+        'You do not need to remember the mathematical equations to understand this relationship.'
+      ]
+    }
+  },
   comparison: {
     topics: [
       ['Laminar airflow', 'Gas moves in relatively organised layers. In an ideal straight tube, velocity is greatest near the centre and decreases towards the walls.'],

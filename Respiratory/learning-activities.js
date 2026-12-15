@@ -252,7 +252,7 @@ function matching(activity, setComplete) {
   return root;
 }
 
-function questionForm(question, onSubmit) {
+export function questionForm(question, onSubmit) {
   const form = element('form', undefined, 'practice-question');
   const choices = element('fieldset');
   const submit = element('button', 'Check Answer', 'action primary');

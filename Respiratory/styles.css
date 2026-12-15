@@ -352,6 +352,19 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .airway-comparison { background: #000; }
 .airway-comparison > canvas { display: block; width: 100%; height: 100%; }
 .airway-comparison > img { border-radius: 0; }
+.resistance-table { width: 100%; border-collapse: collapse; font-size: clamp(.8rem, 2vw, .95rem); }
+.resistance-table caption { text-align: left; font-weight: 650; padding-block: .4rem; }
+.resistance-table th, .resistance-table td { padding: .4rem .35rem; border-bottom: 1px solid var(--line); text-align: start; }
+.resistance-table tbody th { font-weight: 550; }
+.resistance-graph { margin: .5rem 0 1rem; padding: .65rem; background: #0b1220; color: #e2e9f5; border-radius: .55rem; }
+.resistance-graph h4 { margin: 0 .3rem .45rem; }
+.resistance-graph svg { display: block; width: 100%; height: auto; }
+.resistance-graph .practice-meta { margin: .35rem; color: #c0ccdf; }
+.resistance-pressure-fill { transform-box: fill-box; transform-origin: left center; }
+.resistance-pressure-fill, .resistance-graph-line { transition: transform .38s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .resistance-pressure-fill, .resistance-graph-line { transition: none; }
+}
 .physics-viewer .physics-hidden { display: none; }
 .physics-wall { stroke-width: 4; filter: drop-shadow(0 0 5px #2689c5); }
 .physics-dot { filter: drop-shadow(0 0 3px #79ddff); }
@@ -365,6 +378,126 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
   .physics-viewer .anatomy-motion-control { display: none; }
 }
 .physics-loading { padding: 1rem; border: 1px solid var(--line); border-radius: .55rem; }
+.resp-lab { margin: 1.6rem 0; }
+.lab-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .75rem; }
+.lab-card, .lab-clinical {
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--panel);
+}
+.lab-card { display: flex; flex-direction: column; align-items: flex-start; }
+.lab-card h4 { margin: 0; }
+.lab-card .lab-card-status { margin-top: auto; color: var(--muted); font-size: .875rem; }
+.lab-card .lab-achieved { color: var(--clinical-icon); font-weight: 700; }
+.lab-clinical { margin-top: .7rem; border-inline-start: .3rem solid var(--clinical); }
+.lab-instrument {
+  --lab-housing: #202832;
+  --lab-screen: #040a11;
+  --lab-border: #435366;
+  --lab-ink: #e5edf5;
+  --lab-muted: #9eafbf;
+  --lab-cyan: #43dcff;
+  --lab-green: #4ade80;
+  --lab-amber: #ffb454;
+  margin-top: .7rem;
+  padding: clamp(.65rem,2.5vw,1.2rem);
+  border: 1px solid var(--lab-border);
+  border-radius: .8rem;
+  background: linear-gradient(150deg,#2c3743,var(--lab-housing) 52%,#171f29);
+  color: var(--lab-ink);
+  color-scheme: dark;
+  box-shadow: inset 0 1px 1px #ffffff24, 0 7px 18px #0004;
+}
+.lab-instrument-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem;
+  padding: .55rem .65rem; border-bottom: 1px solid var(--lab-border);
+}
+.lab-instrument-header strong { letter-spacing: .11em; font-size: .85rem; color: var(--lab-cyan); }
+.lab-instrument-header span, .lab-instrument .lab-secondary { color: var(--lab-muted); }
+.lab-secondary { color: var(--muted); font-size: .875rem; }
+.lab-buttons { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0; }
+.lab-button {
+  min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid var(--line);
+  border-radius: .35rem; background: var(--panel); color: var(--ink);
+}
+.lab-button.lab-primary { background: var(--button); border-color: var(--button); color: var(--on-button); }
+.lab-instrument .lab-button {
+  border-color: var(--lab-border); color: var(--lab-ink);
+  background: linear-gradient(#394657,#202b37);
+  box-shadow: inset 0 1px 1px #ffffff1c;
+}
+.lab-instrument .lab-primary, .lab-instrument .lab-button[aria-pressed="true"] {
+  border-color: var(--lab-cyan); background: #103241; color: #ddfaff;
+}
+.lab-clinical .lab-button[aria-pressed="true"] { border-color: var(--clinical); background: var(--clinical-tint); }
+.lab-button:disabled { opacity: .55; cursor: default; }
+.lab-instrument .lab-button.lab-achieved { opacity: 1; border-color: var(--lab-green); }
+.lab-instrument :focus-visible { outline-color: var(--lab-amber); }
+.lab-instrument h5, .lab-clinical h5 { margin: .45rem 0; font-size: 1rem; }
+.lab-airway-stage { position: relative; }
+.lab-airway-stage svg { display: block; width: 100%; border-radius: .5rem; }
+.lab-airway-stage .lab-spot {
+  position: absolute; transform: translate(-50%,-50%); border-radius: 50%;
+  width: 2.75rem; padding: 0; border-color: #43dcff99; background: #0a2032dd;
+}
+.lab-feedback, .lab-instructions { margin: .65rem 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+.lab-feedback:empty { display: none; }
+.lab-feedback p:last-child, .lab-instructions p:last-child { margin-bottom: 0; }
+.lab-instrument .lab-feedback, .lab-instrument .lab-instructions {
+  border-color: var(--lab-border); background: var(--lab-screen);
+}
+.lab-instrument .lab-feedback.lab-achieved { border-color: var(--lab-green); }
+.lab-console { display: grid; gap: .65rem; }
+.lab-readings { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .5rem; align-items: stretch; }
+.lab-gauge, .lab-display, .lab-target, .lab-rotary {
+  padding: .6rem;
+  border: 1px solid var(--lab-border); border-radius: .45rem; background: var(--lab-screen);
+  text-align: center; box-shadow: inset 0 2px 8px #0009;
+}
+.lab-gauge svg { display: block; width: min(100%,11rem); margin: .2rem auto -.2rem; }
+.lab-bezel { fill: #354351; stroke: #617386; stroke-width: 2; }
+.lab-dial { fill: #060e17; stroke: #0c1b28; stroke-width: 3; }
+.lab-major { stroke: #e5edf5; stroke-width: 2; }
+.lab-minor { stroke: #9eafbf; stroke-width: 1; }
+.lab-scale { fill: #e5edf5; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.lab-needle { transform-origin: center; transform-box: view-box; transition: transform .24s ease-out; }
+.lab-pivot { fill: #aab5c0; stroke: #28333d; stroke-width: 2; }
+.lab-gauge-value { display: block; color: var(--lab-amber); font-variant-numeric: tabular-nums; }
+.lab-display { display: grid; align-content: center; container-type: inline-size; }
+.lab-display output { font: 650 clamp(1.15rem,16cqi,2.55rem)/1.4 ui-monospace,monospace; }
+.lab-pressure-airway { width: min(100%,16rem); justify-self: center; }
+.lab-adjustments { justify-content: center; align-items: center; }
+.lab-rotary { display: grid; grid-template-columns: auto 1fr auto; gap: .25rem; align-items: center; }
+.lab-rotary > strong, .lab-rotary > .lab-secondary, .lab-knob { grid-column: 1/-1; }
+.lab-knob { position: relative; width: 5.25rem; height: 5.25rem; margin: .25rem auto; border-radius: 50%; }
+.lab-knob-face {
+  display: block; width: 100%; height: 100%; border-radius: inherit;
+  background: repeating-conic-gradient(#687888 0deg 6deg,#293744 6deg 12deg);
+  border: .3rem solid #17232c; box-shadow: inset 0 0 0 .45rem #283544, 0 2px 6px #000;
+  transition: transform .18s ease-out;
+}
+.lab-knob-face::after {
+  content: ''; position: absolute; inset: .65rem 0 auto; margin: auto;
+  width: .23rem; height: 1rem; border-radius: .2rem; background: var(--lab-cyan);
+}
+.lab-knob input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.lab-knob:focus-within { outline: 3px solid var(--lab-amber); outline-offset: 3px; }
+.lab-target output { display: block; }
+.lab-target-track { position: relative; margin: .4rem .35rem; }
+.lab-target-track progress { display: block; width: 100%; accent-color: var(--lab-cyan); }
+.lab-target-mark { position: absolute; inset-block: -.2rem; border-inline-start: 2px solid var(--lab-amber); }
+.lab-target p { margin: 0; }
+.lab-target.lab-achieved { border-color: var(--lab-green); }
+.lab-clinical .practice-question .option { min-height: 2.75rem; }
+.lab-clinical .practice-correct { border-color: var(--clinical); background: var(--clinical-tint); }
+.lab-clinical .practice-review { border-color: var(--think); background: var(--think-tint); }
+.lab-instrument .practice-correct { border-color: var(--lab-green); }
+.lab-instrument .practice-review { border-color: var(--lab-amber); }
+@media (prefers-reduced-motion: reduce) {
+  .lab-needle, .lab-knob-face { transition: none; }
+  .lab-motion-dot { display: none; }
+}
 .reflection-question { display: block; margin: .35rem 0 0 1.9rem; }
 .lesson-reflection p:last-child { margin-bottom: 0; }
 .feature-icon {

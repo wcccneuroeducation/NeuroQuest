@@ -54,7 +54,8 @@
     "title": "Airway narrowing and resistance",
     "description": "Compare two straight tubes under fixed laminar flow, with a greater pressure drop across the narrower tube.",
     "filename": "airway-narrowing.webp",
-    "aspectRatio": "16:9",
+    "physics": "./assets/data/airway-narrowing.json",
+    "aspectRatio": "3:1",
     "caption": "Maintaining flow through a narrower tube requires a larger pressure drop.",
     "alt": "Two tubes carry the same flow with a larger pressure difference across the narrower tube."
   },

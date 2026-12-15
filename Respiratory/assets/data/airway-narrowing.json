@@ -1,0 +1,49 @@
+{
+  "type": "airway-resistance",
+  "title": "Airway narrowing and resistance",
+  "image": "./assets/images/airway-narrowing.webp",
+  "width": 2172,
+  "height": 724,
+  "diameters": [
+    8,
+    4
+  ],
+  "tubeLabels": [
+    "Wider airway",
+    "Narrower airway"
+  ],
+  "lumens": [
+    {
+      "left": 133,
+      "right": 2040,
+      "top": 147,
+      "bottom": 342
+    },
+    {
+      "left": 133,
+      "right": 2040,
+      "top": 508,
+      "bottom": 575
+    }
+  ],
+  "lanes": 7,
+  "pulsesPerLane": 3,
+  "baseSpeed": 170,
+  "defaultSpeed": 65,
+  "colour": "#65DCFF",
+  "pressureColour": "#FFBE6F",
+  "assumptions": "Both tubes have equal length, rigid walls and identical gas viscosity, with ideal fully developed laminar flow. Diameters are model values. The illustration is schematic.",
+  "modes": [
+    {
+      "id": "flow",
+      "title": "Same airflow",
+      "explanation": "Both tubes move the same volume of gas per unit time. In the narrower tube, gas moves four times faster and requires sixteen times the pressure difference."
+    },
+    {
+      "id": "pressure",
+      "title": "Same pressure difference",
+      "explanation": "Both tubes have the same driving pressure difference. The narrower tube moves just one sixteenth of the volume per unit time, and its average airflow velocity is one quarter of that in the wider tube."
+    }
+  ],
+  "caption": "Schematic comparison of airflow through two equal-length tubes. Values are relative to the wider tube under ideal laminar conditions. Animation speed and illustrated tube widths are not to scale."
+}

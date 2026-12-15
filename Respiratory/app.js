@@ -1,10 +1,12 @@
-import { chapters } from './content.js?v=airway-comparison';
+import { chapters } from './content.js?v=respiratory-lab';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
 import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
 import { renderAirwayComparison } from './airway-comparison.js';
+import { renderAirwayResistance } from './airway-resistance.js';
+import { renderRespiratoryLab } from './respiratory-lab.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -110,8 +112,9 @@ async function loadPhysicsFigure(spec, mount, caption) {
     if (!response.ok) throw new Error('Physics illustration data unavailable');
     const config = await response.json();
     if (!mount.isConnected) return;
-    const viewer = config.type === 'airway-comparison'
-      ? renderAirwayComparison(config, element, spec.alt, laminarVelocity)
+    const flowViewer = { 'airway-comparison': renderAirwayComparison, 'airway-resistance': renderAirwayResistance }[config.type];
+    const viewer = flowViewer
+      ? flowViewer(config, element, spec.alt, laminarVelocity)
       : renderPhysicsViewer({ ...config, alt: spec.alt }, element);
     mount.replaceWith(viewer);
     caption.textContent = config.caption ?? spec.caption;
@@ -256,6 +259,13 @@ function renderChapterContent(lesson, illustrations) {
     const notes = lesson.figureNotes?.[id];
     if (notes) {
       for (const [heading, text] of notes.topics) article.append(element('h3', heading), element('p', text));
+      if (notes.science) {
+        const details = element('details', undefined, 'learning-feature feature-why');
+        const summary = element('summary', 'Explore the science');
+        summary.append(element('span', 'Optional deeper understanding', 'optional-science-note'));
+        details.append(summary, ...notes.science.map(text => element('p', text)));
+        article.append(details);
+      }
       for (const feature of notes.features ?? []) article.append(learningFeature(element, feature));
       if (notes.reflection) article.append(renderReflection(notes.reflection));
       if (notes.takeaway) article.append(renderEssentialTakeaway(notes.takeaway));
@@ -303,6 +313,11 @@ function renderChapterContent(lesson, illustrations) {
     const practice = element('div');
     article.append(practice);
     loadPractice(lesson, practice);
+  }
+  if (lesson.lab) {
+    const lab = element('div');
+    article.append(lab);
+    loadPractice(lesson, lab, 'lab');
   }
   if (lesson.check) article.append(knowledgeCheck(lesson.check));
   if (lesson.formative) {
@@ -358,25 +373,28 @@ function renderTransition({ paragraphs, topics }) {
   return transition;
 }
 
-async function loadPractice(lesson, container) {
+async function loadPractice(lesson, container, kind = 'practice') {
   container.replaceChildren(element('p', 'Loading learning activities…'));
   try {
-    const response = await fetch(lesson.practice);
+    const response = await fetch(lesson[kind]);
     if (!response.ok) throw new Error('Learning activity data unavailable');
     const config = await response.json();
     if (!container.isConnected) return;
     const record = state.practice[lesson.id] ??= {};
     const storageNotice = element('p', undefined, 'practice-meta');
     storageNotice.setAttribute('role', 'status');
-    const panels = renderLearningPractice(config, record, () => {
+    const onSave = () => {
       if (!saveState()) storageNotice.textContent = 'Practice progress is available for this visit only.';
-    });
+    };
+    const panels = kind === 'lab'
+      ? [renderRespiratoryLab(config, record.lab ??= {}, onSave)]
+      : renderLearningPractice(config, record, onSave);
     container.replaceChildren(...panels, storageNotice);
   } catch {
     if (!container.isConnected) return;
     const retry = element('button', 'Retry loading activities', 'action');
     retry.type = 'button';
-    retry.addEventListener('click', () => loadPractice(lesson, container));
+    retry.addEventListener('click', () => loadPractice(lesson, container, kind));
     container.replaceChildren(element('p', 'The activities could not be loaded.'), retry);
   }
 }
@@ -392,7 +410,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=airway-comparison');
+  const response = await fetch('./image-manifest.json?v=airway-resistance');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
