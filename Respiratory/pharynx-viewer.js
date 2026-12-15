@@ -17,6 +17,13 @@ export function swallowState(time, timing, folds) {
   };
 }
 
+export function swallowImageOpacity(time, [closed, reopening], reducedMotion) {
+  if (reducedMotion) return Number(time >= closed && time < reopening);
+  const blend = .18;
+  return eased(progress(time, [closed, closed + blend])) *
+    (1 - eased(progress(time, [reopening, reopening + blend])));
+}
+
 function el(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -151,6 +158,7 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
   let frame;
   let previous;
   let currentImage;
+  let currentOpacity = 0;
   let swimReady = false;
   let swimFailed = false;
   let activeStage = -1;
@@ -232,9 +240,13 @@ export function mountPharynxViewer({ config, configUrl, viewer, stage, svg, pref
     if (currentImage !== current.image) {
       currentImage = current.image;
       const showSwallow = current.image === 'swallow';
-      swallowing.hidden = !showSwallow;
-      stage.classList.toggle('show-swallow', showSwallow);
       svg.setAttribute('viewBox', `0 0 ${width} ${showSwallow ? swallowHeight : height}`);
+    }
+    const opacity = swallowingMode ? swallowImageOpacity(time, model.timing.protected, reduced.matches) : 0;
+    if (opacity !== currentOpacity) {
+      currentOpacity = opacity;
+      swallowing.style.opacity = String(opacity);
+      swallowing.hidden = opacity === 0;
     }
     inset.update(current.fold, current.foldStatus);
     airLayer.setAttribute('visibility', current.airflow > 0 ? 'visible' : 'hidden');

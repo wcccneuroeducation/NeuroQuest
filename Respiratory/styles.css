@@ -150,7 +150,6 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 }
 .pharynx-main { width: 100%; }
 .pharynx-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
-.pharynx-main.show-swallow > img:first-child { visibility: hidden; }
 .pharynx-main > svg { z-index: 1; }
 .vocal-fold-inset { min-width: 0; padding: .65rem; text-align: center; color: #e2e9f5; }
 .vocal-fold-inset h4 { margin: 0; font-size: .95rem; }
