@@ -223,6 +223,29 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .bronchial-leader { stroke: #55ddff; stroke-width: 1.6; }
 .bronchial-leader-shadow { stroke: #06101c; stroke-width: 3.5; }
 .bronchial-pulse { filter: drop-shadow(0 0 4px #55ddff); }
+.alveolar-viewer > p { margin: 0; }
+.alveolar-viewer button[aria-current="step"] { background: var(--button); color: var(--on-button); border-color: var(--button); }
+.alveolar-instruction { color: var(--link); font-weight: 700; }
+.alveolar-plate { overflow: hidden; background: #000; }
+.alveolar-plate > img { position: absolute; inset-block-start: 0; inset-inline-start: 13%; width: 74%; border-radius: 0; background: #000; }
+.alveolar-plate > svg { z-index: 1; }
+.alveolar-callout rect { fill: #071c30; stroke: #58dcff; stroke-width: 2.4; }
+.alveolar-callout text { fill: #fff; font-size: 24px; font-weight: 700; }
+.alveolar-callout :is(rect, text) { pointer-events: auto; cursor: pointer; }
+.alveolar-callout.is-selected rect { fill: #173d59; stroke-width: 3.4; }
+.alveolar-leader, .alveolar-leader-shadow { vector-effect: non-scaling-stroke; }
+.alveolar-leader { stroke: #58dcff; stroke-width: 1.45; }
+.alveolar-leader-shadow { stroke: #06111d; stroke-width: 3; }
+.alveolar-cluster-outline, .alveolar-barrier { fill: none; stroke: #79ecff; stroke-width: 2.7; }
+.alveolar-cluster-outline { stroke-dasharray: 8 5; }
+.alveolar-hotspot { pointer-events: auto; cursor: zoom-in; }
+.alveolar-hotspot-region { fill: #58dcff12; stroke: #58dcff; stroke-width: 3.5; stroke-dasharray: 8 4; }
+.alveolar-hotspot:focus-visible .alveolar-hotspot-region, .alveolar-hotspot:hover .alveolar-hotspot-region { fill: #58dcff30; stroke-width: 5; }
+.alveolar-cell-highlight { fill: #58dcff; stroke: #86efff; filter: drop-shadow(0 0 4px #58dcff); }
+.alveolar-air-particle { filter: drop-shadow(0 0 3px #58dcff); }
+.alveolar-image-error { position: absolute; inset: 0; display: grid; place-items: center; color: #e8f1fc; }
+.alveolar-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.alveolar-feature-grid .learning-feature { margin: 0; }
 .bronchial-detail p { margin: .25rem 0; }
 .bronchial-detail h4 { margin: .65rem 0 .2rem; }
 .bronchial-clinical-sequence {

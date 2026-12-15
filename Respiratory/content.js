@@ -2,6 +2,7 @@ import { turbinateContent } from './turbinate-content.js';
 import { airflowContent } from './airflow-content.js';
 import { pharynxContent } from './pharynx-content.js';
 import { tracheaContent } from './trachea-content.js';
+import { alveolarContent } from './alveolar-content.js';
 
 export const chapters = [
   {
@@ -149,16 +150,15 @@ export const chapters = [
         }
       },
       {
-        id: 'arrival', title: 'Arrival at the alveoli', minutes: 4,
-        objective: 'Trace the transition into the respiratory zone and distinguish bulk flow from diffusion.',
+        id: 'arrival', title: 'Arrival at the alveoli', minutes: 8,
+        objective: 'Trace the transition into the respiratory zone. Distinguish respiratory bronchioles, alveolar ducts, sacs and individual alveoli. Explain how type I and type II pneumocytes, surfactant, macrophages and the pulmonary capillary network support alveolar function and gas exchange.',
         topics: [
-          ['The end of the journey', 'Terminal bronchioles lead into respiratory bronchioles. These open into alveolar ducts, whose walls are lined by alveolar openings. At the ends of ducts, groups of alveoli open into shared spaces in alveolar sacs.'],
+          ['From conducting airways to gas exchange', 'Terminal bronchioles mark the end of the conducting zone. Beyond them, alveoli begin to appear along the walls of respiratory bronchioles, marking the start of the respiratory zone. Respiratory bronchioles lead into alveolar ducts and sacs, providing a large surface for oxygen and carbon dioxide to diffuse across. The pulmonary acinus is the collection of respiratory structures supplied by one terminal bronchiole.'],
           ['Two ways gases move', 'Bulk airflow carries the gas mixture down a pressure gradient through the conducting airways. In the distal lung the much greater total area slows bulk gas movement, and diffusion becomes increasingly important over short distances. Each gas diffuses down its own partial pressure gradient. Across the alveolar-capillary membrane, oxygen normally moves into blood and carbon dioxide into the alveolar gas.']
         ],
-        principle: 'Bulk flow delivers fresh gas to the respiratory zone. Diffusion transfers individual gases across short distances.',
-        clinical: 'Air can move through an open conducting airway while exchange at the alveoli is impaired. Fluid in an alveolus, for example, can reduce available exchange surface and increase the distance over which gases must diffuse.',
-        summary: 'Ventilation brings air towards the exchange surface. Effective gas exchange also depends on the membrane and blood flow.',
         images: ['alveolar-sac'],
+        figureNotes: { 'alveolar-sac': alveolarContent },
+        practice: './assets/data/activities/alveolar-sac.json',
         check: {
           prompt: 'Why can gas exchange be impaired even when air reaches the distal lung?',
           options: [

@@ -1,9 +1,9 @@
-import { chapters } from './content.js?v=bronchial-tree';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=anatomy-modes';
+import { chapters } from './content.js?v=alveolar-sac';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=alveolar-sac';
 import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js?v=copd-callout';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
-import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
+import { renderLearningPractice } from './learning-activities.js?v=alveolar-sac';
 import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
 import { renderAirwayComparison } from './airway-comparison.js';
 import { renderAirwayResistance } from './airway-resistance.js?v=pressure-graph';
@@ -268,6 +268,11 @@ function renderChapterContent(lesson, illustrations) {
         details.append(summary, ...notes.science.map(text => element('p', text)));
         article.append(details);
       }
+      if (notes.featureGrid) {
+        const cards = element('div', undefined, 'alveolar-feature-grid');
+        cards.append(...notes.featureGrid.cards.map(card => learningFeature(element, card, 'h4')));
+        article.append(element('h3', notes.featureGrid.title), cards);
+      }
       for (const feature of notes.features ?? []) article.append(learningFeature(element, feature));
       if (notes.previous) {
         const previous = lessons.find(section => section.id === notes.previous.id);
@@ -328,7 +333,7 @@ function renderChapterContent(lesson, illustrations) {
       renderEssentialTakeaway(bronchialTakeaway),
       renderBronchialPractice(learningFeature)
     );
-  } else {
+  } else if (lesson.clinical) {
     article.append(learningFeature(element, {
       kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
     }));
@@ -436,7 +441,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=bronchial-anatomy');
+  const response = await fetch('./image-manifest.json?v=alveolar-sac');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

@@ -1,0 +1,521 @@
+{
+  "title": "Explore the respiratory unit",
+  "id": "alveolar-sac",
+  "src": "../images/respiratory-unit.webp",
+  "alt": "Distal airway branches lead into clusters of purple alveoli. A red and blue vascular network surrounds the prominent lower-right cluster.",
+  "caption": "Progressive magnification of a respiratory unit, an alveolar sac and an individual alveolus. The illustrations are schematic.",
+  "magnification": {
+    "levels": [
+      {
+        "title": "Respiratory unit",
+        "alt": "Distal airway branches lead into clusters of purple alveoli. A red and blue vascular network surrounds the prominent lower-right cluster.",
+        "intro": "The respiratory unit contains numerous alveoli arranged along respiratory bronchioles and alveolar ducts. This provides a large gas exchange surface in a small volume of lung tissue.",
+        "instruction": "Select an alveolar sac to explore its internal structure.",
+        "src": "../images/respiratory-unit.webp",
+        "size": [1672, 941],
+        "labels": [
+          {
+            "id": "terminal",
+            "lines": [
+              "Terminal",
+              "bronchiole"
+            ],
+            "side": "left",
+            "row": 12,
+            "target": [46.651, 6.908],
+            "description": "The terminal bronchiole is the last conducting airway. This schematic shows the proximal entry region, without a sharply defined boundary between conducting and respiratory airways."
+          },
+          {
+            "id": "respiratory",
+            "lines": [
+              "Respiratory",
+              "bronchioles"
+            ],
+            "side": "left",
+            "row": 34,
+            "target": [31.818, 30.181],
+            "description": "Alveoli first appear along the walls of respiratory bronchioles. Their appearance marks the start of the respiratory zone."
+          },
+          {
+            "id": "ducts",
+            "lines": [
+              "Alveolar ducts"
+            ],
+            "side": "left",
+            "row": 57,
+            "target": [16.627, 53.56],
+            "description": "Alveolar ducts carry gas deeper into the acinus and have alveolar openings along their length."
+          },
+          {
+            "id": "sacs",
+            "lines": [
+              "Alveolar sacs"
+            ],
+            "side": "right",
+            "row": 17,
+            "target": [77.213, 20.298],
+            "description": "At the ends of ducts, clusters of alveoli open into shared airspaces called alveolar sacs."
+          },
+          {
+            "id": "alveoli",
+            "lines": [
+              "Individual alveoli"
+            ],
+            "side": "right",
+            "row": 42,
+            "target": [86.005, 42.827],
+            "description": "Each rounded pocket represents one alveolus, one of the small airspaces that collectively provide a large surface for gas exchange."
+          },
+          {
+            "id": "network",
+            "lines": [
+              "Pulmonary",
+              "capillary network"
+            ],
+            "side": "right",
+            "row": 76,
+            "target": [84.031, 73.433],
+            "description": "Small vessels wrap closely around the alveoli and bring blood near the gas exchange surface."
+          }
+        ],
+        "hotspot": [
+          74.761,
+          70.988,
+          15.969,
+          26.461
+        ]
+      },
+      {
+        "title": "Alveolar sac",
+        "alt": "A cutaway alveolar sac with an incoming duct, several alveolar pockets opening into a shared airspace, and vessels around the outside.",
+        "intro": "Multiple alveoli open into the shared airspace of an alveolar sac. This arrangement combines a large surface area, thin walls, elastic and distensible tissue, and an extensive pulmonary capillary supply.",
+        "instruction": "Look closer – explore the cells that make gas exchange possible.",
+        "src": "../images/alveolar-sac.webp",
+        "size": [1199, 1312],
+        "labels": [
+          {
+            "id": "duct",
+            "lines": [
+              "Alveolar duct"
+            ],
+            "side": "left",
+            "row": 16,
+            "target": [32.193, 23.857],
+            "description": "This distal airway leads into the cutaway sac."
+          },
+          {
+            "id": "shared",
+            "lines": [
+              "Shared",
+              "airspace"
+            ],
+            "side": "left",
+            "row": 36,
+            "target": [47.373, 48.704],
+            "description": "Individual alveoli open into this common airspace."
+          },
+          {
+            "id": "wall",
+            "lines": [
+              "Alveolar wall"
+            ],
+            "side": "left",
+            "row": 63,
+            "target": [23.686, 59.299],
+            "description": "The thin wall places alveolar gas close to the capillary blood supply."
+          },
+          {
+            "id": "alveolus",
+            "lines": [
+              "Individual",
+              "alveolus"
+            ],
+            "side": "right",
+            "row": 38,
+            "target": [66.639, 57.546],
+            "description": "This exposed pocket represents one of the alveoli opening into the sac."
+          },
+          {
+            "id": "vessels",
+            "lines": [
+              "Pulmonary",
+              "capillary network"
+            ],
+            "side": "right",
+            "row": 66,
+            "target": [83.987, 58.689],
+            "description": "The vessels closely surround the alveoli."
+          },
+          {
+            "id": "sac",
+            "lines": [
+              "Alveolar sac"
+            ],
+            "side": "right",
+            "row": 91,
+            "target": [83.903, 83.46],
+            "description": "The dashed outline marks the whole cluster of alveoli opening into a shared airspace."
+          }
+        ],
+        "hotspot": [
+          66.722,
+          58.384,
+          14.178,
+          10.442
+        ],
+        "outline": [
+          [23.186, 29.268],
+          [29.608, 23.095],
+          [39.533, 21.418],
+          [47.54, 18.216],
+          [56.047, 16.082],
+          [64.804, 16.845],
+          [74.812, 21.799],
+          [82.569, 26.753],
+          [91.41, 33.308],
+          [95.746, 43.674],
+          [96.831, 54.726],
+          [95.83, 65.93],
+          [90.325, 75.915],
+          [82.235, 85.442],
+          [72.56, 92.226],
+          [61.134, 94.97],
+          [48.874, 95.427],
+          [36.697, 94.512],
+          [24.771, 90.777],
+          [15.013, 83.613],
+          [7.423, 75.457],
+          [3.67, 67.073],
+          [2.585, 56.784],
+          [6.255, 46.799],
+          [12.594, 38.11],
+          [18.515, 33.155]
+        ]
+      },
+      {
+        "title": "Individual alveolus",
+        "alt": "A single alveolus with a narrow opening at the top, epithelial cells around its airspace and an empty curved capillary below.",
+        "intro": "Explore the cells and thin layers that bring alveolar gas close to pulmonary capillary blood.",
+        "src": "../images/alveolar-wall.webp",
+        "size": [1402, 1122],
+        "labels": [
+          {
+            "id": "entrance",
+            "lines": [
+              "Alveolar entrance"
+            ],
+            "side": "left",
+            "row": 8,
+            "target": [50.428, 10.428],
+            "description": "Gas enters and leaves through this opening."
+          },
+          {
+            "id": "macrophage",
+            "lines": [
+              "Alveolar",
+              "macrophage"
+            ],
+            "side": "left",
+            "row": 32,
+            "target": [36.091, 37.344],
+            "description": "Alveolar macrophages provide immune defence. They engulf inhaled particles, microorganisms and cellular debris that reach the alveoli.",
+            "kind": "cells"
+          },
+          {
+            "id": "type1",
+            "lines": [
+              "Type I",
+              "pneumocyte"
+            ],
+            "side": "left",
+            "row": 59,
+            "target": [16.619, 59.626],
+            "description": "Extremely thin, flattened epithelial cells line approximately 95% of the alveolar surface, providing a short diffusion distance between gas and capillary blood.",
+            "kind": "cells"
+          },
+          {
+            "id": "capillary",
+            "lines": [
+              "Pulmonary",
+              "capillary"
+            ],
+            "side": "left",
+            "row": 86,
+            "target": [20.328, 81.907],
+            "description": "The capillary carries blood close to the alveolar airspace."
+          },
+          {
+            "id": "airspace",
+            "lines": [
+              "Alveolar airspace"
+            ],
+            "side": "right",
+            "row": 17,
+            "target": [54.993, 40.285],
+            "description": "This pocket contains gas delivered by ventilation."
+          },
+          {
+            "id": "surfactant",
+            "lines": [
+              "Surfactant lining"
+            ],
+            "side": "right",
+            "row": 38,
+            "target": [77.746, 43.583],
+            "description": "Surfactant reduces surface tension at the air–liquid interface. It helps keep alveoli stable, limits collapse and reduces the effort needed to expand the lungs.",
+            "kind": "cells"
+          },
+          {
+            "id": "type2",
+            "lines": [
+              "Type II",
+              "pneumocyte"
+            ],
+            "side": "right",
+            "row": 59,
+            "target": [67.832, 64.528],
+            "description": "These cuboidal epithelial cells produce surfactant. They also proliferate and help repair damaged alveolar epithelium, including by replacing type I cells.",
+            "kind": "cells"
+          },
+          {
+            "id": "endothelium",
+            "lines": [
+              "Capillary",
+              "endothelium"
+            ],
+            "side": "right",
+            "row": 82,
+            "target": [80.1, 83.957],
+            "description": "The capillary endothelium is the flattened lining in contact with blood. Its boundary is represented schematically."
+          },
+          {
+            "id": "barrier",
+            "lines": [
+              "Alveolar–capillary",
+              "barrier"
+            ],
+            "side": "right",
+            "row": 96,
+            "target": [43.153, 80.036],
+            "description": "Gases cross the alveolar epithelium, basement membrane region and capillary endothelium. The bracket marks the combined barrier because these layers are not individually resolved in this artwork.",
+            "kind": "cells"
+          }
+        ]
+      }
+    ],
+    "physiology": {
+      "ventilation": {
+        "enabled": true,
+        "rate": 12,
+        "particleDensity": 15,
+        "retained": 5
+      },
+      "perfusion": {
+        "enabled": true,
+        "transitSeconds": 7,
+        "cellCount": 8,
+        "cell": {
+          "width": 3.65,
+          "aspect": 0.58,
+          "rim": "#ff8c9c",
+          "body": "#d12344",
+          "centre": "#731231"
+        }
+      },
+      "geometry": {
+        "airBoundary": [
+          [48.359, 0],
+          [53.994, 0],
+          [53.994, 11.23],
+          [55.635, 17.201],
+          [58.131, 20.945],
+          [63.481, 25.045],
+          [68.902, 28.788],
+          [72.896, 33.512],
+          [74.608, 39.037],
+          [77.175, 45.009],
+          [79.601, 49.822],
+          [79.672, 53.387],
+          [78.031, 57.219],
+          [75.892, 59.358],
+          [72.611, 56.239],
+          [69.116, 53.565],
+          [65.692, 53.922],
+          [62.268, 56.15],
+          [59.914, 59.804],
+          [57.989, 64.171],
+          [58.845, 67.825],
+          [58.131, 71.658],
+          [56.205, 73.44],
+          [51.355, 74.777],
+          [47.646, 76.471],
+          [43.937, 77.629],
+          [40.086, 77.005],
+          [36.163, 75.847],
+          [31.74, 72.906],
+          [27.389, 71.48],
+          [23.823, 69.875],
+          [21.398, 67.023],
+          [19.544, 62.745],
+          [18.759, 58.824],
+          [17.118, 54.545],
+          [16.548, 50.624],
+          [18.117, 45.276],
+          [20.97, 39.394],
+          [23.11, 32.709],
+          [25.963, 28.699],
+          [30.029, 25.134],
+          [35.949, 23.173],
+          [41.298, 20.321],
+          [44.722, 16.043],
+          [46.505, 10.339],
+          [47.718, 4.189]
+        ],
+        "capillaryTop": [
+          [0, 73.084],
+          [6.705, 72.549],
+          [11.555, 71.747],
+          [14.836, 72.193],
+          [18.902, 74.153],
+          [23.538, 77.094],
+          [28.816, 79.412],
+          [34.451, 81.194],
+          [39.872, 81.996],
+          [46.291, 81.996],
+          [52.71, 81.729],
+          [58.274, 81.194],
+          [64.479, 79.947],
+          [69.971, 77.986],
+          [75.606, 75.045],
+          [80.314, 72.46],
+          [85.235, 71.301],
+          [91.298, 72.638],
+          [100, 72.995]
+        ],
+        "capillaryBottom": [
+          [0, 81.996],
+          [6.633, 81.729],
+          [11.555, 82.264],
+          [15.763, 83.868],
+          [20.471, 86.275],
+          [25.392, 88.592],
+          [30.528, 90.463],
+          [35.592, 91.087],
+          [41.084, 90.553],
+          [46.79, 90.463],
+          [52.568, 91.087],
+          [57.846, 91.533],
+          [64.123, 90.731],
+          [69.9, 88.77],
+          [74.893, 86.007],
+          [80.1, 83.601],
+          [84.95, 82.442],
+          [91.298, 81.818],
+          [100, 82.175]
+        ],
+        "capillaryRoute": [
+          [0, 77.184],
+          [7.061, 77.005],
+          [12.054, 76.471],
+          [15.05, 77.451],
+          [19.829, 79.412],
+          [24.394, 82.175],
+          [29.601, 84.403],
+          [35.164, 86.185],
+          [40.014, 86.631],
+          [46.505, 86.364],
+          [52.425, 86.364],
+          [58.559, 86.898],
+          [64.123, 85.829],
+          [69.9, 83.601],
+          [75.535, 80.749],
+          [80.171, 78.342],
+          [85.164, 77.005],
+          [91.369, 77.273],
+          [100, 77.54]
+        ],
+        "ventilationTargets": [
+          [23.752, 49.02],
+          [27.104, 64.082],
+          [32.596, 67.914],
+          [38.16, 71.123],
+          [45.15, 69.786],
+          [50.143, 66.221],
+          [52.924, 58.734],
+          [56.99, 54.456],
+          [63.481, 47.683],
+          [70.613, 42.87],
+          [56.919, 35.651],
+          [46.22, 30.927],
+          [42.939, 51.337],
+          [52.639, 48.396],
+          [36.163, 51.872]
+        ],
+        "surfactant": [
+          [19.9, 61.319],
+          [21.683, 66.488],
+          [24.608, 69.251],
+          [30.1, 71.034],
+          [34.879, 73.886],
+          [39.087, 76.471],
+          [43.295, 77.362],
+          [46.576, 76.738],
+          [50.999, 74.866],
+          [55.492, 73.708],
+          [57.703, 72.193]
+        ],
+        "barrier": [
+          [41.583, 77.807],
+          [43.153, 77.807],
+          [43.153, 82.086],
+          [41.583, 82.086]
+        ],
+        "type1": [
+          [15.335, 55.348],
+          [14.337, 57.487],
+          [15.121, 60.695],
+          [16.548, 63.547],
+          [18.046, 63.28],
+          [17.832, 59.893],
+          [16.69, 56.506]
+        ],
+        "type2": [
+          [58.559, 64.26],
+          [59.201, 59.447],
+          [61.912, 56.15],
+          [65.407, 54.991],
+          [69.472, 55.704],
+          [72.753, 57.932],
+          [75.749, 62.121],
+          [75.678, 66.132],
+          [73.966, 70.143],
+          [70.685, 73.44],
+          [66.619, 74.51],
+          [61.84, 74.599],
+          [59.7, 72.638],
+          [60.342, 69.251]
+        ],
+        "macrophage": [
+          [26.676, 39.572],
+          [28.031, 36.275],
+          [29.387, 33.422],
+          [30.67, 30.57],
+          [34.023, 29.144],
+          [37.518, 27.807],
+          [40.3, 29.501],
+          [42.511, 30.927],
+          [45.364, 32.888],
+          [43.652, 36.096],
+          [44.151, 39.037],
+          [41.369, 42.87],
+          [38.088, 45.276],
+          [34.593, 45.989],
+          [31.241, 44.118],
+          [28.745, 44.742]
+        ],
+        "entrance": [50.999, 0.802],
+        "entryBend": [50.571, 20.499]
+      }
+    }
+  }
+}

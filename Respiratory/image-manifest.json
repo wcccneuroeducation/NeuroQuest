@@ -93,10 +93,11 @@
     "id": "alveolar-sac",
     "title": "Alveolar sac",
     "description": "Trace an alveolar duct into the shared space of a sac and label individual alveoli.",
-    "filename": "alveolar-sac.webp",
-    "aspectRatio": "4:3",
+    "filename": "respiratory-unit.webp",
+    "viewer": "./assets/data/alveolar-sac.json",
+    "aspectRatio": "1672:941",
     "caption": "Alveoli open into shared spaces at the ends of ducts.",
-    "alt": "Alveolar duct leading into a sac formed by multiple alveoli."
+    "alt": "Distal airways leading into multiple alveolar sacs."
   },
   {
     "id": "exchange-membrane",

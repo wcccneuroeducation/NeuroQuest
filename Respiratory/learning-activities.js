@@ -401,9 +401,8 @@ function renderQuiz(questions, progress, onSave) {
 
 export function renderLearningPractice(config, state, onSave) {
   state.activities ??= {};
+  const activities = renderActivities(config, state.activities, onSave);
+  if (!config.knowledgeCheck) return [activities];
   state.quiz ??= {};
-  return [
-    renderActivities(config, state.activities, onSave),
-    renderQuiz(config.knowledgeCheck, state.quiz, onSave)
-  ];
+  return [activities, renderQuiz(config.knowledgeCheck, state.quiz, onSave)];
 }

@@ -1,0 +1,138 @@
+{
+  "intro": "Connect the anatomy to its function, trace the airway sequence and apply the same principles to pulmonary oedema.",
+  "activities": [
+    {
+      "id": "alveolar-structure-function",
+      "type": "matching",
+      "title": "Match alveolar structures and functions",
+      "instructions": "Match each structure with its principal role.",
+      "prompts": [
+        {
+          "id": "type1",
+          "label": "Type I pneumocyte"
+        },
+        {
+          "id": "type2",
+          "label": "Type II pneumocyte"
+        },
+        {
+          "id": "macrophage",
+          "label": "Alveolar macrophage"
+        },
+        {
+          "id": "capillary",
+          "label": "Pulmonary capillary"
+        },
+        {
+          "id": "surfactant",
+          "label": "Surfactant"
+        }
+      ],
+      "options": [
+        {
+          "id": "short",
+          "label": "Short diffusion distance"
+        },
+        {
+          "id": "production",
+          "label": "Surfactant production"
+        },
+        {
+          "id": "defence",
+          "label": "Immune defence"
+        },
+        {
+          "id": "blood",
+          "label": "Blood supply"
+        },
+        {
+          "id": "tension",
+          "label": "Reduced surface tension"
+        }
+      ],
+      "answer": {
+        "type1": "short",
+        "type2": "production",
+        "macrophage": "defence",
+        "capillary": "blood",
+        "surfactant": "tension"
+      },
+      "feedback": {
+        "incorrect": "Review the highlighted pairs and try again.",
+        "correct": "All five structures are matched."
+      },
+      "explanations": [
+        "Type I cells form a thin exchange surface. Type II cells produce surfactant, which reduces surface tension. Macrophages clear debris, and capillaries supply blood."
+      ]
+    },
+    {
+      "id": "alveolar-sequence",
+      "type": "sequencing",
+      "title": "Follow the distal airway",
+      "instructions": "Put these structures in the order gas encounters them.",
+      "options": [
+        {
+          "id": "terminal",
+          "label": "Terminal bronchiole"
+        },
+        {
+          "id": "respiratory",
+          "label": "Respiratory bronchiole"
+        },
+        {
+          "id": "duct",
+          "label": "Alveolar duct"
+        },
+        {
+          "id": "sac",
+          "label": "Alveolar sac"
+        }
+      ],
+      "answer": [
+        "terminal",
+        "respiratory",
+        "duct",
+        "sac"
+      ],
+      "feedback": {
+        "incorrect": "Review where the conducting zone ends and try again.",
+        "correct": "You traced the route to the alveolar sac."
+      },
+      "explanations": [
+        "Terminal bronchioles are the final conducting airways. Respiratory bronchioles mark the beginning of the respiratory zone and lead to alveolar ducts and sacs."
+      ]
+    },
+    {
+      "id": "alveolar-oedema",
+      "type": "scenario",
+      "title": "Reason through pulmonary oedema",
+      "instructions": "Choose an explanation and check your reasoning.",
+      "scenario": "A patient develops pulmonary oedema.",
+      "prompt": "How might fluid accumulating within and around the alveoli affect gas exchange?",
+      "options": [
+        {
+          "id": "longer",
+          "label": "It can increase diffusion distance and impair ventilation."
+        },
+        {
+          "id": "thinner",
+          "label": "It makes the barrier thinner and improves gas transfer.",
+          "feedback": "Fluid in the interstitium adds to the distance gases must cross."
+        },
+        {
+          "id": "blood-only",
+          "label": "It changes only the blood supply to the alveoli.",
+          "feedback": "Fluid in the airspace can limit ventilation, even if blood continues to flow nearby."
+        }
+      ],
+      "answer": "longer",
+      "feedback": {
+        "correct": "Fluid affects diffusion and ventilation.",
+        "incorrect": "Consider where the fluid accumulates."
+      },
+      "explanations": [
+        "Fluid around the alveolus increases the distance between gas and blood. Fluid within the airspace reduces gas access to the exchange surface. Both effects can limit gas exchange."
+      ]
+    }
+  ]
+}
