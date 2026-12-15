@@ -82,20 +82,12 @@
   {
     "id": "bronchial-tree",
     "title": "Bronchial tree",
-    "description": "Show right and left main bronchi, then magnify branching to terminal and respiratory bronchioles.",
+    "description": "Explore a representative branching pathway from the trachea to the terminal bronchioles.",
     "filename": "bronchial-tree.webp",
-    "aspectRatio": "4:3",
+    "viewer": "./assets/data/bronchial-tree.json",
+    "aspectRatio": "1179:1334",
     "caption": "The conducting zone ends at the terminal bronchioles.",
-    "alt": "Branching bronchi and bronchioles with labels marking the conducting and respiratory zones."
-  },
-  {
-    "id": "cross-sectional-area",
-    "title": "Airway cross-sectional area and airflow velocity",
-    "description": "Compare individual and aggregate branch areas alongside mean velocity at a fixed total flow.",
-    "filename": "cross-sectional-area.webp",
-    "aspectRatio": "16:9",
-    "caption": "Mean velocity falls as total cross-sectional area increases.",
-    "alt": "Branching airways with increasing aggregate area and decreasing mean velocity."
+    "alt": "A cutaway trachea dividing into two main bronchi and progressively finer branches across both lungs."
   },
   {
     "id": "alveolar-sac",

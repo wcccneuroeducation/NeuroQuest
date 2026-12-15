@@ -2,6 +2,7 @@ import { mountNasalViewer } from './nasal-viewer.js';
 import { mountTurbinateViewer } from './turbinate-viewer.js';
 import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-controls';
 import { mountTracheaViewer } from './trachea-viewer.js?v=fixed-speed';
+import { mountBronchialViewer } from './bronchial-viewer.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
@@ -68,6 +69,11 @@ function createViewer(config, image, configUrl) {
   const highlights = svgElement('g', { class: 'anatomy-highlights' });
   svg.append(defs, highlights, labels, hotspots);
   stage.append(svg);
+
+  if (config.bronchialJourney) {
+    mountBronchialViewer({ config, viewer, stage, svg, point, control });
+    return viewer;
+  }
 
   for (const [id, colors] of Object.entries(config.groups)) {
     const gradient = svgElement('linearGradient', { id: prefix + '-fill-' + id, x2: '0%', y2: '100%' });

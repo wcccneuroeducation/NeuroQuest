@@ -1,5 +1,6 @@
-import { chapters } from './content.js?v=mucociliary';
-import { mountAnatomyViewer } from './anatomy-viewer.js?v=fixed-speed';
+import { chapters } from './content.js?v=bronchial-tree';
+import { mountAnatomyViewer } from './anatomy-viewer.js?v=bronchial-tree';
+import { bronchialTakeaway, conductingZone, renderBronchialConcepts, renderBronchialPractice } from './bronchial-lesson.js';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
@@ -247,13 +248,14 @@ function renderChapterContent(lesson, illustrations) {
     lesson.topics.forEach(([heading, description]) => {
       article.append(element('h3', heading), element('p', description));
     });
-    article.append(learningFeature(element, { kind: 'principle', title: 'Key principle', paragraphs: [lesson.principle] }));
+    if (lesson.principle) article.append(learningFeature(element, { kind: 'principle', title: 'Key principle', paragraphs: [lesson.principle] }));
   } else {
     const list = element(lesson.ordered ? 'ol' : 'ul');
     lesson.plan.forEach(topic => list.append(element('li', topic)));
     article.append(element('h3', 'Planned content'), list);
   }
 
+  if (lesson.bronchialTree) article.append(renderBronchialConcepts(), element('h3', 'Journey through the bronchial tree'));
   for (const id of lesson.images ?? []) {
     if (illustrations.has(id)) article.append(figure(illustrations.get(id)));
     const notes = lesson.figureNotes?.[id];
@@ -312,9 +314,25 @@ function renderChapterContent(lesson, illustrations) {
     article.append(renderEssentialTakeaway(lesson.takeaway));
     for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
-  article.append(learningFeature(element, {
-    kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
-  }));
+  if (lesson.bronchialTree) {
+    const airflow = lessons.find(section => section.id === 'airflow');
+    const revisit = element('p');
+    revisit.append(lessonLink(airflow, 'Revisit the Science of Airflow'));
+    article.append(
+      element('h3', 'Why don’t smaller airways create greater overall resistance?'),
+      element('p', 'Narrowing an individual airway increases its resistance. The bronchial tree has many small airways arranged in parallel, giving gas multiple pathways. Together they normally offer relatively low resistance, even though each individual airway is narrow.'),
+      element('p', 'The increase in combined cross-sectional area explains why mean velocity falls at a given total flow. Combined resistance also depends on which pathways are in parallel, the length and dimensions of the airways, and how gas flows through them. A simple model for a single tube cannot predict resistance through the whole tree.'),
+      revisit,
+      element('h3', 'Conducting and respiratory zones'),
+      ...conductingZone.map(text => element('p', text)),
+      renderEssentialTakeaway(bronchialTakeaway),
+      renderBronchialPractice(learningFeature)
+    );
+  } else {
+    article.append(learningFeature(element, {
+      kind: 'bedside', title: lesson.plan ? 'Planned clinical application' : 'Clinical relevance', paragraphs: [lesson.clinical]
+    }));
+  }
   if (lesson.practice && lesson.transition) article.append(renderTransition(lesson.transition));
   if (lesson.summary) article.append(element('h3', lesson.practice ? 'In Summary' : 'In summary'), element('p', lesson.summary));
   if (lesson.practice) {
@@ -418,7 +436,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=trachea-remap');
+  const response = await fetch('./image-manifest.json?v=bronchial-tree');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

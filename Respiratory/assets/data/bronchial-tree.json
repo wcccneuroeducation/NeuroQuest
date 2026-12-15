@@ -1,0 +1,128 @@
+{
+  "id": "bronchial-tree",
+  "title": "Journey through the bronchial tree",
+  "src": "../images/bronchial-tree.webp",
+  "alt": "A cutaway trachea dividing into two main bronchi and progressively finer branches across both lungs.",
+  "caption": "Follow one representative pathway through the branching network. The schematic shows selected branches and compresses many intermediate generations.",
+  "bronchialJourney": {
+    "secondsPerStage": 4,
+    "travelSeconds": 2.7,
+    "secondaryMainPath": [
+      [50.975, 44.003],
+      [47.498, 45.127],
+      [46.31, 45.502],
+      [44.869, 46.327],
+      [43.681, 47.301],
+      [41.9, 48.501],
+      [39.101, 50.9],
+      [38.338, 52.099],
+      [36.556, 53.898]
+    ],
+    "stages": [
+      {
+        "label": "Trachea",
+        "diameter": 20,
+        "wall": "c-ring",
+        "width": 8,
+        "labelAt": [4, 19],
+        "description": "The trachea provides a large conducting airway supported by C-shaped cartilage. The posterior membranous wall closes the gap behind the rings, and respiratory epithelium lines the lumen.",
+        "path": [
+          [47.328, 8.396],
+          [47.243, 12.219],
+          [46.819, 17.541],
+          [46.904, 22.564],
+          [46.735, 27.811],
+          [46.565, 33.208],
+          [46.056, 37.931],
+          [45.971, 40.48],
+          [47.328, 42.354],
+          [48.431, 43.253],
+          [50.975, 44.003]
+        ]
+      },
+      {
+        "label": "Main bronchi",
+        "diameter": 12,
+        "wall": "support",
+        "width": 8,
+        "labelAt": [65, 25],
+        "description": "The trachea divides into two main bronchi, distributing air to both lungs. The right main bronchus is generally wider, shorter and more vertical than the left. Cartilage supports the walls, which also contain smooth muscle.",
+        "path": [
+          [50.975, 44.003],
+          [54.623, 43.553],
+          [57.337, 44.303],
+          [59.966, 46.102],
+          [63.02, 48.276],
+          [65.734, 50.3],
+          [68.278, 52.774]
+        ]
+      },
+      {
+        "label": "Lobar and segmental bronchi",
+        "diameter": 6,
+        "wall": "plates",
+        "width": 6,
+        "labelAt": [3, 28],
+        "description": "The bronchi repeatedly divide to distribute air to individual lobes and bronchopulmonary segments. Airway numbers increase, individual diameters decrease, and cartilage support transitions towards irregular plates.",
+        "path": [
+          [68.278, 52.774],
+          [69.805, 54.873],
+          [71.416, 56.897],
+          [73.113, 59.07],
+          [74.64, 61.469]
+        ]
+      },
+      {
+        "label": "Smaller bronchi",
+        "diameter": 3,
+        "wall": "small-plates",
+        "width": 5,
+        "labelAt": [65, 34],
+        "description": "Cartilage plates become smaller and less prominent. Smooth muscle still helps regulate airway diameter.",
+        "path": [
+          [74.64, 61.469],
+          [75.742, 63.718],
+          [77.184, 66.042],
+          [78.88, 68.291],
+          [80.237, 70.765]
+        ]
+      },
+      {
+        "label": "Bronchioles",
+        "diameter": 1.5,
+        "wall": "muscle",
+        "width": 3,
+        "labelAt": [4, 9],
+        "description": "Bronchioles lack cartilage. Their calibre depends on smooth muscle tone, support from surrounding lung tissue and lung volume.",
+        "path": [
+          [80.237, 70.765],
+          [81.425, 72.789],
+          [82.612, 74.813],
+          [83.376, 76.762],
+          [83.63, 79.085],
+          [83.63, 81.109]
+        ]
+      },
+      {
+        "label": "Terminal bronchioles",
+        "diameter": 0.5,
+        "wall": "muscle",
+        "width": 2,
+        "labelAt": [65, 12],
+        "description": "Terminal bronchioles mark the end of the conducting zone. They deliver gas towards the respiratory bronchioles, where gas exchange begins.",
+        "path": [
+          [83.63, 81.109],
+          [84.054, 82.834],
+          [84.733, 84.333],
+          [85.072, 85.982],
+          [85.327, 87.856],
+          [85.242, 89.505],
+          [84.563, 91.304],
+          [84.478, 91.829],
+          [84.648, 93.178],
+          [84.648, 94.453]
+        ]
+      }
+    ]
+  }
+}

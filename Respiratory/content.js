@@ -133,17 +133,13 @@ export const chapters = [
         }
       },
       {
-        id: 'bronchi', title: 'Bronchi and bronchioles', minutes: 5,
-        objective: 'Explain how branching influences airflow and identify the contribution of the conducting zone to dead space.',
+        id: 'bronchi', title: 'Bronchi and bronchioles', minutes: 8,
+        objective: 'Explain how branching changes airway structure, airflow velocity and combined resistance. Identify where the conducting zone ends and relate small airway changes to expiratory obstruction in COPD.',
         topics: [
-          ['From two bronchi to many bronchioles', 'The right main bronchus is generally wider, shorter and more vertical than the left. Both divide into smaller bronchi and then bronchioles. Bronchi have cartilaginous support. Bronchioles lack cartilage, and smooth muscle in their walls can alter calibre.'],
-          ['The area of all branches matters', 'Each successive airway is generally smaller, but the branches multiply. Their combined cross-sectional area increases considerably towards the periphery. Flow splits among parallel pathways, so average gas velocity falls as the aggregate cross-section grows. Parallel pathways also explain why the many small airways can have low combined resistance in healthy lungs.'],
-          ['Conducting zone and dead space', 'The conducting zone ends at the terminal bronchioles. Gas in these passages is transported and conditioned, with negligible exchange across their walls. This volume is anatomical dead space. The respiratory zone begins at the respiratory bronchioles, where alveoli first appear along the airway walls.']
+          ['From two bronchi to many bronchioles', 'The trachea divides into right and left main bronchi, which branch repeatedly through the lungs. Bronchi have cartilaginous support. Their smaller descendants, the bronchioles, lack cartilage and have smooth muscle that can alter airway calibre.']
         ],
-        principle: 'Reason about the area and resistance of the entire parallel network as well as the diameter of individual branches.',
-        clinical: 'Bronchospasm can narrow many pathways, and secretions may partially obstruct individual branches. Uneven narrowing changes how ventilation is distributed. The greater vertical alignment of the right main bronchus can favour passage of an aspirated object to the right, although position and anatomy matter.',
-        summary: 'Branching increases total cross-sectional area, slows gas and divides flow among parallel pathways.',
-        images: ['bronchial-tree', 'cross-sectional-area'],
+        bronchialTree: true,
+        images: ['bronchial-tree'],
         check: {
           prompt: 'Why does average gas velocity fall in distal airways even though each branch is smaller?',
           options: [
