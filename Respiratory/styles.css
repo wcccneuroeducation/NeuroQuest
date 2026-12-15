@@ -225,8 +225,29 @@ figcaption { font-size: .9rem; margin-top: .4rem; }
 .bronchial-pulse { filter: drop-shadow(0 0 4px #55ddff); }
 .bronchial-detail p { margin: .25rem 0; }
 .bronchial-detail h4 { margin: .65rem 0 .2rem; }
-.bronchial-clinical-sequence { display: flex; flex-wrap: wrap; gap: .4rem .75rem; padding-inline-start: 1.35rem; }
-.bronchial-clinical-sequence li { padding: .3rem .45rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); }
+.bronchial-clinical-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: bronchial-step;
+}
+.bronchial-clinical-sequence li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: .35rem;
+  min-width: 0;
+  padding: .3rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--panel);
+}
+.bronchial-clinical-sequence li::before {
+  counter-increment: bronchial-step;
+  content: counter(bronchial-step) ".";
+}
 @media (max-width: 640px) {
   .bronchial-layout { grid-template-columns: minmax(0, 1fr); }
   .bronchial-graph-stage-name { display: none; }

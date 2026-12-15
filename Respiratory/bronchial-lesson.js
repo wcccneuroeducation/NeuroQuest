@@ -133,12 +133,8 @@ export function renderBronchialPractice(learningFeature) {
     ]
   });
   const sequence = node('ol', undefined, 'bronchial-clinical-sequence');
+  sequence.setAttribute('role', 'list');
   for (const step of ['Small airway narrowing', 'Increased expiratory resistance', 'Slower lung emptying', 'Air trapping', 'Hyperinflation']) sequence.append(node('li', step));
   box.append(sequence, node('p', 'During mechanical ventilation, patients with expiratory airflow obstruction may need more time to exhale. Insufficient expiratory time can cause dynamic hyperinflation and intrinsic PEEP, which is positive pressure remaining in the lungs at the end of expiration.'));
-  const source = node('a', 'Clinical reference on expiratory airflow obstruction');
-  source.href = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7652057/';
-  const citation = node('p');
-  citation.append(source);
-  box.append(citation);
   return box;
 }
