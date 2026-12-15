@@ -1,6 +1,6 @@
 import { mountNasalViewer } from './nasal-viewer.js';
 import { mountTurbinateViewer } from './turbinate-viewer.js';
-import { mountPharynxViewer } from './pharynx-viewer.js';
+import { mountPharynxViewer } from './pharynx-viewer.js?v=swallow-transition';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let viewerNumber = 0;
