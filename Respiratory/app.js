@@ -1,9 +1,10 @@
-import { chapters } from './content.js?v=laminar-flow';
+import { chapters } from './content.js?v=airway-comparison';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=turbinates';
 import { introduction } from './introduction-content.js';
 import { learningFeature, renderIntroduction } from './introduction.js?v=laminar-flow';
 import { renderLearningPractice } from './learning-activities.js?v=practice-corrections';
-import { renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
+import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stable-laminar-labels';
+import { renderAirwayComparison } from './airway-comparison.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -70,7 +71,7 @@ function callout(title, text, className = 'callout') {
 function figure(spec) {
   const container = element('figure');
   if (spec.physics) {
-    const mount = element('div', 'Loading laminar airflow illustration…', 'physics-loading');
+    const mount = element('div', 'Loading airflow illustration…', 'physics-loading');
     const caption = element('figcaption', spec.caption);
     container.append(mount, caption);
     loadPhysicsFigure(spec, mount, caption);
@@ -109,7 +110,10 @@ async function loadPhysicsFigure(spec, mount, caption) {
     if (!response.ok) throw new Error('Physics illustration data unavailable');
     const config = await response.json();
     if (!mount.isConnected) return;
-    mount.replaceWith(renderPhysicsViewer({ ...config, alt: spec.alt }, element));
+    const viewer = config.type === 'airway-comparison'
+      ? renderAirwayComparison(config, element, spec.alt, laminarVelocity)
+      : renderPhysicsViewer({ ...config, alt: spec.alt }, element);
+    mount.replaceWith(viewer);
     caption.textContent = config.caption ?? spec.caption;
   } catch {
     mount.textContent = 'The airflow illustration could not be loaded.';
@@ -252,8 +256,9 @@ function renderChapterContent(lesson, illustrations) {
     const notes = lesson.figureNotes?.[id];
     if (notes) {
       for (const [heading, text] of notes.topics) article.append(element('h3', heading), element('p', text));
-      for (const feature of notes.features) article.append(learningFeature(element, feature));
-      article.append(renderReflection(notes.reflection));
+      for (const feature of notes.features ?? []) article.append(learningFeature(element, feature));
+      if (notes.reflection) article.append(renderReflection(notes.reflection));
+      if (notes.takeaway) article.append(renderEssentialTakeaway(notes.takeaway));
     }
   }
   if (!lesson.takeaway) {
@@ -387,7 +392,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=laminar-annotations');
+  const response = await fetch('./image-manifest.json?v=airway-comparison');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

@@ -41,12 +41,13 @@
   },
   {
     "id": "turbulent-flow",
-    "title": "Turbulent airflow",
+    "title": "Laminar and disturbed airflow",
     "description": "Show fluctuating velocity and eddies downstream of a constriction.",
-    "filename": "turbulent-flow.webp",
-    "aspectRatio": "16:9",
-    "caption": "Eddies produce mixing in turbulent flow.",
-    "alt": "Irregular flow lines and eddies downstream of a narrowing."
+    "filename": "airway-compare.webp",
+    "physics": "./assets/data/airway-compare.json",
+    "aspectRatio": "3:1",
+    "caption": "Illustrative comparison of orderly laminar flow and disturbed flow downstream of an airway constriction. Motion and relative speeds are schematic. This model does not predict patient airflow or turbulence thresholds.",
+    "alt": "Two horizontal airways. The upper airway stays open. The lower airway narrows at the centre and widens downstream."
   },
   {
     "id": "airway-narrowing",

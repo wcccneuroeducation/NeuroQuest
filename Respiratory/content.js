@@ -86,7 +86,8 @@ export const chapters = [
         clinical: 'Bronchospasm constricts airway smooth muscle. Oedema makes the wall thicker, and secretions occupy space within the lumen. Each can reduce the effective radius. During mechanical ventilation, a smaller endotracheal tube or higher inspiratory flow can increase the pressure drop across the tube. Flow may be transitional or turbulent, so the fourth-power model cannot predict the pressure drop at the bedside.',
         summary: 'Narrowing changes velocity and resistance. The flow pattern determines how pressure and flow are related.',
         images: ['laminar-flow', 'turbulent-flow', 'airway-narrowing'],
-        activities: ['Laminar versus turbulent airflow demonstration', 'Adjustable airway diameter and resistance'],
+        figureNotes: { 'turbulent-flow': airflowContent.comparison },
+        activities: ['Adjustable airway diameter and resistance'],
         formative: airflowContent.formative
       },
       {

@@ -349,6 +349,9 @@ details.learning-feature summary .feature-icon { margin-inline-start: .2rem; }
 .physics-stage { position: relative; isolation: isolate; border-radius: .65rem; overflow: hidden; }
 .physics-stage > svg { display: block; width: 100%; height: auto; }
 .physics-stage > .physics-overlay { position: absolute; inset: 0; pointer-events: none; transform: translateZ(0); }
+.airway-comparison { background: #000; }
+.airway-comparison > canvas { display: block; width: 100%; height: 100%; }
+.airway-comparison > img { border-radius: 0; }
 .physics-viewer .physics-hidden { display: none; }
 .physics-wall { stroke-width: 4; filter: drop-shadow(0 0 5px #2689c5); }
 .physics-dot { filter: drop-shadow(0 0 3px #79ddff); }

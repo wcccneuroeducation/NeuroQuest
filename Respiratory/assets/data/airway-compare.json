@@ -1,0 +1,111 @@
+{
+  "type": "airway-comparison",
+  "title": "Laminar and disturbed airflow",
+  "image": "./assets/images/airway-compare.webp",
+  "width": 2172,
+  "height": 724,
+  "colour": "#65dcff",
+  "lanes": 7,
+  "flowSpeed": 235,
+  "defaultSpeed": 65,
+  "throat": [765, 1175],
+  "downstream": 1045,
+  "sections": {
+    "upper": [
+      [104, 110, 258],
+      [480, 112, 255],
+      [1030, 111, 254],
+      [1585, 109, 256],
+      [1830, 101, 265],
+      [2078, 88, 275]
+    ],
+    "lower": [
+      [104, 425, 605],
+      [390, 427, 603],
+      [655, 429, 603],
+      [740, 439, 594],
+      [800, 454, 578],
+      [860, 479, 555],
+      [920, 503, 537],
+      [965, 508, 530],
+      [1009, 505, 533],
+      [1060, 489, 550],
+      [1120, 461, 575],
+      [1190, 442, 595],
+      [1290, 428, 607],
+      [1540, 414, 613],
+      [1820, 408, 614],
+      [2078, 401, 625]
+    ]
+  },
+  "vortices": [
+    {
+      "x": 1190,
+      "y": 474,
+      "radius": 33,
+      "spin": 1
+    },
+    {
+      "x": 1240,
+      "y": 560,
+      "radius": 32,
+      "spin": -1
+    },
+    {
+      "x": 1510,
+      "y": 474,
+      "radius": 46,
+      "spin": -1
+    },
+    {
+      "x": 1590,
+      "y": 552,
+      "radius": 37,
+      "spin": 1
+    },
+    {
+      "x": 1810,
+      "y": 514,
+      "radius": 43,
+      "spin": -1
+    }
+  ],
+  "labels": [
+    {
+      "text": "Laminar airflow",
+      "box": [145, 10, 242],
+      "target": [300, 133]
+    },
+    {
+      "text": "Fastest near the centre",
+      "box": [760, 10, 340],
+      "target": [945, 180]
+    },
+    {
+      "text": "Slower near the wall",
+      "box": [1470, 10, 306],
+      "target": [1610, 124]
+    },
+    {
+      "text": "Organised inflow",
+      "box": [135, 677, 270],
+      "target": [310, 517]
+    },
+    {
+      "text": "Acceleration at the constriction",
+      "box": [740, 677, 440],
+      "target": [962, 522]
+    },
+    {
+      "text": "Flow separation and eddies",
+      "box": [1235, 677, 400],
+      "target": [1290, 473]
+    },
+    {
+      "text": "Fluctuating flow",
+      "box": [1790, 677, 245],
+      "target": [1880, 515]
+    }
+  ],
+  "caption": "Illustrative comparison of orderly laminar flow and disturbed flow downstream of an airway constriction. Motion and relative speeds are schematic. This model does not predict patient airflow or turbulence thresholds."
+}

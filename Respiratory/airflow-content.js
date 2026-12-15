@@ -1,4 +1,18 @@
 export const airflowContent = {
+  comparison: {
+    topics: [
+      ['Laminar airflow', 'Gas moves in relatively organised layers. In an ideal straight tube, velocity is greatest near the centre and decreases towards the walls.'],
+      ['Turbulent airflow', 'Gas can accelerate through a narrowing and separate as it enters the wider airway beyond it. Eddies, recirculation and fluctuations in velocity and direction may develop. These disturbances increase energy losses and can increase the pressure difference required to maintain airflow.']
+    ],
+    takeaway: {
+      principle: 'Disturbed airflow can make it more difficult to move gas through an airway.',
+      implications: [
+        'When an airway becomes narrowed or obstructed, gas may accelerate through the narrowed region and develop disturbed airflow beyond it.',
+        'This can increase the pressure required to maintain the same airflow.',
+        'These principles help us understand why bronchoconstriction, airway swelling and secretions within an endotracheal tube can affect breathing and mechanical ventilation.'
+      ]
+    }
+  },
   "note": [
     "Some of the scientific principles in this section may be unfamiliar or initially difficult to understand.",
     "You are not expected to become an expert in fluid dynamics or memorise complex mathematical equations.",
