@@ -6,6 +6,7 @@ import { alveolarContent } from './alveolar-content.js';
 import { thoracicLesson } from './thoracic-lesson.js';
 import { chapter01 } from './resources/chapter-01.js';
 import { membraneLesson } from './membrane-content.js';
+import { diffusionLesson } from './diffusion-lesson.js';
 
 export const chapters = [
   {
@@ -177,13 +178,7 @@ export const chapters = [
     title: 'Gas Exchange',
     sections: [
       membraneLesson,
-      {
-        id: 'science-of-diffusion', title: 'The science of diffusion',
-        objective: 'Relate diffusion distance, exchange surface and partial pressure gradients to gas transfer.',
-        plan: ['Partial pressures and Dalton’s law', 'Fick’s law and the factors that influence diffusion', 'Oxygen and carbon dioxide gradients in the lungs'],
-        clinical: 'Explore how fibrosis, oedema and emphysema can affect the exchange surface or diffusion distance.',
-        images: ['gas-diffusion']
-      },
+      diffusionLesson,
       {
         id: 'surfactant', title: 'Surfactant and alveolar stability',
         objective: 'Explain how surfactant lowers surface tension and helps keep alveoli open.',

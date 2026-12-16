@@ -130,15 +130,6 @@
     "alt": "Cutaway alveolar sac leading to a closer view of the alveolar lining and capillary."
   },
   {
-    "id": "gas-diffusion",
-    "title": "Oxygen and carbon dioxide diffusion",
-    "description": "Use two labelled arrows to show opposing movement down individual partial pressure gradients.",
-    "filename": "gas-diffusion.webp",
-    "aspectRatio": "16:9",
-    "caption": "Each gas diffuses down its own partial pressure gradient.",
-    "alt": "Oxygen moves into blood while carbon dioxide moves into alveolar gas."
-  },
-  {
     "id": "surfactant",
     "title": "Surfactant and surface tension",
     "description": "Compare two schematic air–liquid interfaces with differing surfactant concentrations and explain the model limitation.",

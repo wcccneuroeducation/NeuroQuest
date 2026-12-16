@@ -1,4 +1,4 @@
-import { chapters } from './content.js?v=exchange-membrane';
+import { chapters } from './content.js?v=science-of-diffusion';
 import { renderChapterResources } from './chapter-resources.js';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=membrane-fixed-speed';
 import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
@@ -10,6 +10,7 @@ import { laminarVelocity, renderPhysicsViewer } from './physics-viewer.js?v=stab
 import { renderAirwayComparison } from './airway-comparison.js';
 import { renderAirwayResistance } from './airway-resistance.js?v=pressure-graph';
 import { renderRespiratoryLab } from './respiratory-lab.js';
+import { diffusionLesson, renderDiffusionLesson } from './diffusion-lesson.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -312,6 +313,13 @@ function renderChapterContent(lesson, illustrations) {
     }
   }
   if (isThoracic) article.append(renderThoracicApplications(learningFeature));
+  if (lesson.id === diffusionLesson.id) {
+    article.append(renderDiffusionLesson({
+      takeaway: renderEssentialTakeaway,
+      feature: config => learningFeature(element, config),
+      bronchialLink: lessonLink(lessons.find(section => section.id === 'bronchi'), 'Bronchi and bronchioles')
+    }));
+  }
   if (!lesson.takeaway) {
     for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
@@ -473,7 +481,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=barrier-label');
+  const response = await fetch('./image-manifest.json?v=science-of-diffusion');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {

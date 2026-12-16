@@ -1,0 +1,93 @@
+{
+  "intro": "Use the models above as you work through these five activities. You can revise your answers after reading the feedback.",
+  "activities": [
+    {
+      "id": "diffusion-altitude",
+      "type": "scenario",
+      "title": "Compare oxygen partial pressures",
+      "instructions": "Apply Dalton’s law to two environments.",
+      "scenario": "Both environments contain 21% oxygen. Total pressure is 101.3 kPa at sea level and 70 kPa at high altitude.",
+      "prompt": "Where is dry atmospheric oxygen partial pressure higher, and why?",
+      "options": [
+        { "id": "same", "label": "They are equal because both contain 21% oxygen.", "feedback": "The fraction is equal. Multiply it by the total pressure in each environment." },
+        { "id": "sea", "label": "At sea level, because the same oxygen fraction is multiplied by a higher total pressure." },
+        { "id": "altitude", "label": "At altitude, because lower atmospheric pressure increases the oxygen fraction.", "feedback": "The oxygen fraction stays at 21% in both environments." }
+      ],
+      "answer": "sea",
+      "feedback": { "correct": "Sea level gives the higher oxygen partial pressure.", "incorrect": "Use fraction × total pressure for each environment." },
+      "explanations": ["0.21 × 101.3 ≈ 21.3 kPa at sea level. At high altitude, 0.21 × 70 = 14.7 kPa."]
+    },
+    {
+      "id": "diffusion-directions",
+      "type": "scenario",
+      "title": "Predict each gas’s direction",
+      "instructions": "Compare each gas with itself across the barrier.",
+      "scenario": "Alveolar PO₂ is 13.3 kPa and PCO₂ is 5.3 kPa. Incoming blood PO₂ is 5.3 kPa and PCO₂ is 6.1 kPa.",
+      "prompt": "What are the directions of net diffusion?",
+      "options": [
+        { "id": "together", "label": "Both gases move from alveolus to blood.", "feedback": "Incoming blood has the higher carbon dioxide partial pressure." },
+        { "id": "reverse", "label": "Oxygen moves into the alveolus and carbon dioxide into the blood.", "feedback": "Each gas moves from higher to lower partial pressure." },
+        { "id": "opposing", "label": "Oxygen moves into the blood and carbon dioxide into the alveolus." }
+      ],
+      "answer": "opposing",
+      "feedback": { "correct": "Each gas moves down its own partial pressure gradient.", "incorrect": "Identify the higher partial pressure for each gas separately." },
+      "explanations": ["Oxygen has an initial 8.0 kPa gradient toward blood. Carbon dioxide has an initial 0.8 kPa gradient toward alveolar gas."]
+    },
+    {
+      "id": "diffusion-match",
+      "type": "matching",
+      "title": "Match the condition to the physiological change",
+      "instructions": "Choose the change illustrated by each example.",
+      "prompts": [
+        { "id": "fibrosis", "label": "Pulmonary fibrosis" },
+        { "id": "oedema", "label": "Pulmonary oedema" },
+        { "id": "emphysema", "label": "Emphysema" },
+        { "id": "altitude", "label": "High altitude" }
+      ],
+      "options": [
+        { "id": "surface", "label": "Loss of exchange surface as alveolar septa are destroyed." },
+        { "id": "gradient", "label": "Lower inspired oxygen partial pressure can reduce the oxygen gradient." },
+        { "id": "fluid", "label": "Fluid increases diffusion distance and may impair alveolar ventilation." },
+        { "id": "thickness", "label": "Fibrotic tissue increases the diffusion distance." }
+      ],
+      "answer": { "fibrosis": "thickness", "oedema": "fluid", "emphysema": "surface", "altitude": "gradient" },
+      "feedback": { "correct": "All four conditions are matched.", "incorrect": "Review the highlighted matches and try again." },
+      "explanations": ["Fibrosis and oedema can both lengthen the diffusion path. Emphysema removes septal surface. At altitude, lower atmospheric pressure reduces inspired oxygen partial pressure."]
+    },
+    {
+      "id": "diffusion-fick",
+      "type": "matching",
+      "title": "Apply Fick’s law",
+      "instructions": "Start with a normal exchange barrier at 100% of the reference rate. For each example, change only the listed factor and choose the predicted rate.",
+      "prompts": [
+        { "id": "thicker", "label": "Diffusion distance doubles." },
+        { "id": "area", "label": "Available surface area falls to 25% of normal." },
+        { "id": "gradient", "label": "Oxygen gradient doubles from 8 to 16 kPa." }
+      ],
+      "options": [
+        { "id": "quarter", "label": "25% of the reference rate" },
+        { "id": "double", "label": "200% of the reference rate" },
+        { "id": "half", "label": "50% of the reference rate" }
+      ],
+      "answer": { "thicker": "half", "area": "quarter", "gradient": "double" },
+      "feedback": { "correct": "All three proportional changes are correct.", "incorrect": "Area and gradient multiply the rate. Thickness divides it." },
+      "explanations": ["Doubling thickness divides the rate by two. The rate scales directly with the remaining fraction of area and with the gradient."]
+    },
+    {
+      "id": "diffusion-clinical",
+      "type": "scenario",
+      "title": "Clinical reasoning · Hyperinflation and emphysema",
+      "instructions": "Apply what you observed in the comparison of alveolar partitions.",
+      "scenario": "A patient with emphysema has hyperinflated lungs and enlarged airspaces.",
+      "prompt": "Why can gas exchange still be impaired?",
+      "options": [
+        { "id": "preserved", "label": "The larger airspaces automatically provide more septal surface.", "feedback": "Merging spaces removes internal walls, which provide much of the exchange surface." },
+        { "id": "walls", "label": "Septal destruction reduces exchange surface and the associated capillary bed." },
+        { "id": "atmosphere", "label": "Hyperinflation reduces the oxygen percentage of room air.", "feedback": "Hyperinflation changes lung mechanics and volume. The scenario concerns the loss of exchange surface within the lungs." }
+      ],
+      "answer": "walls",
+      "feedback": { "correct": "Larger airspaces can coexist with less exchange surface.", "incorrect": "Consider what is lost when smaller spaces merge." },
+      "explanations": ["Alveolar septa provide exchange surface and contain pulmonary capillaries. Destruction of septa can leave a larger airspace with less surface and fewer capillaries available for transfer."]
+    }
+  ]
+}

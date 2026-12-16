@@ -1,0 +1,56 @@
+{
+  "figures": [
+    {
+      "name": "Normal",
+      "src": "../images/diffusion-normal.webp",
+      "alt": "Alveolar airspace above a thin barrier and blood-filled capillary.",
+      "labels": [
+        ["Alveolar airspace", [5, 16], [46, 23]],
+        ["Alveolar epithelium", [5, 35], [48, 45.7]],
+        ["Thin interstitium", [70, 38], [49.5, 49.6]],
+        ["Capillary endothelium", [70, 59], [55.3, 52.4]],
+        ["Capillary lumen", [5, 78], [60.5, 69.8]]
+      ],
+      "bracket": [52, 42, 53.1],
+      "summary": "A thin epithelium and capillary endothelium lie close together. The short intervening distance supports efficient diffusion."
+    },
+    {
+      "name": "Pulmonary fibrosis",
+      "src": "../images/diffusion-fibrosis.webp",
+      "alt": "Cross-section showing a widened interstitial region with conspicuous wavy bundles.",
+      "labels": [
+        ["Alveolar airspace", [5, 14], [42, 23]],
+        ["Fibrotic collagen bundles", [5, 39], [43, 52.7]],
+        ["Thickened interstitium", [70, 57], [58, 57]],
+        ["Pulmonary capillary", [5, 85], [65, 83]]
+      ],
+      "bracket": [53, 41.4, 73.4],
+      "summary": "Fibrotic tissue lengthens the diffusion path (increased T), which can slow oxygen transfer and delay equilibration. Fibrosis can also reduce lung compliance, making the lungs harder to expand."
+    },
+    {
+      "name": "Pulmonary oedema",
+      "src": "../images/diffusion-oedema.webp",
+      "alt": "Blue fluid illustrated in the airspace and between the alveolar and capillary layers.",
+      "labels": [
+        ["Alveolar fluid", [5, 19], [46.8, 34.2]],
+        ["Interstitial fluid", [5, 45], [52, 51.4]],
+        ["Exchange barrier", [70, 54], [53.1, 57.1]],
+        ["Pulmonary capillary", [70, 88], [61.5, 82]]
+      ],
+      "summary": "Interstitial fluid increases diffusion distance (T). Alveolar flooding can also reduce the effectively ventilated exchange surface (A). Blood may still pass through poorly ventilated or unventilated regions, contributing to ventilation–perfusion mismatch or shunt and worsening hypoxaemia."
+    },
+    {
+      "name": "Emphysema",
+      "src": "../images/diffusion-empysema.webp",
+      "alt": "Wider view of intact smaller alveoli on the left and merged airspaces with broken septa on the right.",
+      "labels": [
+        ["Smaller preserved alveoli", [4, 19], [11.4, 46.9]],
+        ["Damaged alveolar septa", [65, 21], [48.8, 34.2]],
+        ["Enlarged merged airspace", [70, 43], [66.4, 50.3]],
+        ["Alveolar wall remnants", [66, 69], [49.8, 67.4]],
+        ["Remaining capillaries", [44, 92], [77.5, 90.2]]
+      ],
+      "summary": "When alveolar septa are destroyed, the airspaces merge and the available exchange surface (A) and its associated capillary bed decrease. Loss of elastic recoil and support for small airways can also contribute to expiratory airway collapse, air trapping and hyperinflation."
+    }
+  ]
+}
