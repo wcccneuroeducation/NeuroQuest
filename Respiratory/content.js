@@ -7,6 +7,7 @@ import { thoracicLesson } from './thoracic-lesson.js';
 import { chapter01 } from './resources/chapter-01.js';
 import { membraneLesson } from './membrane-content.js';
 import { diffusionLesson } from './diffusion-lesson.js';
+import { surfactantLesson } from './surfactant-lesson.js';
 
 export const chapters = [
   {
@@ -179,13 +180,7 @@ export const chapters = [
     sections: [
       membraneLesson,
       diffusionLesson,
-      {
-        id: 'surfactant', title: 'Surfactant and alveolar stability',
-        objective: 'Explain how surfactant lowers surface tension and helps keep alveoli open.',
-        plan: ['Type II pneumocytes as the source of surfactant', 'Surface tension at the air–liquid interface', 'Laplace’s law as a simplified spherical model and the limits of applying it to interconnected alveoli', 'Alveolar stability and the effects of losing aerated units'],
-        clinical: 'Connect impaired alveolar stability to atelectasis and surfactant dysfunction in ARDS.',
-        images: ['surfactant'], activities: ['Surfactant and alveolar stability demonstration']
-      },
+      surfactantLesson,
       {
         id: 'pulmonary-circulation', title: 'Pulmonary circulation',
         objective: 'Trace pulmonary blood flow from the right ventricle to the left atrium.',

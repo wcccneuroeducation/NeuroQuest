@@ -1,0 +1,95 @@
+{
+  "id": "surfactant",
+  "title": "Surfactant at the air–liquid interface",
+  "src": "../images/surfactant.webp",
+  "alt": "Magnified schematic with purple tails projecting into the air, cyan heads at the surface, blue fluid and purple epithelium below.",
+  "caption": "Schematic view. The liquid and tissue layers are exaggerated. The illustrated single tail represents the hydrophobic portion of a phospholipid, which typically has two fatty acid tails.",
+  "groups": {
+    "cyan": {
+      "border": "#36CFFF",
+      "from": "#123A59",
+      "to": "#091A32",
+      "arrow": "#61DFFF"
+    },
+    "purple": {
+      "border": "#BD86FF",
+      "from": "#3C2465",
+      "to": "#1C1233",
+      "arrow": "#CF9AFF"
+    }
+  },
+  "structures": [
+    {
+      "id": "air",
+      "label": "Alveolar airspace",
+      "group": "cyan",
+      "box": [4, 8, 24, 6],
+      "target": [33, 21],
+      "description": "Alveolar gas lies above the liquid film.",
+      "order": 1,
+      "fontSize": 19
+    },
+    {
+      "id": "tails",
+      "label": "Hydrophobic portion",
+      "group": "purple",
+      "box": [64, 10, 31, 6],
+      "target": [66.5, 36],
+      "description": "The hydrophobic fatty acid tails face the alveolar airspace. One tail is shown schematically.",
+      "order": 2,
+      "fontSize": 19
+    },
+    {
+      "id": "head",
+      "label": "Hydrophilic head",
+      "group": "cyan",
+      "box": [4, 25, 25, 6],
+      "target": [31.6, 48.8],
+      "description": "The water-attracting head sits at the surface and interacts with the liquid lining.",
+      "order": 3,
+      "fontSize": 19
+    },
+    {
+      "id": "film",
+      "label": "Surfactant layer",
+      "group": "purple",
+      "box": [74, 25, 23, 6],
+      "target": [83, 46.7],
+      "description": "The film lies at the air–liquid interface, with heads at the liquid and tails directed towards air.",
+      "order": 4,
+      "fontSize": 19
+    },
+    {
+      "id": "liquid",
+      "label": "Alveolar surface liquid",
+      "group": "cyan",
+      "box": [4, 61, 30, 6],
+      "target": [39, 59],
+      "description": "A thin aqueous film covers the alveolar epithelium.",
+      "order": 5,
+      "fontSize": 19
+    },
+    {
+      "id": "epithelium",
+      "label": "Alveolar epithelium",
+      "group": "purple",
+      "box": [68, 89, 28, 6],
+      "target": [77.7, 72],
+      "description": "The cellular lining lies below the liquid film. Its thickness is exaggerated here.",
+      "order": 6,
+      "fontSize": 19
+    }
+  ],
+  "modes": [
+    {
+      "id": "labels",
+      "label": "Show labels",
+      "annotations": "labels"
+    },
+    {
+      "id": "image",
+      "label": "Image only",
+      "annotations": "none"
+    }
+  ]
+}

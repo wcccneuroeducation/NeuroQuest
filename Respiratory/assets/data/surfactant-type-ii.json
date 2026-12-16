@@ -1,0 +1,25 @@
+{
+  "id": "surfactant-type-ii",
+  "title": "Find the Type II pneumocyte",
+  "src": "../images/alveolar-wall.webp",
+  "alt": "An individual alveolus with a rounded Type II pneumocyte near its lower right boundary.",
+  "caption": "This individual alveolus shows the Type II pneumocyte beside the thin exchange lining.",
+  "groups": {
+    "cyan": { "border": "#36CFFF", "from": "#123A59", "to": "#091A32", "arrow": "#61DFFF" }
+  },
+  "structures": [
+    {
+      "id": "type2",
+      "label": "Type II pneumocyte",
+      "group": "cyan",
+      "box": [65, 39, 32, 7],
+      "target": [67.832, 64.528],
+      "description": "This rounded alveolar epithelial cell produces and secretes pulmonary surfactant.",
+      "order": 1
+    }
+  ],
+  "modes": [
+    { "id": "labels", "label": "Show labels", "annotations": "labels" },
+    { "id": "image", "label": "Image only", "annotations": "none" }
+  ]
+}

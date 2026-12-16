@@ -1,0 +1,95 @@
+{
+  "id": "surfactant-ards",
+  "title": "Heterogeneous alveolar injury in ARDS",
+  "src": "../images/surfactant-ards.webp",
+  "alt": "A schematic alveolar cluster with open airspaces on the left, folded spaces below, oedematous spaces and inflammatory cells on the right, and red blood cells in magenta capillaries.",
+  "caption": "Schematic of a mixture of aerated, fluid-filled and collapsed regions. Surfactant function and blood flow cannot be inferred directly from a static image.",
+  "groups": {
+    "cyan": {
+      "border": "#36CFFF",
+      "from": "#123A59",
+      "to": "#091A32",
+      "arrow": "#61DFFF"
+    },
+    "purple": {
+      "border": "#BD86FF",
+      "from": "#3C2465",
+      "to": "#1C1233",
+      "arrow": "#CF9AFF"
+    }
+  },
+  "structures": [
+    {
+      "id": "aerated",
+      "label": "Relatively preserved aerated alveoli",
+      "group": "cyan",
+      "box": [3, 9, 41, 6],
+      "target": [28, 39],
+      "description": "Some alveoli on the left retain open airspaces.",
+      "order": 1,
+      "fontSize": 17
+    },
+    {
+      "id": "collapsed",
+      "label": "Partially collapsed alveoli",
+      "group": "purple",
+      "box": [24, 91, 34, 6],
+      "target": [53, 73],
+      "description": "Folded airspaces in the centre and lower region show partial loss of aeration.",
+      "order": 2,
+      "fontSize": 19
+    },
+    {
+      "id": "fluid",
+      "label": "Protein-rich inflammatory oedema",
+      "group": "cyan",
+      "box": [63, 12, 36, 6],
+      "target": [63, 36],
+      "description": "Pale fluid-like material fills parts of the upper and right-hand airspaces.",
+      "order": 3,
+      "fontSize": 17
+    },
+    {
+      "id": "cells",
+      "label": "Inflammatory cells (neutrophils)",
+      "group": "purple",
+      "box": [62, 24, 37, 6],
+      "target": [52.8, 28],
+      "description": "The illustrated cells with lobulated nuclei represent neutrophils.",
+      "order": 4,
+      "fontSize": 17
+    },
+    {
+      "id": "injury",
+      "label": "Injured, irregular alveolar walls",
+      "group": "purple",
+      "box": [63, 87, 36, 6],
+      "target": [84.6, 63],
+      "description": "Irregular thickened boundaries represent injury near the fluid-filled region.",
+      "order": 5,
+      "fontSize": 17
+    },
+    {
+      "id": "vessels",
+      "label": "Pulmonary capillary network",
+      "group": "cyan",
+      "box": [2, 76, 35, 6],
+      "target": [18.4, 81.5],
+      "description": "Red blood cells are visible within the pulmonary capillary network around the airspaces.",
+      "order": 6,
+      "fontSize": 19
+    }
+  ],
+  "modes": [
+    {
+      "id": "labels",
+      "label": "Show labels",
+      "annotations": "labels"
+    },
+    {
+      "id": "image",
+      "label": "Image only",
+      "annotations": "none"
+    }
+  ]
+}

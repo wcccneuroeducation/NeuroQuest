@@ -1,0 +1,105 @@
+{
+  "id": "atelectasis",
+  "title": "Normally aerated and partially collapsed alveoli",
+  "src": "../images/atelectasis.webp",
+  "alt": "Aerated alveolar cluster with round airspaces on the left and a cluster of folded, narrowed airspaces on the right. Magenta vessels remain visible on both sides.",
+  "caption": "Schematic comparison. Normally aerated alveoli are on the left and partially collapsed alveoli are on the right. The visible vessels illustrate that a capillary network may remain present when aeration falls.",
+  "groups": {
+    "cyan": {
+      "border": "#36CFFF",
+      "from": "#123A59",
+      "to": "#091A32",
+      "arrow": "#61DFFF"
+    },
+    "purple": {
+      "border": "#BD86FF",
+      "from": "#3C2465",
+      "to": "#1C1233",
+      "arrow": "#CF9AFF"
+    }
+  },
+  "structures": [
+    {
+      "id": "aerated",
+      "label": "Normally aerated alveoli",
+      "group": "cyan",
+      "box": [15, 4, 31, 6],
+      "target": [30, 16.4],
+      "description": "The left cluster has expanded alveolar units.",
+      "order": 1,
+      "fontSize": 19
+    },
+    {
+      "id": "open",
+      "label": "Open alveolar airspaces",
+      "group": "cyan",
+      "box": [2, 88, 32, 6],
+      "target": [14, 65],
+      "description": "The rounded, relatively wide spaces contain air.",
+      "order": 2,
+      "fontSize": 19
+    },
+    {
+      "id": "normal-capillaries",
+      "label": "Pulmonary capillary network",
+      "group": "purple",
+      "box": [35, 87, 34, 6],
+      "target": [13.3, 78.6],
+      "description": "The magenta vessels track along the alveolar walls.",
+      "order": 3,
+      "fontSize": 19
+    },
+    {
+      "id": "collapsed",
+      "label": "Partially collapsed alveoli",
+      "group": "purple",
+      "box": [68, 7, 31, 6],
+      "target": [71, 38],
+      "description": "The right cluster has lost aeration and volume. Several airspaces remain partly open.",
+      "order": 4,
+      "fontSize": 19
+    },
+    {
+      "id": "folded",
+      "label": "Folded alveolar walls",
+      "group": "purple",
+      "box": [72, 24, 27, 6],
+      "target": [86, 46],
+      "description": "The walls buckle and approach one another as the airspace becomes smaller.",
+      "order": 5,
+      "fontSize": 19
+    },
+    {
+      "id": "reduced",
+      "label": "Reduced alveolar airspace",
+      "group": "cyan",
+      "box": [42, 94, 27, 5],
+      "target": [75.1, 70.5],
+      "description": "The narrow dark region between the folds represents the remaining airspace.",
+      "order": 6,
+      "fontSize": 19
+    },
+    {
+      "id": "preserved-capillaries",
+      "label": "Preserved capillary network",
+      "group": "purple",
+      "box": [73, 83, 26, 6],
+      "target": [87.5, 67.5],
+      "description": "The magenta capillary network remains visible. The drawing does not measure flow.",
+      "order": 7,
+      "fontSize": 19
+    }
+  ],
+  "modes": [
+    {
+      "id": "labels",
+      "label": "Show labels",
+      "annotations": "labels"
+    },
+    {
+      "id": "image",
+      "label": "Image only",
+      "annotations": "none"
+    }
+  ]
+}

@@ -130,13 +130,44 @@
     "alt": "Cutaway alveolar sac leading to a closer view of the alveolar lining and capillary."
   },
   {
+    "id": "surfactant-type-ii",
+    "title": "Type II pneumocyte",
+    "filename": "alveolar-wall.webp",
+    "viewer": "./assets/data/surfactant-type-ii.json",
+    "aspectRatio": "1402:1122",
+    "caption": "Type II pneumocytes in the alveolar lining produce surfactant.",
+    "alt": "An individual alveolus with a rounded Type II pneumocyte in the lining.",
+    "available": true
+  },
+  {
     "id": "surfactant",
-    "title": "Surfactant and surface tension",
-    "description": "Compare two schematic air–liquid interfaces with differing surfactant concentrations and explain the model limitation.",
+    "title": "Surfactant at the air–liquid interface",
     "filename": "surfactant.webp",
-    "aspectRatio": "16:9",
+    "viewer": "./assets/data/surfactant.json",
+    "aspectRatio": "3:2",
     "caption": "Surfactant reduces surface tension at the alveolar interface.",
-    "alt": "Schematic alveolar surfaces showing surfactant molecules at the air–liquid interface."
+    "alt": "Schematic showing surfactant molecules at the air–liquid interface.",
+    "available": true
+  },
+  {
+    "id": "atelectasis",
+    "title": "Normally aerated and partially collapsed alveoli",
+    "filename": "atelectasis.webp",
+    "viewer": "./assets/data/atelectasis.json",
+    "aspectRatio": "3:2",
+    "caption": "An aerated cluster of alveoli beside a partially collapsed cluster.",
+    "alt": "Open alveolar airspaces on the left and smaller, folded spaces on the right.",
+    "available": true
+  },
+  {
+    "id": "surfactant-ards",
+    "title": "Heterogeneous alveolar injury in ARDS",
+    "filename": "surfactant-ards.webp",
+    "viewer": "./assets/data/surfactant-ards.json",
+    "aspectRatio": "3:2",
+    "caption": "Alveolar injury varies across the illustrated regions.",
+    "alt": "Relatively aerated alveoli beside fluid-filled and partially collapsed alveoli.",
+    "available": true
   },
   {
     "id": "pulmonary-circulation",

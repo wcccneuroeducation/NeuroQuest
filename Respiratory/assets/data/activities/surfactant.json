@@ -1,0 +1,188 @@
+{
+  "intro": "Start with the source of surfactant, then use the models to work through its effects on alveolar stability and gas exchange.",
+  "activities": [
+    {
+      "id": "surfactant-source",
+      "type": "scenario",
+      "title": "Identify the source of surfactant",
+      "instructions": "Recall the cells in the individual alveolus.",
+      "scenario": "The liquid lining contains a film of pulmonary surfactant.",
+      "prompt": "Which cell produces pulmonary surfactant?",
+      "options": [
+        {
+          "id": "type1",
+          "label": "Type I pneumocyte",
+          "feedback": "Type I pneumocytes provide the thin exchange lining."
+        },
+        {
+          "id": "type2",
+          "label": "Type II pneumocyte"
+        },
+        {
+          "id": "endothelium",
+          "label": "Capillary endothelial cell",
+          "feedback": "Capillary endothelial cells line the blood vessel."
+        }
+      ],
+      "answer": "type2",
+      "feedback": {
+        "correct": "Type II pneumocytes produce surfactant.",
+        "incorrect": "Recall which alveolar cell secretes the surface film."
+      },
+      "explanations": [
+        "Type II pneumocytes produce and secrete the phospholipid- and protein-rich surfactant that lowers surface tension."
+      ]
+    },
+    {
+      "id": "surfactant-tension",
+      "type": "scenario",
+      "title": "Predict the effect of surface tension",
+      "instructions": "Hold the other factors constant.",
+      "scenario": "Surface tension increases at the alveolar air–liquid interface.",
+      "prompt": "What happens to the pressure needed to expand the alveolus?",
+      "options": [
+        {
+          "id": "more",
+          "label": "More pressure is required."
+        },
+        {
+          "id": "less",
+          "label": "Less pressure is required.",
+          "feedback": "Greater surface tension increases inward recoil."
+        },
+        {
+          "id": "same",
+          "label": "The pressure needed stays the same.",
+          "feedback": "Surface tension contributes to the pressure needed to expand the alveolus."
+        }
+      ],
+      "answer": "more",
+      "feedback": {
+        "correct": "Higher surface tension increases the pressure required.",
+        "incorrect": "Consider the inward pull of surface tension."
+      },
+      "explanations": [
+        "As surface tension rises, the inward recoil from the liquid lining increases. More pressure is needed if the other factors stay the same."
+      ]
+    },
+    {
+      "id": "surfactant-laplace",
+      "type": "matching",
+      "title": "Apply Laplace’s law",
+      "instructions": "Two idealised spherical alveoli have equal surface tension and different radii. Answer both questions with surface tension held constant.",
+      "prompts": [
+        {
+          "id": "size",
+          "label": "Which alveolus requires the greater pressure difference?"
+        },
+        {
+          "id": "halving",
+          "label": "What happens to the required pressure difference if the radius is halved?"
+        }
+      ],
+      "options": [
+        {
+          "id": "smaller",
+          "label": "The smaller alveolus."
+        },
+        {
+          "id": "doubles",
+          "label": "The pressure difference doubles."
+        },
+        {
+          "id": "larger",
+          "label": "The larger alveolus."
+        },
+        {
+          "id": "halves",
+          "label": "The pressure difference halves."
+        }
+      ],
+      "answer": {
+        "size": "smaller",
+        "halving": "doubles"
+      },
+      "feedback": {
+        "correct": "Both predictions are correct.",
+        "incorrect": "At fixed surface tension, pressure difference varies inversely with radius."
+      },
+      "explanations": [
+        "With surface tension constant, a smaller radius requires a greater pressure difference. Halving the radius doubles that difference in the spherical model."
+      ]
+    },
+    {
+      "id": "surfactant-sequence",
+      "type": "sequencing",
+      "title": "Sequence the effect of surfactant dysfunction",
+      "instructions": "Arrange the stages from the change at the air–liquid interface to its effect on gas exchange.",
+      "options": [
+        {
+          "id": "function",
+          "label": "Reduced surfactant function"
+        },
+        {
+          "id": "tension",
+          "label": "Increased surface tension"
+        },
+        {
+          "id": "collapse",
+          "label": "Increased tendency towards alveolar collapse"
+        },
+        {
+          "id": "area",
+          "label": "Reduced aerated exchange surface"
+        },
+        {
+          "id": "exchange",
+          "label": "Impaired gas exchange"
+        }
+      ],
+      "answer": [
+        "function",
+        "tension",
+        "collapse",
+        "area",
+        "exchange"
+      ],
+      "feedback": {
+        "correct": "You traced the effects of surfactant dysfunction.",
+        "incorrect": "Start with surfactant function and follow its effect on surface tension, collapse, and aerated surface."
+      },
+      "explanations": [
+        "When surfactant function falls, higher surface tension makes collapse more likely. Loss of aerated surface then reduces the area available for gas exchange."
+      ]
+    },
+    {
+      "id": "surfactant-ards",
+      "type": "scenario",
+      "title": "Clinical reasoning · Mixed alveolar injury in ARDS",
+      "instructions": "Apply the illustrated mechanisms to gas exchange.",
+      "scenario": "A patient with ARDS has a mixture of aerated, fluid-filled and collapsed alveoli. Oxygen is being delivered to the lungs.",
+      "prompt": "Why can gas exchange remain impaired?",
+      "options": [
+        {
+          "id": "exchange",
+          "label": "There is less aerated exchange surface, fluid can increase diffusion distance, and some poorly ventilated regions still receive blood."
+        },
+        {
+          "id": "recruit",
+          "label": "Oxygen delivery means collapsed regions have already regained aeration.",
+          "feedback": "Oxygen can reach open regions while other regions remain collapsed or fluid-filled."
+        },
+        {
+          "id": "perfusion",
+          "label": "Blood flow necessarily stops in any alveolar region that loses ventilation.",
+          "feedback": "Blood flow can continue in regions with little or no ventilation."
+        }
+      ],
+      "answer": "exchange",
+      "feedback": {
+        "correct": "Several mechanisms can impair gas exchange even when oxygen reaches aerated alveoli.",
+        "incorrect": "Consider the diffusion surface, the fluid, and which regions still receive blood."
+      },
+      "explanations": [
+        "Fluid can lengthen the diffusion path and collapse removes aerated exchange surface. Continued perfusion of poorly ventilated regions contributes to mismatch, and perfusion where ventilation is absent produces shunt."
+      ]
+    }
+  ]
+}

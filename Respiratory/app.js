@@ -1,4 +1,4 @@
-import { chapters } from './content.js?v=science-of-diffusion';
+import { chapters } from './content.js?v=surfactant-stability';
 import { renderChapterResources } from './chapter-resources.js';
 import { mountAnatomyViewer } from './anatomy-viewer.js?v=membrane-fixed-speed';
 import { renderLungComparison, renderPleuralIntro, renderThoracicApplications, thoracicLesson } from './thoracic-lesson.js';
@@ -11,6 +11,7 @@ import { renderAirwayComparison } from './airway-comparison.js';
 import { renderAirwayResistance } from './airway-resistance.js?v=pressure-graph';
 import { renderRespiratoryLab } from './respiratory-lab.js';
 import { diffusionLesson, renderDiffusionLesson } from './diffusion-lesson.js';
+import { surfactantLesson, renderSurfactantLesson } from './surfactant-lesson.js';
 
 const groups = [introduction, ...chapters];
 const lessons = groups.flatMap((chapter, chapterIndex) =>
@@ -86,7 +87,9 @@ function figure(spec) {
   }
   const placeholder = element('div', undefined, 'figure-placeholder');
   placeholder.style.setProperty('--ratio', spec.aspectRatio.replace(':', ' / '));
-  placeholder.append(
+  if (spec.available) {
+    placeholder.append(element('span', 'Loading ' + spec.title.toLowerCase() + '…'));
+  } else placeholder.append(
     element('span', 'Illustration planned · ' + spec.id),
     element('strong', spec.title),
     element('span', spec.description),
@@ -97,6 +100,9 @@ function figure(spec) {
   image.hidden = true;
   const caption = element('figcaption', spec.caption);
   container.append(placeholder, image, caption);
+  if (spec.available) image.addEventListener('error', () => {
+    placeholder.replaceChildren(element('p', 'This illustration could not be loaded.'));
+  });
   function loadStaticImage() {
     image.addEventListener('load', () => {
       image.hidden = false;
@@ -320,6 +326,14 @@ function renderChapterContent(lesson, illustrations) {
       bronchialLink: lessonLink(lessons.find(section => section.id === 'bronchi'), 'Bronchi and bronchioles')
     }));
   }
+  if (lesson.id === surfactantLesson.id) {
+    article.append(renderSurfactantLesson({
+      figure: id => figure(illustrations.get(id)),
+      link: (id, label) => lessonLink(lessons.find(section => section.id === id), label),
+      takeaway: renderEssentialTakeaway,
+      feature: config => learningFeature(element, config)
+    }));
+  }
   if (!lesson.takeaway) {
     for (const feature of lesson.features ?? []) article.append(learningFeature(element, feature));
   }
@@ -481,7 +495,7 @@ function renderReflection({ question, paragraphs }) {
 }
 
 async function start() {
-  const response = await fetch('./image-manifest.json?v=science-of-diffusion');
+  const response = await fetch('./image-manifest.json?v=surfactant-stability');
   if (!response.ok) throw new Error('Image manifest failed to load');
   const illustrations = new Map((await response.json()).map(spec => [spec.id, spec]));
   groups.forEach((chapter, index) => {
