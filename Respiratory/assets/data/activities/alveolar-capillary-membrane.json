@@ -13,15 +13,11 @@
         },
         {
           "id": "epithelium",
-          "label": "Type I alveolar epithelial cell"
-        },
-        {
-          "id": "basement",
-          "label": "Basement membrane region"
+          "label": "Type I pneumocyte"
         },
         {
           "id": "endothelium",
-          "label": "Capillary endothelial cell"
+          "label": "Capillary endothelium"
         },
         {
           "id": "plasma",
@@ -29,28 +25,23 @@
         },
         {
           "id": "cell",
-          "label": "Red blood cell membrane and cytoplasm"
-        },
-        {
-          "id": "hb",
-          "label": "Haemoglobin"
+          "label": "Red blood cell and haemoglobin"
         }
       ],
       "answer": [
         "liquid",
         "epithelium",
-        "basement",
         "endothelium",
         "plasma",
-        "cell",
-        "hb"
+        "cell"
       ],
       "feedback": {
         "correct": "You traced oxygen from alveolar gas to haemoglobin.",
         "incorrect": "Check where the anatomical barrier ends and the route through blood begins."
       },
       "explanations": [
-        "Oxygen dissolves in the surface liquid and crosses the Type I epithelium, basement membrane region and capillary endothelium. It then crosses plasma and the red blood cell membrane, travels through the cytoplasm and binds reversibly to haemoglobin."
+        "Oxygen dissolves in the alveolar surface liquid, then diffuses across the thin exchange barrier through the Type I pneumocyte and capillary endothelium. It enters the blood plasma and then the red blood cell, where it binds reversibly to haemoglobin.",
+        "This five-stage sequence is a simplified representation of the anatomical pathway. The basement membrane region is part of the exchange barrier and lies between the epithelial and endothelial cells."
       ]
     },
     {

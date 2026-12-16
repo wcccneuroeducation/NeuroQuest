@@ -16,7 +16,8 @@ export const membraneLesson = {
   figureNotes: {
     'exchange-membrane': {
       topics: [
-        ['Why is the exchange barrier so thin?', 'The flattened Type I cells that cover most of the alveolar surface lie close to the thin capillary endothelium. Their basement membranes are closely associated and often fused in the thinnest regions. This arrangement shortens the diffusion distance. Type II cells produce surfactant and contribute to epithelial repair.'],
+        ['Why is the exchange barrier so thin?', 'Flattened Type I pneumocytes form the thin epithelium covering most of the alveolar surface. The capillary endothelium forms the thin cellular lining of the capillary. The basement membranes support these two layers and are often fused in the thinnest regions. This arrangement shortens the diffusion distance. Type II pneumocytes produce surfactant and help repair the alveolar epithelium.'],
+        ['How does oxygen reach haemoglobin?', 'Oxygen dissolves in the alveolar surface liquid, which contains surfactant. It diffuses across the thin exchange barrier into blood plasma, the liquid around the red blood cells. Oxygen then enters a red blood cell and binds reversibly to haemoglobin.'],
         ['Why is blood flow necessary?', 'Pulmonary capillaries bring relatively deoxygenated blood to the exchange surface and carry oxygenated blood away. Continued ventilation refreshes alveolar gas, while blood flow renews the blood available for exchange. Together they help maintain the conditions for continued transfer.'],
         ['Why do oxygen and carbon dioxide move in opposite directions?', 'Each gas diffuses down its own partial pressure gradient. Normally the oxygen partial pressure is higher in alveolar gas than in incoming capillary blood, while the carbon dioxide partial pressure is higher in incoming blood than in alveolar gas. Net transfer can therefore occur in opposite directions at the same time.']
       ],
